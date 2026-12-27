@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gianluca Gallerani — Dirección Creativa</title>
+  <meta name="description" content="Gianluca Gallerani — Dirección Creativa, Estrategia, Branding, Campañas y Proyectos Audiovisuales. Sprezzatura & peso espeso desde Mendoza para el mundo." />
+
+  <!-- Custom Editorial Favicon (GG Monogram) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-style='italic' font-size='32'%3EGG%3C/text%3E%3Ccircle cx='51' cy='15' r='4.5' fill='%238b5cf6'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gianlucagallerani.com/" />
+  <meta property="og:title" content="Gianluca Gallerani — Dirección Creativa" />
+  <meta property="og:description" content="Dirección creativa y estrategia con sprezzatura y peso espeso. Branding, campañas, gastronomía, vino y audiovisual." />
+  <meta property="og:image" content="https://gianlucagallerani.com/assets/escorihuela/rosaura-lanz-01.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gianluca Gallerani — Dirección Creativa" />
+  <meta name="twitter:description" content="Dirección creativa y estrategia con sprezzatura y peso espeso." />
+  <meta name="twitter:image" content="https://gianlucagallerani.com/assets/escorihuela/rosaura-lanz-01.jpg" />
+
+  <!-- Editorial Typography: Inter Tight (Helvetica/Swiss grotesque) + Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css?v=20261218" />
+</head>
+<body>
+  <!-- Editorial Preloader Curtain (Minimal Cinema) -->
+  <div class="site-preloader" id="sitePreloader" aria-hidden="true">
+    <div class="preloader-corner tl meta-label">GIANLUCA GALLERANI</div>
+    <div class="preloader-corner tr meta-label">MENDOZA · AR</div>
+
+    <div class="preloader-stage">
+      <div class="preloader-tagline">
+        <span class="display-serif">sprezzatura</span>
+        <span class="preloader-amp">&amp;</span>
+        <span class="display-serif">espeso.</span>
+      </div>
+    </div>
+
+    <div class="preloader-corner bl meta-label">DIRECCIÓN CREATIVA &amp; ESTRATEGIA</div>
+    <div class="preloader-corner br preloader-count display-serif" id="preloaderCount">00</div>
+    <div class="preloader-edge-bar"><span class="preloader-edge-fill" id="preloaderEdgeFill"></span></div>
+  </div>
+
+  <!-- Top Editorial Reading Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Clean Editorial Mode Transition Curtain -->
+  <div class="mode-curtain" id="modeCurtain" aria-hidden="true">
+    <div class="mode-curtain-inner">
+      <span class="mode-curtain-title display-serif" id="modeCurtainTitle">Quemen los barcos.</span>
+      <span class="mode-curtain-sub meta-label" id="modeCurtainSub">GIAN GALLERANI · SIN FILTRO</span>
+    </div>
+  </div>
+
+  <!-- Custom interactive cursor (desktop only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-name" data-i18n="nav.brand">GIANLUCA GALLERANI</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="unfiltered-wrap">
+          <button class="unfiltered-toggle" id="unfilteredToggle" type="button" aria-pressed="false">
+            <span class="toggle-dot"></span>
+            <span class="toggle-text" data-i18n="nav.unfiltered">Sin filtro</span>
+          </button>
+          <div class="unfiltered-tooltip" id="unfilteredTooltip" role="status" aria-live="polite">
+            <span data-i18n="nav.tooltip">Cambia toda la web</span>
+          </div>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn is-active" data-lang="es">ES</button>
+          <span class="lang-sep">/</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+      <a href="#servicios" data-i18n="nav.services">Servicios</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== FULL-SCREEN HERO VIDEO HEAD ==================== -->
+    <section class="hero-reel" id="heroReel" aria-label="Reel visual de dirección creativa">
+      <canvas class="hero-reel-canvas" id="heroReelCanvas"></canvas>
+
+      <div class="hero-reel-hud" id="heroReelHud">
+        <div class="hero-reel-stages" id="heroReelStages" role="group" aria-label="Etapas del recorrido"></div>
+        <div class="hero-reel-actions">
+          <button type="button" class="reel-ctrl-btn" id="reelPlayBtn">Pausar</button>
+          <button type="button" class="reel-ctrl-btn" id="reelRestartBtn">Reiniciar</button>
+          <button type="button" class="reel-ctrl-btn" id="reelCamBtn">Cámara: Dinámica</button>
+          <a href="#editorialHero" class="reel-scroll-cue">
+            <span data-i18n="reel.scroll">Explorar</span>
+            <span class="reel-scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HERO (CINEMA BLACK) ==================== -->
+    <section class="hero theme-dark" id="editorialHero">
+      <div class="container hero-grid">
+        <div class="hero-editorial">
+          <div class="kicker reveal">
+            <span class="kicker-rule"></span>
+            <span data-i18n="hero.kicker">DIRECCIÓN CREATIVA · MENDOZA / GLOBAL</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">
+            <span class="title-mask"><span class="title-row">
+              <span class="display-sans" data-i18n="hero.line1a">DIRECCIÓN</span>
+              <em class="display-serif" data-i18n="hero.line1b">creativa</em>
+            </span></span>
+            <span class="title-mask"><span class="title-row">
+              <span class="display-sans" data-i18n="hero.line2a">CON</span>
+              <em class="display-serif accent-violet" data-i18n="hero.line2b">sprezzatura</em>
+            </span></span>
+            <span class="title-mask"><span class="title-row">
+              <span class="display-sans" data-i18n="hero.line3a">Y PESO</span>
+              <em class="display-serif" data-i18n="hero.line3b">espeso.</em>
+            </span></span>
+          </h1>
+
+          <div class="director-note" data-i18n="hero.note">
+            Sin chamuyo: el 80% de las marcas se ven iguales porque contratan gente que pregunta “¿qué color te gusta?” en vez de decirles la verdad.
+          </div>
+
+          <div class="hero-foot reveal">
+            <p class="hero-statement" data-i18n="hero.statement">
+              No importa si es audiovisual, branding o un espacio físico. Mi trabajo es la dirección del proyecto, el criterio y la creatividad que hace que las cosas se sientan reales.
+            </p>
+            <div class="hero-actions">
+              <a href="#proyectos" class="btn-primary">
+                <span data-i18n="hero.ctaPrimary">Explorar obra</span>
+                <span class="btn-arrow">↓</span>
+              </a>
+              <a href="#contacto" class="btn-ghost" data-i18n="hero.ctaSecondary">Hablemos</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Editorial Focal Frame (NYT Custom Content inspiration) -->
+        <aside class="hero-focal reveal" aria-label="Foco editorial de proyectos">
+          <div class="focal-frame" id="heroFocalFrame" data-cursor="VER CASO">
+            <div class="focal-meta-top">
+              <span class="meta-label" data-i18n="hero.frameLabel">FOCO EDITORIAL</span>
+              <span class="meta-label focal-counter" id="focalCounter">01 / 06</span>
+            </div>
+            <div class="focal-viewport">
+              <img id="focalImage" src="" alt="" />
+            </div>
+            <div class="focal-meta-bottom">
+              <div>
+                <div class="focal-title" id="focalTitle">ESTANCIA VIGIL</div>
+                <div class="focal-role meta-label" id="focalRole">DIRECCIÓN CREATIVA · UNIVERSO DE MARCA</div>
+              </div>
+              <span class="focal-open-icon">↗</span>
+            </div>
+            <div class="focal-progress">
+              <div class="focal-progress-bar" id="focalProgressBar"></div>
+            </div>
+            <div class="focal-dots" id="focalDots" role="tablist" aria-label="Seleccionar proyecto destacado"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED WORK & ARCHIVE (PURE EDITORIAL WHITE) ==================== -->
+    <section class="section work-section theme-light" id="proyectos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="kicker">
+            <span class="kicker-rule"></span>
+            <span data-i18n="work.kicker">01 / OBRA SELECCIONADA</span>
+          </div>
+          <div class="section-header-split">
+            <h2 class="section-title" data-i18n="work.title">La idea manda. El formato obedece.</h2>
+            <p class="section-subtitle" data-i18n="work.subtitle">
+              Proyectos donde la dirección creativa define el universo entero: branding, campañas, gastronomía, vino y audiovisual.
+            </p>
+          </div>
+          <div class="director-note" data-i18n="work.note">
+            Si tu idea necesita un PDF de 40 páginas con “insights” para que alguien entienda de qué va, la idea es una poronga. Acá se ve en dos segundos.
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Layout (populated by JS) -->
+        <div class="featured-editorial" id="featuredProjects"></div>
+
+        <div class="work-all-cta reveal">
+          <a href="#clientes" class="archive-more-btn" data-i18n="work.seeAllClients">Ver todas las marcas y proyectos (23) ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT (CINEMA BLACK) ==================== -->
+    <section class="section about-section theme-dark" id="sobre-mi">
+      <div class="container">
+        <div class="kicker reveal">
+          <span class="kicker-rule"></span>
+          <span data-i18n="about.kicker">02 / SOBRE MÍ</span>
+        </div>
+
+        <blockquote class="manifesto-quote reveal">
+          <span data-i18n="about.quotePre">Quiero admirar mi trabajo. Vivo todo bajo una misma filosofía:</span>
+          <em class="display-serif accent-violet" data-i18n="about.quoteHighlight">“quemen los barcos”.</em>
+        </blockquote>
+
+        <div class="director-note" data-i18n="about.note">
+          “Quemen los barcos” significa no tener plan B tibio. Si vas a salir a hacer lo mismo que tu competencia pero con otra tipografía, mejor guardate la plata.
+        </div>
+
+        <div class="about-grid">
+          <div class="about-portrait-wrap reveal">
+            <div class="portrait-frame">
+              <img
+                id="aboutPortrait"
+                src="https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/a5da7ae2-67a8-4c54-b3c2-7b0e8e27e547_rw_1200.jpeg?h=10d7320360c47887ed752aa308963636"
+                data-normal-src="https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/a5da7ae2-67a8-4c54-b3c2-7b0e8e27e547_rw_1200.jpeg?h=10d7320360c47887ed752aa308963636"
+                data-unfiltered-src="./assets/gian-sin-filtro.jpg"
+                alt="Gianluca Gallerani — Director Creativo"
+                loading="lazy"
+              />
+              <div class="portrait-caption meta-label" data-i18n="about.portraitCaption">GIANLUCA GALLERANI · MENDOZA, AR</div>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <p class="about-lead" data-i18n="about.bio1">
+              Llevado a lo profesional, significa hacer que las cosas funcionen a lo grande: no importa el qué, el cómo ni el con qué — lo que importa es que transmita, que se sienta real y que responda a lo que el proyecto necesita.
+            </p>
+            <p class="about-body" data-i18n="about.bio2">
+              Empecé desde el lado más cuadrado y estructurado del marketing, pero el camino me fue abriendo al mundo creativo, visual y estratégico desde una mirada total. Hoy es ese recorrido, y el haberme enamorado de todas las piezas del rompecabezas, lo que mueve todo lo que hago.
+            </p>
+
+            <!-- Sprezzatura & Espeso editorial cards -->
+            <div class="concepts-grid">
+              <article class="concept-card">
+                <div class="concept-top">
+                  <span class="meta-label accent-violet-text">01</span>
+                  <span class="meta-label muted" data-i18n="about.concept1Sub">Elegancia sin esfuerzo aparente</span>
+                </div>
+                <h3 class="concept-title display-serif" data-i18n="about.concept1Title">SPREZZATURA</h3>
+                <p class="concept-desc" data-i18n="about.concept1Desc">
+                  Dominar cada detalle con obsesión quirúrgica para que el resultado final respire naturalidad, soltura y clase. Que parezca fácil; que no lo sea.
+                </p>
+              </article>
+
+              <article class="concept-card">
+                <div class="concept-top">
+                  <span class="meta-label accent-violet-text">02</span>
+                  <span class="meta-label muted" data-i18n="about.concept2Sub">Densidad · Sustancia · Peso específico</span>
+                </div>
+                <h3 class="concept-title display-serif" data-i18n="about.concept2Title">ESPESO</h3>
+                <p class="concept-desc" data-i18n="about.concept2Desc">
+                  Ideas con cuerpo, textura y volumen. Nada liviano, genérico ni descartable. Proyectos que se sienten en el pecho antes que en el algoritmo.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closing hook inside Sobre mí -->
+        <div class="about-replay-wrap reveal">
+          <button class="replay-btn" id="replayUnfilteredBtn" type="button">
+            <span class="replay-btn-dot" aria-hidden="true"></span>
+            <span data-i18n="replay.cta">Conoceme sin filtro ↑</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES & CLIENTS (EDITORIAL PAPER WHITE) ==================== -->
+    <section class="section services-section theme-paper" id="servicios">
+      <div class="container">
+        <div class="services-head reveal">
+          <div class="kicker">
+            <span class="kicker-rule"></span>
+            <span data-i18n="services.kicker">03 / SERVICIOS</span>
+          </div>
+          <h2 class="section-title" data-i18n="services.title">Qué dirijo.</h2>
+          <div class="director-note" data-i18n="services.note">
+            Aclaración para ahorrarnos tiempo: no hago “un loguito rápido para el viernes”, no “te tiro un par de ideas gratis a ver qué onda” y no hago “algo como Apple pero con presupuesto de kiosco”.
+          </div>
+        </div>
+
+        <div class="services-list" id="servicesList"></div>
+      </div>
+    </section>
+
+    <section class="section clients-section theme-light" id="clientes">
+      <div class="container">
+        <div class="kicker reveal">
+          <span class="kicker-rule"></span>
+          <span data-i18n="clients.kicker">04 / CLIENTES & UNIVERSOS</span>
+        </div>
+        <div class="clients-swiss-grid reveal" id="clientsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT (CINEMA BLACK) ==================== -->
+    <section class="section contact-section theme-dark" id="contacto">
+      <div class="container">
+        <div class="kicker reveal">
+          <span class="kicker-rule"></span>
+          <span data-i18n="contact.kicker">05 / CONTACTO</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left reveal">
+            <h2 class="contact-title">
+              <span data-i18n="contact.titleLine1">¿Quemamos los barcos</span><br />
+              <em class="display-serif accent-violet" data-i18n="contact.titleLine2">en tu próximo proyecto?</em>
+            </h2>
+            <p class="contact-sub" data-i18n="contact.subtitle">
+              Si buscás dirección creativa con criterio, peso y cero humo, escribime directo. Respondo yo, no un bot ni un ejecutivo de cuentas.
+            </p>
+            <div class="director-note" data-i18n="contact.note">
+              Si tu brief dice “queremos algo disruptivo, fresco y viral”, igual escribime. Primero nos reímos un rato y después lo transformamos en algo que valga la pena.
+            </div>
+
+            <div class="contact-channels">
+              <a href="https://wa.me/5492616051755" target="_blank" rel="noopener" class="channel-row">
+                <span class="meta-label muted" data-i18n="contact.whatsappLabel">WHATSAPP DIRECTO</span>
+                <span class="channel-value">+54 9 261 605 1755 ↗</span>
+              </a>
+              <a href="mailto:hola@gianlucagallerani.com" class="channel-row">
+                <span class="meta-label muted" data-i18n="contact.emailLabel">EMAIL</span>
+                <span class="channel-value">hola@gianlucagallerani.com ↗</span>
+              </a>
+              <div class="channel-row">
+                <span class="meta-label muted" data-i18n="contact.socialLabel">REDES</span>
+                <div class="social-links">
+                  <a href="https://www.instagram.com/gian.gallerani/" target="_blank" rel="noopener">Instagram ↗</a>
+                  <a href="https://www.behance.net/gianlucgallera" target="_blank" rel="noopener">Behance ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm">
+            <div class="field">
+              <label for="cName" class="meta-label" data-i18n="contact.formName">TU NOMBRE</label>
+              <input id="cName" name="name" type="text" required data-i18n-placeholder="contact.formNamePh" placeholder="¿Quién sos?" />
+            </div>
+            <div class="field">
+              <label for="cEmail" class="meta-label" data-i18n="contact.formEmail">TU EMAIL</label>
+              <input id="cEmail" name="email" type="email" required data-i18n-placeholder="contact.formEmailPh" placeholder="nombre@marca.com" />
+            </div>
+            <div class="field">
+              <label for="cMsg" class="meta-label" data-i18n="contact.formMsg">CONTAME EL PROYECTO</label>
+              <textarea id="cMsg" name="message" rows="4" required data-i18n-placeholder="contact.formMsgPh" placeholder="¿Qué estamos por construir (o incendiar)?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+              <span data-i18n="contact.formSubmit">Enviar mensaje</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <p class="form-feedback meta-label" id="formFeedback" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer theme-dark">
+    <div class="container footer-inner meta-label">
+      <span data-i18n="footer.left">© 2026 GIANLUCA GALLERANI · MENDOZA, ARGENTINA</span>
+      <span class="muted" data-i18n="footer.right">SPREZZATURA, PESO ESPESO Y CERO HUMO.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== FULL-VIEWPORT CASE STUDY TAKEOVER ==================== -->
+  <div class="case-modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="case-backdrop" id="caseBackdrop"></div>
+    <div class="case-sheet" id="caseSheet">
+      <div class="case-read-progress" id="caseReadProgress" aria-hidden="true"></div>
+      <div class="case-topbar">
+        <span class="meta-label accent-violet-text" id="modalIndex">01 / PROYECTO</span>
+        <button class="case-close meta-label" id="caseClose" type="button" data-i18n="modal.close">CERRAR [ESC]</button>
+      </div>
+      <div class="case-body" id="caseBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN GALLERY LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-topbar">
+      <span class="meta-label" id="lightboxCounter">01 / 01</span>
+      <button class="lightbox-close meta-label" id="lightboxClose" type="button">CERRAR [ESC]</button>
+    </div>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Anterior">←</button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Siguiente">→</button>
+  </div>
+
+  <script type="module" src="./app.js?v=20261218"></script>
+</body>
+</html>

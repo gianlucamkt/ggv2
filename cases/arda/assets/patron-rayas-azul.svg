@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 517.34 522.67">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #3d84a2;
+      }
+
+      .cls-2 {
+        fill: #ffd9b0;
+      }
+    </style>
+  </defs>
+  <g id="Capa_1-2" data-name="Capa 1">
+    <g>
+      <rect class="cls-2" width="57.48" height="522.67"/>
+      <rect class="cls-1" x="57.48" width="57.48" height="522.67"/>
+      <rect class="cls-1" x="21.81" width="10.74" height="522.67"/>
+      <rect class="cls-2" x="114.96" width="57.48" height="522.67"/>
+      <rect class="cls-1" x="172.45" width="57.48" height="522.67"/>
+      <rect class="cls-2" x="229.93" width="57.48" height="522.67"/>
+      <rect class="cls-1" x="287.41" width="57.48" height="522.67"/>
+      <rect class="cls-2" x="344.89" width="57.48" height="522.67"/>
+      <rect class="cls-2" x="459.86" width="57.48" height="522.67"/>
+      <rect class="cls-1" x="402.37" width="57.48" height="522.67"/>
+      <rect class="cls-1" x="138.33" width="10.74" height="522.67"/>
+      <rect class="cls-1" x="254.85" width="10.74" height="522.67"/>
+      <rect class="cls-1" x="371.37" width="10.74" height="522.67"/>
+      <rect class="cls-1" x="487.89" width="10.74" height="522.67"/>
+    </g>
+  </g>
+</svg>
