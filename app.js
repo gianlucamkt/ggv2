@@ -1,6 +1,6 @@
-import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229b";
-import { COPY } from "./data/i18n.js?v=20261229b";
-import { createHeroReel } from "./hero-reel.js?v=20261229b";
+import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229c";
+import { COPY } from "./data/i18n.js?v=20261229c";
+import { createHeroReel } from "./hero-reel.js?v=20261229c";
 
 const state = {
   lang: "es",
@@ -668,7 +668,7 @@ function ensureCaseUnfilteredToggle() {
 
 function buildLivingCaseUrl(p, next) {
   const mode = state.unfiltered ? "unfiltered" : "normal";
-  return `${p.livingCaseUrl}?lang=${state.lang}&mode=${mode}&next=${encodeURIComponent(next.title)}&v=20261229b`;
+  return `${p.livingCaseUrl}?lang=${state.lang}&mode=${mode}&next=${encodeURIComponent(next.title)}&v=20261229c`;
 }
 
 function syncLivingCase(p, next) {
