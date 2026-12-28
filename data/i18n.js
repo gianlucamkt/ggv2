@@ -71,7 +71,7 @@ export const COPY = {
       services: {
         kicker: "03 / SERVICIOS",
         title: "Qué dirijo.",
-        note: "Modalidades de trabajo: retainer mensual, proyecto cerrado o mentoría. Enfoque principal en dirección creativa y consultoría estratégica.",
+        note: "Modalidades de trabajo: retainer mensual, proyecto cerrado o consultoría puntual. Enfoque principal en dirección creativa y estrategia.",
         items: [
           {
             num: "01",
@@ -95,8 +95,8 @@ export const COPY = {
           },
           {
             num: "05",
-            name: "Consultoría & Mentoría Creativa",
-            desc: "Acompañamiento para marcas, bodegas, restaurantes y equipos que necesitan ordenar su ecosistema visual, elevar la vara y decidir con criterio — en formato retainer mensual o mentoría."
+            name: "Consultoría Estratégica & Creativa",
+            desc: "Acompañamiento para marcas, bodegas, restaurantes y equipos que necesitan ordenar su ecosistema visual, elevar la vara y decidir con criterio — en formato retainer mensual o sesiones puntuales."
           }
         ]
       },
@@ -220,7 +220,7 @@ export const COPY = {
       services: {
         kicker: "03 / EN QUÉ TE PUEDO DAR UNA MANO",
         title: "Lo que hago (y cómo lo laburamos).",
-        note: "Para ahorrarnos tiempo: no soy “el chico de las redes”, no te manejo el Instagram día a día ni te prometo magia con el algoritmo. Tampoco me hago el que vendo por vos: que factures más no depende solo de mí, sino de todo tu negocio (producto, servicio, precio y equipo). Lo mío es la dirección creativa y la consultoría — en retainer mensual, proyecto cerrado o mentoría.",
+        note: "Para ahorrarnos tiempo: no soy “el chico de las redes”, no te manejo el Instagram día a día ni te prometo magia con el algoritmo. Tampoco me hago el que vendo por vos: que factures más no depende solo de mí, sino de todo tu negocio (producto, servicio, precio y equipo). Lo mío es la dirección creativa y la consultoría — en retainer mensual, proyecto cerrado o sesiones puntuales.",
         items: [
           {
             num: "01",
@@ -244,8 +244,8 @@ export const COPY = {
           },
           {
             num: "05",
-            name: "Consultoría y mentoría mano a mano",
-            desc: "Si ya tenés marca o equipo pero sentís que te falta una mirada externa con filo para subir la vara, nos sentamos en formato consultoría o mentoría, ordenamos el lío y trazamos el camino."
+            name: "Consultoría mano a mano",
+            desc: "Si ya tenés marca o equipo pero sentís que te falta una mirada externa con filo para subir la vara, nos sentamos, ordenamos el lío y trazamos el camino."
           }
         ]
       },
@@ -370,7 +370,7 @@ export const COPY = {
       services: {
         kicker: "03 / SERVICES",
         title: "What I direct.",
-        note: "Engagement formats: monthly retainer, fixed-scope project, or mentorship. Core focus on creative direction and strategic consulting.",
+        note: "Engagement formats: monthly retainer, fixed-scope project, or focused consulting. Core focus on creative direction and strategy.",
         items: [
           {
             num: "01",
@@ -394,8 +394,8 @@ export const COPY = {
           },
           {
             num: "05",
-            name: "Creative Consulting & Mentorship",
-            desc: "For brands, wineries, restaurants, and teams ready to align their visual ecosystem, sharpen their standards, and make decisive creative calls — via monthly retainer or advisory mentorship."
+            name: "Strategic & Creative Consulting",
+            desc: "For brands, wineries, restaurants, and teams ready to align their visual ecosystem, sharpen their standards, and make decisive creative calls — via monthly retainer or focused advisory sessions."
           }
         ]
       },
@@ -519,7 +519,7 @@ export const COPY = {
       services: {
         kicker: "03 / HOW I CAN HELP",
         title: "What I do (and how we work).",
-        note: "Fair warning upfront: I'm not your social media guy — I don't run day-to-day feeds or chase the week's trending audio. And I won't pretend a new campaign magically replaces a broken operation: selling more depends on your whole business (product, service, pricing, and team), not just me. My lane is creative direction and consulting — monthly retainer, fixed-scope project, or mentorship.",
+        note: "Fair warning upfront: I'm not your social media guy — I don't run day-to-day feeds or chase the week's trending audio. And I won't pretend a new campaign magically replaces a broken operation: selling more depends on your whole business (product, service, pricing, and team), not just me. My lane is creative direction and consulting — monthly retainer, fixed-scope project, or focused sessions.",
         items: [
           {
             num: "01",
@@ -543,8 +543,8 @@ export const COPY = {
           },
           {
             num: "05",
-            name: "Straight-shooting consulting & mentorship",
-            desc: "Already have a brand or in-house team and just need a sharp outside eye to raise the ceiling? Book a consulting retainer or mentorship track and we'll map out what actually moves the needle."
+            name: "Straight-shooting consulting",
+            desc: "Already have a brand or in-house team and just need a sharp outside eye to raise the ceiling? Book a consulting retainer or focused working session and we'll map out what actually moves the needle."
           }
         ]
       },
