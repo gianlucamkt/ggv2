@@ -12,7 +12,7 @@ export const PROJECTS = [
     layout: "hero-wide",
     title: "ESCORIHUELA GASCÓN",
     client: "Bodega Escorihuela Gascón (1884)",
-    location: "Mendoza · Global",
+    location: "Mendoza / Bs. As. · Global",
     year: "2025—2026",
     category: "campaigns",
     role: { es: "Dirección Creativa & Estrategia", en: "Creative Direction & Strategy" },
@@ -26,12 +26,12 @@ export const PROJECTS = [
       en: "Aligning the story, imagery, website, and every single line of an 1884 winery so it speaks modern luxury without feeling like a museum."
     },
     description: {
-      es: "Proceso integral de estrategia y dirección creativa (en curso) junto a Virginia 'Vicky' López (Gerencia de Marketing de Escorihuela Gascón) para ordenar y diferenciar todo el portfolio de la bodega. Abarca Brandbook y Estrategia, Key Message Matrix, Brochure y Presentación Institucional, Q&A Institucional, Bio & Q&A de Matías Ciciani Soler, Guidelines Visuales por línea, Manual Fotográfico (Brand Documentary), Manual de Cobertura de Eventos, Producción Fotográfica Integral multi-línea 2025—2026 (incl. equipo COMEX, visita Matthew Luczy e inserts), campaña y lanzamiento de Colección Rosaura (efecto Lindy, evento y dos producciones fotográficas), Pequeñas Producciones (incl. articulación chef), Jóvenes Talentos, naming President's Partida Especial, Estiba EG-1884, web completa ES/EN (9 líneas con videos hero), videos educativos, salutación de fin de año, newsletters, pauta en medios, fichas técnicas, firmas digitales y papelería de tienda.",
-      en: "Ongoing end-to-end strategy and creative direction alongside Virginia 'Vicky' López (Marketing Manager, Escorihuela Gascón) to sharpen and differentiate the entire winery portfolio. Scope spans Brandbook & Strategy, Key Message Matrix, Institutional Brochure & Deck, Institutional Q&A, Bio & Q&A for Matías Ciciani Soler, line-by-line Visual Guidelines, Photography Manual (Brand Documentary), Event Coverage Manual, cross-line 2025—2026 photo production (incl. COMEX team, Matthew Luczy visit, and inserts), Colección Rosaura campaign & launch (Lindy effect, event, and two photo shoots), Pequeñas Producciones (incl. chef pairing), Jóvenes Talentos, naming for President's Partida Especial, Estiba EG-1884, full bilingual ES/EN website (9 lines with hero films), educational videos, year-end greeting, newsletters, media ads, spec sheets, email signatures, and retail stationery."
+      es: "Proceso integral de estrategia y dirección creativa (en curso), realizado en conjunto con Virginia 'Vicky' López (Gerencia de Marketing de Escorihuela Gascón) como dupla de trabajo y codirección del proyecto, para ordenar y diferenciar todo el portfolio de la bodega. Abarca Brandbook y Estrategia, Key Message Matrix, Brochure y Presentación Institucional, Q&A Institucional, Bio & Q&A de Matías Ciciani Soler, Guidelines Visuales por línea, Manual Fotográfico (Brand Documentary), Manual de Cobertura de Eventos, Producción Fotográfica Integral multi-línea 2025—2026 (incl. equipo COMEX, visita Matthew Luczy e inserts), campaña y lanzamiento de Colección Rosaura (efecto Lindy, evento y dos producciones fotográficas), Pequeñas Producciones (incl. articulación chef), Jóvenes Talentos, naming President's Partida Especial, Estiba EG-1884, web completa ES/EN (9 líneas con videos hero), videos educativos, salutación de fin de año, newsletters, pauta en medios, fichas técnicas, firmas digitales y papelería de tienda.",
+      en: "Ongoing end-to-end strategy and creative direction built in true partnership with Virginia 'Vicky' López (Marketing Manager, Escorihuela Gascón), co-directing every decision together to sharpen and differentiate the entire winery portfolio. Scope spans Brandbook & Strategy, Key Message Matrix, Institutional Brochure & Deck, Institutional Q&A, Bio & Q&A for Matías Ciciani Soler, line-by-line Visual Guidelines, Photography Manual (Brand Documentary), Event Coverage Manual, cross-line 2025—2026 photo production (incl. COMEX team, Matthew Luczy visit, and inserts), Colección Rosaura campaign & launch (Lindy effect, event, and two photo shoots), Pequeñas Producciones (incl. chef pairing), Jóvenes Talentos, naming for President's Partida Especial, Estiba EG-1884, full bilingual ES/EN website (9 lines with hero films), educational videos, year-end greeting, newsletters, media ads, spec sheets, email signatures, and retail stationery."
     },
     unfilteredDescription: {
-      es: "El problema era claro: una bodega histórica de 1884 con muchísimas líneas hablando todas demasiado parecido y un código visual que necesitaba aire de lujo actual. Laburando mano a mano con Vicky López armamos el sistema entero antes de salir a disparar una sola cámara: 21 carpetas de entregables reales que van desde la Key Message Matrix, la bio de Matías Ciciani Soler y los manuales de foto y eventos hasta el lanzamiento de Colección Rosaura, Pequeñas Producciones con chef, el naming de President's Partida Especial, la Estiba EG-1884, la web completa ES/EN de 9 líneas con videos hero, papelería de tienda, newsletters, firmas digitales y fichas técnicas. Orden de verdad, escala grande y ejecución al milímetro.",
-      en: "The brief was clear: a historic 1884 winery with a broad lineup speaking in too similar a voice, needing a contemporary luxury reset without erasing its weight. Working side by side with Vicky López, we built the entire backbone before calling action: 21 folders of real deliverables ranging from the Key Message Matrix, Matías Ciciani Soler's bio & Q&A, and documentary photo/event manuals to the Colección Rosaura launch, Pequeñas Producciones with a guest chef, President's Partida Especial naming, Estiba EG-1884, a full ES/EN website covering 9 wine lines with hero films, retail stationery, newsletters, email signatures, and tech sheets. Heavy lift, zero shortcuts."
+      es: "El problema era claro: una bodega histórica de 1884 con muchísimas líneas hablando todas demasiado parecido y un código visual que necesitaba aire de lujo actual. Acá no hubo un ida y vuelta frío de proveedor y cliente: fue trabajo en conjunto con Virginia 'Vicky' López (Gerencia de Marketing), tomando decisiones codo a codo para armar el sistema entero antes de salir a disparar una sola cámara. 21 carpetas de entregables reales que van desde la Key Message Matrix, la bio de Matías Ciciani Soler y los manuales de foto y eventos hasta el lanzamiento de Colección Rosaura, Pequeñas Producciones con chef, el naming de President's Partida Especial, la Estiba EG-1884, la web completa ES/EN de 9 líneas con videos hero, papelería de tienda, newsletters, firmas digitales y fichas técnicas. Orden de verdad, escala grande y ejecución al milímetro.",
+      en: "The brief was clear: a historic 1884 winery with a broad lineup speaking in too similar a voice, needing a contemporary luxury reset without erasing its weight. This was never a stiff vendor-client handoff — it was built shoulder to shoulder with Virginia 'Vicky' López (Marketing Manager) as a true working partnership, locking down the entire backbone before calling action. 21 folders of real deliverables ranging from the Key Message Matrix, Matías Ciciani Soler's bio & Q&A, and documentary photo/event manuals to the Colección Rosaura launch, Pequeñas Producciones with a guest chef, President's Partida Especial naming, Estiba EG-1884, a full ES/EN website covering 9 wine lines with hero films, retail stationery, newsletters, email signatures, and tech sheets. Heavy lift, zero shortcuts."
     },
     directorsNote: {
       es: "Actualizar una bodega con más de 140 años sin congelarla en una vitrina ni disfrazarla de moda pasajera: ahí estuvo el verdadero juego estratégico.",
@@ -62,7 +62,7 @@ export const PROJECTS = [
     ],
     credits: [
       { role: "Dirección Creativa & Estrategia", name: "Gianluca Gallerani" },
-      { role: "Gerencia de Marketing (Cliente)", name: "Virginia \"Vicky\" López" },
+      { role: "Trabajo en conjunto & Gerencia de Marketing", name: "Virginia \"Vicky\" López" },
       { role: "Enología · Bio & Q&A", name: "Matías Ciciani Soler" },
       { role: "Alcance", name: "21 frentes · Estrategia, Brandbook, Web, Campañas & Producciones" }
     ],
@@ -92,18 +92,21 @@ export const PROJECTS = [
       {
         id: "eg-produccion",
         num: "02",
-        title: { es: "Producción Fotográfica Integral & Nuevo Lenguaje Visual", en: "Cross-Line Photography Production & Visual Language" },
+        title: { es: "Producción Fotográfica Integral & Todas las Líneas", en: "Cross-Line Photography Production & Full Portfolio" },
         desc: {
-          es: "Producción multi-línea 2025—2026 (incluyendo Miguel Escorihuela Gascón, equipo COMEX, visita de Matthew Luczy e inserts) que bajó a tierra el Manual Fotográfico Brand Documentary y los guidelines por línea.",
-          en: "Cross-line 2025—2026 production (including Miguel Escorihuela Gascón, the COMEX team, Matthew Luczy's visit, and inserts) bringing the Brand Documentary photography manual and line guidelines to life."
+          es: "Producción multi-línea 2025—2026 abarcando Escorihuela Gascón, Gran Reserva, Organic, The President's Blend, MEG, DON y Miguel Escorihuela Gascón (incl. equipo COMEX, visita de Matthew Luczy e inserts), bajando a tierra el Manual Fotográfico Brand Documentary.",
+          en: "Cross-line 2025—2026 production spanning Escorihuela Gascón, Gran Reserva, Organic, The President's Blend, MEG, DON, and Miguel Escorihuela Gascón (incl. the COMEX team, Matthew Luczy's visit, and inserts), bringing the Brand Documentary photography manual to life."
         },
         media: [
-          { type: "image", src: "./assets/escorihuela/foto2026-01.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-02.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-03.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-04.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-05.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-06.jpg" }
+          { type: "image", src: "./assets/escorihuela/linea-eg.jpg" },
+          { type: "image", src: "./assets/escorihuela/linea-gran-reserva.jpg" },
+          { type: "image", src: "./assets/escorihuela/linea-organic.jpg" },
+          { type: "image", src: "./assets/escorihuela/linea-president.jpg" },
+          { type: "image", src: "./assets/escorihuela/linea-meg.jpg" },
+          { type: "image", src: "./assets/escorihuela/linea-don.jpg" },
+          { type: "image", src: "./assets/escorihuela/foto2026-018.jpg" },
+          { type: "image", src: "./assets/escorihuela/foto2026-029.jpg" },
+          { type: "image", src: "./assets/escorihuela/foto2026-07.jpg" }
         ]
       },
       {
@@ -157,7 +160,7 @@ export const PROJECTS = [
     },
     credits: [
       { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Filmmaker & Edición", name: "Lucas Sartori" },
+      { role: "Filmmaker & Edición", name: "Lucas Attori" },
       { role: "Producción General", name: "Agostina Savina, Claudia La Fata" },
       { role: "Diseño Gráfico", name: "Emiliana López" },
       { role: "Redacción", name: "Bernarda Bastías" },
@@ -263,7 +266,6 @@ export const PROJECTS = [
     index: "04",
     featured: true,
     layout: "hero-wide",
-    liveIsoStage: true,
     livingCaseUrl: "./cases/parley/index.html",
     livingCaseBadge: { es: "CASO VIVO · 8 SECCIONES", en: "LIVING CASE · 8 SECTIONS" },
     title: "PARLEY — ALTA COCTELERÍA",
@@ -297,9 +299,9 @@ export const PROJECTS = [
       { role: "Dirección Creativa & Concepto", name: "Gianluca Gallerani" },
       { role: "Diseño Gráfico", name: "Camila López" }
     ],
-    cover: "./assets/parley/iso-animado.svg",
+    cover: "./assets/parley/mockup-01.jpg",
     media: [
-      { type: "image", src: "./assets/parley/iso-animado.svg" },
+      { type: "image", src: "./assets/parley/mockup-01.jpg" },
       { type: "image", src: "./assets/parley/01.jpg" },
       { type: "image", src: "./assets/parley/02.png" }
     ]
@@ -459,7 +461,7 @@ export const PROJECTS = [
       { role: "Diseño", name: "ODD LAB" },
       { role: "Arquitectura", name: "Ivana Bernardos" }
     ],
-    cover: "./assets/chapas/mockup-01.jpg",
+    cover: "./cases/chapas/assets/render-fachada-noche.jpg",
     media: [
       { type: "image", src: "./assets/chapas/mockup-01.jpg" },
       { type: "image", src: "./assets/chapas/mockup-02.jpg" },
@@ -486,8 +488,8 @@ export const PROJECTS = [
     role: { es: "Dirección Creativa", en: "Creative Direction" },
     discipline: { es: "Rebranding · Letrista · Interiorismo · Redes", en: "Rebranding · Sign Painting · Interiors · Social" },
     tagline: {
-      es: "Rebranding de una esquina histórica de Caballito tras 15 años sin renovarse: de 'bar de sabios' a clásico de barrio en seis tiempos.",
-      en: "Refreshing a historic Caballito corner after 15 untouched years: from 'philosophers' bar' to a six-shift neighborhood classic."
+      es: "Clásico de barrio en Caballito: rebranding de una esquina histórica tras 15 años sin renovarse, pensada en seis tiempos.",
+      en: "A Caballito neighborhood classic: refreshing a historic corner after 15 untouched years across six daily shifts."
     },
     unfilteredTagline: {
       es: "Quince años sin tocar una esquina al lado de Filosofía y Letras: le sacamos la pose académica y la convertimos en un clásico porteño que sirve todo el día.",
@@ -749,7 +751,6 @@ export const PROJECTS = [
     },
     credits: [
       { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Foto Foodporn", name: "@road.films" },
       { role: "Equipo", name: "PAGE." }
     ],
     cover: "./assets/burgerhood-foodporn/01.jpg",
@@ -766,7 +767,6 @@ export const PROJECTS = [
           { type: "image", src: "./assets/burgerhood-foodporn/01.jpg" },
           { type: "image", src: "./assets/burgerhood-foodporn/02.jpg" },
           { type: "image", src: "./assets/burgerhood-foodporn/03.jpg" },
-          { type: "image", src: "./assets/burgerhood-foodporn/04.jpg" },
           { type: "image", src: "./assets/burgerhood-foodporn/05.jpg" },
           { type: "image", src: "./assets/burgerhood-foodporn/06.jpg" }
         ]
@@ -1043,8 +1043,8 @@ export const PROJECTS = [
       en: "Six continuous years inside Universo Vigil (2019—2025) leading creative direction, art direction, photography, and film for Casa Vigil / El Enemigo in Chachingo. The goal was always matching Alejandro Vigil's wines with imagery reflecting real craft, warmth, and local ingredients."
     },
     unfilteredDescription: {
-      es: "Fueron seis años intensos construyendo criterio sobre la marcha. El verdadero desafío fuera de cámara era seguirle el ritmo a la velocidad mental de Ale Vigil en pleno auge global de la bodega: diez ideas por minuto, estándares altísimos y cero margen para la foto fría de catálogo. Entre Chachingo, Fer Forni, Lucas Sartori y el equipo de PAGE. bajamos una narrativa visual que se siente cercana y real.",
-      en: "Six years that doubled as a masterclass. Honestly, the toughest part off camera was keeping up with Ale Vigil's brain during the winery's global boom — ten ideas a minute, sky-high standards, and zero patience for sterile catalog shots. Together with Fer Forni, Lucas Sartori, and PAGE., we kept the visuals as grounded and sharp as the wines."
+      es: "Fueron seis años intensos construyendo criterio sobre la marcha. El verdadero desafío fuera de cámara era seguirle el ritmo a la velocidad mental de Ale Vigil en pleno auge global de la bodega: diez ideas por minuto, estándares altísimos y cero margen para la foto fría de catálogo. Entre Chachingo, Fer Forni, Lucas Attori y el equipo de PAGE. bajamos una narrativa visual que se siente cercana y real.",
+      en: "Six years that doubled as a masterclass. Honestly, the toughest part off camera was keeping up with Ale Vigil's brain during the winery's global boom — ten ideas a minute, sky-high standards, and zero patience for sterile catalog shots. Together with Fer Forni, Lucas Attori, and PAGE., we kept the visuals as grounded and sharp as the wines."
     },
     directorsNote: {
       es: "Cuando una bodega crece al ritmo de la cabeza de Ale Vigil, o aprendés a editar rápido o te pasan por arriba.",
@@ -1053,7 +1053,7 @@ export const PROJECTS = [
     credits: [
       { role: "Dirección Creativa & de Arte", name: "Gianluca Gallerani" },
       { role: "Foto / Video", name: "Fer Forni" },
-      { role: "Foto / Video", name: "Lucas Sartori" },
+      { role: "Foto / Video", name: "Lucas Attori" },
       { role: "Equipo", name: "PAGE." }
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2e85c30d-b02e-4649-8381-a861337491ea_carw_16x9x32.jpg?h=772a0d2a7ee3446f55daecfd2b1ff422",

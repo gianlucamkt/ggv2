@@ -1,7 +1,6 @@
 import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261218";
 import { COPY } from "./data/i18n.js?v=20261218";
 import { createHeroReel } from "./hero-reel.js?v=20261218";
-import { mountParleyIsoStages } from "./parley-iso-stage.js?v=20261218";
 
 const state = {
   lang: "es",
@@ -14,10 +13,16 @@ const state = {
 };
 
 let heroReel = null;
-let disposeParleyStages = null;
 
 const FOCAL_PROJECTS = PROJECTS.filter((p) => p.featured);
 const projectById = new Map(PROJECTS.map((p) => [p.id, p]));
+
+function getProjectCover(p) {
+  if (p && p.id === "parley" && /iso-animado\.svg$/i.test(p.cover || "")) {
+    return "./assets/parley/mockup-01.jpg";
+  }
+  return p ? p.cover : "";
+}
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -54,7 +59,7 @@ function getDict() {
 }
 
 // ==================== I18N ====================
-function applyLanguage(lang) {
+function applyLanguage(lang, { skipLivingSync = false } = {}) {
   state.lang = lang;
   document.documentElement.lang = lang;
   const dict = getDict();
@@ -99,15 +104,52 @@ function applyLanguage(lang) {
   renderClients();
   updateFocalSlide(state.focalIndex, false);
   if (state.activeProjectId) {
-    renderModalContent(state.activeProjectId);
+    const activeProject = projectById.get(state.activeProjectId);
+    if (!(skipLivingSync && activeProject && activeProject.livingCaseUrl)) {
+      renderModalContent(state.activeProjectId, { preserveScroll: true });
+    }
   }
 }
 
 function updateUnfilteredLabel() {
-  const label = $(".unfiltered-toggle .toggle-text");
-  if (!label) return;
   const dict = getDict();
-  label.textContent = state.unfiltered ? dict.nav.unfilteredOn : dict.nav.unfiltered;
+  const text = state.unfiltered ? dict.nav.unfilteredOn : dict.nav.unfiltered;
+  const headerToggle = $("#unfilteredToggle");
+  if (headerToggle) {
+    headerToggle.setAttribute("aria-pressed", String(state.unfiltered));
+    const label = $(".toggle-text", headerToggle);
+    if (label) label.textContent = text;
+  }
+  const modalToggle = $("#caseUnfilteredToggle");
+  if (modalToggle) {
+    modalToggle.setAttribute("aria-pressed", String(state.unfiltered));
+    modalToggle.classList.toggle("is-active", state.unfiltered);
+    const label = $(".toggle-text", modalToggle);
+    if (label) label.textContent = text;
+  }
+}
+
+function setUnfiltered(nextState, { withBurn = false, fromChild = false } = {}) {
+  if (isBurning) return;
+  const target = Boolean(nextState);
+  const applyState = () => {
+    state.unfiltered = target;
+    document.body.classList.toggle("is-unfiltered", state.unfiltered);
+    const tooltip = $("#unfilteredTooltip");
+    if (tooltip) tooltip.classList.remove("is-visible");
+    if (heroReel) heroReel.setMode(state.unfiltered ? "unfiltered" : "normal", true);
+    if (fromChild) {
+      const frame = $("#livingCaseFrame");
+      if (frame) frame.dataset.mode = state.unfiltered ? "unfiltered" : "normal";
+    }
+    applyLanguage(state.lang, { skipLivingSync: fromChild });
+  };
+
+  if (withBurn) {
+    runBurnTransition(target, applyState);
+  } else {
+    applyState();
+  }
 }
 
 // ==================== HERO FOCAL FRAME ====================
@@ -136,6 +178,7 @@ function updateFocalSlide(idx, restartProgress = true) {
   const role = $("#focalRole");
   const counter = $("#focalCounter");
   const bar = $("#focalProgressBar");
+  const coverSrc = getProjectCover(project);
 
   const applyMeta = () => {
     title.textContent = project.title;
@@ -145,7 +188,7 @@ function updateFocalSlide(idx, restartProgress = true) {
 
   if (!img.getAttribute("src") || img.dataset.projectId === project.id) {
     if (img.dataset.projectId !== project.id) {
-      img.src = project.cover;
+      img.src = coverSrc;
       img.dataset.projectId = project.id;
     }
     img.alt = project.title;
@@ -154,7 +197,7 @@ function updateFocalSlide(idx, restartProgress = true) {
   } else {
     img.style.opacity = "0.2";
     setTimeout(() => {
-      img.src = project.cover;
+      img.src = coverSrc;
       img.dataset.projectId = project.id;
       img.alt = project.title;
       img.style.opacity = "1";
@@ -209,11 +252,6 @@ function renderFeaturedProjects() {
   const container = $("#featuredProjects");
   if (!container) return;
 
-  if (typeof disposeParleyStages === "function") {
-    disposeParleyStages();
-    disposeParleyStages = null;
-  }
-
   const featured = PROJECTS.filter((p) => p.featured);
   const dict = getDict();
   container.innerHTML = featured
@@ -221,7 +259,7 @@ function renderFeaturedProjects() {
       (p) => `
       <article class="editorial-card layout-${p.layout}${p.livingCaseUrl ? " is-living-card" : ""} reveal is-in" data-project-id="${p.id}" data-cursor="${p.livingCaseUrl ? (dict.work.viewLivingCase || dict.work.viewCase) : dict.work.viewCase}">
         <div class="editorial-media">
-          ${p.liveIsoStage ? `<div class="parley-iso-stage" aria-label="${p.title}"></div>` : `<img src="${p.cover}" alt="${p.title}" loading="lazy" />`}
+          <img src="${getProjectCover(p)}" alt="${p.title}" loading="lazy" />
           <span class="role-badge">${p.role[state.lang]}</span>
           <span class="media-count-badge">${p.livingCaseUrl ? '<span class="living-dot" aria-hidden="true"></span>' : ""}${getMediaSummary(p)}</span>
         </div>
@@ -246,7 +284,6 @@ function renderFeaturedProjects() {
     )
     .join("");
 
-  disposeParleyStages = mountParleyIsoStages(container);
   $$(".editorial-card", container).forEach((card) => {
     card.addEventListener("click", () => openCaseModal(card.dataset.projectId));
   });
@@ -454,6 +491,10 @@ function renderClients() {
     .map((c) => {
       const isVigil = isUniversoVigil(c);
       const note = getClientNote(c);
+      const sectorText =
+        isVigil && typeof c.sector === "string"
+          ? c.sector.replace(/^Universo Vigil\s*·\s*/i, "")
+          : c.sector;
       return `
       <button type="button" class="client-cell" data-project-id="${c.projectId}">
         <div class="client-cell-top">
@@ -466,7 +507,7 @@ function renderClients() {
         ${isVigil ? `<span class="client-universe-tag">${vigilLabel}</span>` : ""}
         ${note ? `<p class="client-cell-note">${note}</p>` : ""}
         <div class="client-cell-meta">
-          <span>${c.sector}</span>
+          <span>${sectorText}</span>
           <span>${c.origin}</span>
         </div>
       </button>
@@ -526,7 +567,36 @@ function closeCaseModal() {
   modal.classList.remove("is-open", "is-living-case");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
-  $("#caseBody").innerHTML = "";
+  const caseBody = $("#caseBody");
+  caseBody.innerHTML = "";
+  delete caseBody.dataset.projectId;
+  delete caseBody.dataset.lang;
+}
+
+function ensureCaseUnfilteredToggle() {
+  const closeBtn = $("#caseClose");
+  if (!closeBtn || $("#caseUnfilteredToggle")) {
+    updateUnfilteredLabel();
+    return;
+  }
+  const topbar = closeBtn.parentNode;
+  if (!topbar) return;
+  let actions = $(".case-topbar-actions", topbar);
+  if (!actions) {
+    actions = document.createElement("div");
+    actions.className = "case-topbar-actions";
+    topbar.insertBefore(actions, closeBtn);
+    actions.appendChild(closeBtn);
+  }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "caseUnfilteredToggle";
+  btn.className = "case-unfiltered-toggle meta-label";
+  btn.setAttribute("aria-pressed", String(state.unfiltered));
+  btn.innerHTML = `<span class="toggle-dot" aria-hidden="true"></span><span class="toggle-text"></span>`;
+  btn.addEventListener("click", () => setUnfiltered(!state.unfiltered));
+  actions.insertBefore(btn, closeBtn);
+  updateUnfilteredLabel();
 }
 
 function buildLivingCaseUrl(p, next) {
@@ -560,14 +630,19 @@ function syncLivingCase(p, next) {
     return;
   }
 
+  const caseBody = $("#caseBody");
+  delete caseBody.dataset.projectId;
+  delete caseBody.dataset.lang;
   const url = buildLivingCaseUrl(p, next);
-  $("#caseBody").innerHTML = `<iframe class="living-case-frame" id="livingCaseFrame" src="${url}" title="${p.title}" data-project-id="${p.id}" data-lang="${state.lang}" data-mode="${mode}" allow="fullscreen"></iframe>`;
+  caseBody.innerHTML = `<iframe class="living-case-frame" id="livingCaseFrame" src="${url}" title="${p.title}" data-project-id="${p.id}" data-lang="${state.lang}" data-mode="${mode}" allow="fullscreen"></iframe>`;
 }
 
-function renderModalContent(projectId) {
+function renderModalContent(projectId, { preserveScroll = false } = {}) {
   const idx = PROJECTS.findIndex((p) => p.id === projectId);
   const p = PROJECTS[idx];
   if (!p) return;
+
+  ensureCaseUnfilteredToggle();
 
   const modal = $("#caseModal");
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
@@ -580,8 +655,32 @@ function renderModalContent(projectId) {
   }
 
   modal.classList.remove("is-living-case");
-
   $("#modalIndex").textContent = `${p.index} / ${p.client} · ${getMediaSummary(p)}`;
+
+  const caseBody = $("#caseBody");
+  if (
+    preserveScroll &&
+    caseBody.dataset.projectId === p.id &&
+    caseBody.dataset.lang === state.lang &&
+    $(".case-tagline", caseBody)
+  ) {
+    const taglineEl = $(".case-tagline", caseBody);
+    if (taglineEl) taglineEl.textContent = getProjectTagline(p);
+    const descEl = $(".case-desc", caseBody);
+    if (descEl) descEl.textContent = getProjectDescription(p);
+    const metaLabels = $$(".case-meta-item .meta-label", caseBody);
+    const expectedLabels = [m.role, m.client, m.location, m.year];
+    metaLabels.forEach((el, i) => {
+      if (expectedLabels[i]) el.textContent = expectedLabels[i];
+    });
+    const creditsLabel = $(".case-credits-label", caseBody);
+    if (creditsLabel) creditsLabel.textContent = m.credits;
+    const nextSpan = $("#nextProjectBtn span", caseBody);
+    if (nextSpan) nextSpan.textContent = `${m.nextProject} ${next.title}`;
+    return;
+  }
+
+  const prevScrollTop = preserveScroll ? caseBody.scrollTop : 0;
 
   let gallerySectionHtml = "";
   if (p.chapters && p.chapters.length) {
@@ -616,7 +715,7 @@ function renderModalContent(projectId) {
     gallerySectionHtml = renderMediaGrid(p.media || [], p.title);
   }
 
-  $("#caseBody").innerHTML = `
+  caseBody.innerHTML = `
     <h2 class="case-hero-title">${p.title}</h2>
     <p class="case-tagline">${getProjectTagline(p)}</p>
 
@@ -645,7 +744,7 @@ function renderModalContent(projectId) {
         ${p.directorsNote ? `<div class="director-note">${p.directorsNote[state.lang]}</div>` : ""}
       </div>
       <div>
-        <div class="meta-label muted" style="margin-bottom: 14px;">${m.credits}</div>
+        <div class="meta-label muted case-credits-label" style="margin-bottom: 14px;">${m.credits}</div>
         <div class="credits-list">
           ${p.credits
             .map(
@@ -672,9 +771,12 @@ function renderModalContent(projectId) {
     </div>
   `;
 
-  $$(".chapter-pill", $("#caseBody")).forEach((pill) => {
+  caseBody.dataset.projectId = p.id;
+  caseBody.dataset.lang = state.lang;
+
+  $$(".chapter-pill", caseBody).forEach((pill) => {
     pill.addEventListener("click", () => {
-      $$(".chapter-pill", $("#caseBody")).forEach((b) => b.classList.remove("is-active"));
+      $$(".chapter-pill", caseBody).forEach((b) => b.classList.remove("is-active"));
       pill.classList.add("is-active");
       const target = document.getElementById(pill.dataset.chapterTarget);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -686,15 +788,27 @@ function renderModalContent(projectId) {
   });
 
   // Bind Lightbox on all gallery images inside the case study
-  const galleryImgs = $$(".editorial-media-grid img", $("#caseBody"));
+  const galleryImgs = $$(".editorial-media-grid img", caseBody);
   const galleryUrls = galleryImgs.map((img) => img.src);
   galleryImgs.forEach((img, i) => {
     img.addEventListener("click", () => openLightbox(galleryUrls, i));
   });
 
-  // Reset case reading progress bar
+  if (preserveScroll) {
+    caseBody.scrollTop = prevScrollTop;
+  }
+
+  // Sync case reading progress bar
   const readBar = $("#caseReadProgress");
-  if (readBar) readBar.style.width = "0%";
+  if (readBar) {
+    if (preserveScroll) {
+      const max = caseBody.scrollHeight - caseBody.clientHeight;
+      const pct = max > 0 ? Math.min(100, (caseBody.scrollTop / max) * 100) : 0;
+      readBar.style.width = `${pct.toFixed(2)}%`;
+    } else {
+      readBar.style.width = "0%";
+    }
+  }
 }
 
 // ==================== FULL-SCREEN LIGHTBOX ====================
@@ -998,29 +1112,9 @@ function init() {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
 
-  const toggleUnfilteredMode = (withBurn = false) => {
-    if (isBurning) return;
-    const nextState = !state.unfiltered;
-    const applyState = () => {
-      state.unfiltered = nextState;
-      document.body.classList.toggle("is-unfiltered", state.unfiltered);
-      $("#unfilteredToggle").setAttribute("aria-pressed", String(state.unfiltered));
-      const tooltip = $("#unfilteredTooltip");
-      if (tooltip) tooltip.classList.remove("is-visible");
-      if (heroReel) heroReel.setMode(state.unfiltered ? "unfiltered" : "normal", true);
-      applyLanguage(state.lang);
-    };
-
-    if (withBurn) {
-      runBurnTransition(nextState, applyState);
-    } else {
-      applyState();
-    }
-  };
-
-  $("#unfilteredToggle").addEventListener("click", () => toggleUnfilteredMode(false));
+  $("#unfilteredToggle").addEventListener("click", () => setUnfiltered(!state.unfiltered));
   const replayBtn = $("#replayUnfilteredBtn");
-  if (replayBtn) replayBtn.addEventListener("click", () => toggleUnfilteredMode(true));
+  if (replayBtn) replayBtn.addEventListener("click", () => setUnfiltered(!state.unfiltered, { withBurn: true }));
 
   $$("#archiveFilters .filter-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
@@ -1085,6 +1179,8 @@ function init() {
       closeCaseModal();
       const contact = $("#contacto");
       if (contact) contact.scrollIntoView({ behavior: "smooth" });
+    } else if (data.type === "gg-case:toggle-unfiltered") {
+      setUnfiltered(Boolean(data.unfiltered), { fromChild: true });
     }
   });
 
