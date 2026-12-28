@@ -2684,10 +2684,140 @@ body.is-unfiltered .case-unfiltered-toggle .toggle-dot,
   color: #4a4a54;
 }
 
+/* ==================== SWISS DELIVERABLES INDEX ==================== */
+.case-deliverables {
+  margin: 0 0 56px;
+  padding: 28px 0 12px;
+  border-top: 1.5px solid var(--line-strong);
+}
+
+.case-deliverables-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.deliverables-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+}
+
+.deliverable-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.deliverable-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.deliverable-text {
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: inherit;
+}
+
+/* ==================== MUSEUM-GRADE BOTTLES-3 SHOWCASE ==================== */
+.bottles-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.bottle-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bottle-card,
+.editorial-wide-frame,
+.editorial-detail-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bottle-media,
+.editorial-detail-media {
+  overflow: hidden;
+  background: #f0efe9;
+}
+
+.bottle-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.bottle-card:hover .bottle-img,
+.editorial-detail-card:hover .editorial-detail-media img,
+.editorial-wide-frame:hover img {
+  transform: scale(1.02);
+}
+
+.bottle-caption,
+.editorial-frame-caption {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.editorial-wide-frame {
+  overflow: hidden;
+}
+
+.editorial-wide-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #f0efe9;
+  cursor: zoom-in;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.editorial-detail-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.editorial-detail-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* ==================== DEFAULT EDITORIAL MEDIA GRID ==================== */
 .editorial-media-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  align-items: start;
 }
 
 .editorial-media-grid .media-span-2 {
@@ -2695,19 +2825,47 @@ body.is-unfiltered .case-unfiltered-toggle .toggle-dot,
 }
 
 .editorial-media-grid img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   background: #f0efe9;
+}
+
+.editorial-media-grid img.media-span-2 {
+  max-height: 78vh;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .deliverables-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bottle-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
   .chapter-header,
-  .editorial-media-grid {
+  .editorial-media-grid,
+  .editorial-detail-pair {
     grid-template-columns: 1fr;
   }
+
   .editorial-media-grid .media-span-2 {
     grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .deliverables-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottle-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 

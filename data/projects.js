@@ -92,21 +92,22 @@ export const PROJECTS = [
       {
         id: "eg-produccion",
         num: "02",
+        layout: "bottles-3",
         title: { es: "Producción Fotográfica Integral & Todas las Líneas", en: "Cross-Line Photography Production & Full Portfolio" },
         desc: {
           es: "Producción multi-línea 2025—2026 abarcando Escorihuela Gascón, Gran Reserva, Organic, The President's Blend, MEG, DON y Miguel Escorihuela Gascón (incl. equipo COMEX, visita de Matthew Luczy e inserts), bajando a tierra el Manual Fotográfico Brand Documentary.",
           en: "Cross-line 2025—2026 production spanning Escorihuela Gascón, Gran Reserva, Organic, The President's Blend, MEG, DON, and Miguel Escorihuela Gascón (incl. the COMEX team, Matthew Luczy's visit, and inserts), bringing the Brand Documentary photography manual to life."
         },
         media: [
-          { type: "image", src: "./assets/escorihuela/linea-eg.jpg" },
-          { type: "image", src: "./assets/escorihuela/linea-gran-reserva.jpg" },
-          { type: "image", src: "./assets/escorihuela/linea-organic.jpg" },
-          { type: "image", src: "./assets/escorihuela/linea-president.jpg" },
-          { type: "image", src: "./assets/escorihuela/linea-meg.jpg" },
-          { type: "image", src: "./assets/escorihuela/linea-don.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-018.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-029.jpg" },
-          { type: "image", src: "./assets/escorihuela/foto2026-07.jpg" }
+          { type: "image", src: "./assets/escorihuela/linea-eg.jpg", caption: "ESCORIHUELA GASCÓN", slot: "bottle" },
+          { type: "image", src: "./assets/escorihuela/linea-gran-reserva.jpg", caption: "GRAN RESERVA", slot: "bottle" },
+          { type: "image", src: "./assets/escorihuela/linea-organic.jpg", caption: "ORGANIC", slot: "bottle" },
+          { type: "image", src: "./assets/escorihuela/linea-president.jpg", caption: "THE PRESIDENT'S BLEND", slot: "bottle" },
+          { type: "image", src: "./assets/escorihuela/linea-meg.jpg", caption: "MEG", slot: "bottle" },
+          { type: "image", src: "./assets/escorihuela/linea-don.jpg", caption: "DON", slot: "bottle" },
+          { type: "image", src: "./assets/escorihuela/foto2026-029.jpg", caption: "MIGUEL ESCORIHUELA GASCÓN", slot: "wide" },
+          { type: "image", src: "./assets/escorihuela/foto2026-018.jpg", caption: "MIGUEL ESCORIHUELA — ETIQUETA", slot: "detail" },
+          { type: "image", src: "./assets/escorihuela/foto2026-07.jpg", caption: "MIGUEL ESCORIHUELA — ESCUDO", slot: "detail" }
         ]
       },
       {
@@ -496,12 +497,12 @@ export const PROJECTS = [
       en: "Fifteen years untouched near the humanities campus: we dropped the stiff academic nod and rebuilt it as an all-day Buenos Aires neighborhood staple."
     },
     description: {
-      es: "Actualización integral para una esquina emblemática de Caballito que llevaba 15 años sin renovarse. Reformulamos el histórico concepto de 'bar de sabios' (por su cercanía con Filosofía y Letras) hacia un Clásico de barrio activo en seis tiempos: desayuno, almuerzo, media tarde, cena y coctelería. Intervenimos vidriera, trabajo de letrista, cartelería, iluminación, telas, uniformes, redes y acompañamos a la agencia de lanzamiento.",
-      en: "Full transformation for a landmark Caballito corner left untouched for 15 years. We evolved its legacy 'philosophers' bar' nod (next to the Philosophy & Letters faculty) into a neighborhood classic spanning six daily moments: breakfast, lunch, afternoon coffee, dinner, and cocktails. Scope spanned storefront windows, hand-painted signage, lighting, textiles, uniforms, social media, and supporting the launch agency."
+      es: "Actualización integral para una esquina emblemática de Caballito que llevaba 15 años sin renovarse. Reformulamos el viejo perfil académico de la esquina (por su cercanía con Filosofía y Letras) hacia un Clásico de barrio activo en seis tiempos: desayuno, almuerzo, media tarde, cena y coctelería. Intervenimos vidriera, trabajo de letrista, cartelería, iluminación, telas, uniformes, redes y acompañamos a la agencia de lanzamiento.",
+      en: "Full transformation for a landmark Caballito corner left untouched for 15 years. We evolved its legacy academic wink (next to the Philosophy & Letters faculty) into a Clásico de barrio spanning six daily moments: breakfast, lunch, afternoon coffee, dinner, and cocktails. Scope spanned storefront windows, hand-painted signage, lighting, textiles, uniforms, social media, and supporting the launch agency."
     },
     unfilteredDescription: {
-      es: "Quince años parada en Caballito viviendo del mito del 'bar de sabios' por estar pegada a Puan ya no alcanzaba. La bajamos a algo más vivo y real: un Clásico de barrio que te acompaña desde el café de las ocho hasta la coctelería de la noche (seis tiempos claros). Nos metimos hasta el hueso en vidriera, letrista, carteles, luz, telas, uniformes, redes y el acompañamiento a la agencia de lanzamiento, junto a BOX Arquitectura en obra e interiorismo.",
-      en: "Hanging onto the old 'bar of sages' campus joke for 15 years wasn't going to carry the corner anymore. We turned it into a lively neighborhood classic built to earn its keep across six shifts, from morning espresso to late cocktails. Hands-on across windows, sign painters, lighting, textiles, uniforms, social, and guiding the launch agency alongside BOX Arquitectura on the build."
+      es: "Quince años parada en Caballito viviendo del guiño universitario de antes por estar pegada a Puan ya no alcanzaba. La bajamos a algo más vivo y real: un Clásico de barrio que te acompaña desde el café de las ocho hasta la coctelería de la noche (seis tiempos claros). Nos metimos hasta el hueso en vidriera, letrista, carteles, luz, telas, uniformes, redes y el acompañamiento a la agencia de lanzamiento, junto a BOX Arquitectura en obra e interiorismo.",
+      en: "Hanging onto the old university wink next to Puan for 15 years wasn't going to carry the corner anymore. We turned it into a lively Clásico de barrio built to earn its keep across six shifts, from morning espresso to late cocktails. Hands-on across windows, sign painters, lighting, textiles, uniforms, social, and guiding the launch agency alongside BOX Arquitectura on the build."
     },
     directorsNote: {
       es: "Las esquinas porteñas con 15 años de historia no se tiran a la basura: se afinan para bancarse otros quince.",

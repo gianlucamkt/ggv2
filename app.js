@@ -1,6 +1,6 @@
-import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261218";
-import { COPY } from "./data/i18n.js?v=20261218";
-import { createHeroReel } from "./hero-reel.js?v=20261218";
+import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229a";
+import { COPY } from "./data/i18n.js?v=20261229a";
+import { createHeroReel } from "./hero-reel.js?v=20261229a";
 
 const state = {
   lang: "es",
@@ -521,7 +521,7 @@ function renderClients() {
 }
 
 // ==================== CASE STUDY MODAL (CHAPTERS + EDITORIAL MIXED GRID + VIDEOS) ====================
-function renderMediaGrid(mediaItems, projectTitle) {
+function renderDefaultMediaGrid(mediaItems, projectTitle) {
   return `
     <div class="editorial-media-grid">
       ${mediaItems
@@ -544,11 +544,78 @@ function renderMediaGrid(mediaItems, projectTitle) {
           }
           // Editorial rhythm: first image and every 3rd image spans full width; pairs sit side-by-side
           const isWide = i === 0 || i % 3 === 0 || mediaItems.length === 1;
-          return `<img class="${isWide ? "media-span-2" : ""}" src="${item.src}" alt="${projectTitle} — ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}" />`;
+          return `<img class="${isWide ? "media-span-2" : ""}" src="${item.src}" alt="${item.caption || `${projectTitle} — ${i + 1}`}" loading="${i < 2 ? "eager" : "lazy"}" />`;
         })
         .join("")}
     </div>
   `;
+}
+
+function renderMediaGrid(mediaItems, projectTitle, layout) {
+  if (layout === "bottles-3") {
+    const bottles = mediaItems.filter((item) => item.slot === "bottle");
+    const wides = mediaItems.filter((item) => item.slot === "wide");
+    const details = mediaItems.filter((item) => item.slot === "detail");
+    const others = mediaItems.filter((item) => !["bottle", "wide", "detail"].includes(item.slot));
+    const parts = [];
+
+    if (bottles.length) {
+      parts.push(`
+        <div class="bottle-showcase-grid">
+          ${bottles
+            .map(
+              (item, i) => `
+              <figure class="bottle-card">
+                <div class="bottle-media">
+                  <img class="bottle-img" src="${item.src}" alt="${item.caption || `${projectTitle} — ${i + 1}`}" loading="${i < 3 ? "eager" : "lazy"}" />
+                </div>
+                ${item.caption ? `<figcaption class="bottle-caption meta-label">${item.caption}</figcaption>` : ""}
+              </figure>
+            `
+            )
+            .join("")}
+        </div>
+      `);
+    }
+
+    if (wides.length) {
+      wides.forEach((item, i) => {
+        parts.push(`
+          <figure class="editorial-wide-frame">
+            <img src="${item.src}" alt="${item.caption || `${projectTitle} — wide ${i + 1}`}" loading="lazy" />
+            ${item.caption ? `<figcaption class="editorial-frame-caption meta-label">${item.caption}</figcaption>` : ""}
+          </figure>
+        `);
+      });
+    }
+
+    if (details.length) {
+      parts.push(`
+        <div class="editorial-detail-pair">
+          ${details
+            .map(
+              (item, i) => `
+              <figure class="editorial-detail-card">
+                <div class="editorial-detail-media">
+                  <img src="${item.src}" alt="${item.caption || `${projectTitle} — detail ${i + 1}`}" loading="lazy" />
+                </div>
+                ${item.caption ? `<figcaption class="editorial-frame-caption meta-label">${item.caption}</figcaption>` : ""}
+              </figure>
+            `
+            )
+            .join("")}
+        </div>
+      `);
+    }
+
+    if (others.length) {
+      parts.push(renderDefaultMediaGrid(others, projectTitle));
+    }
+
+    return `<div class="bottles-showcase">${parts.join("")}</div>`;
+  }
+
+  return renderDefaultMediaGrid(mediaItems, projectTitle);
 }
 
 function openCaseModal(projectId) {
@@ -601,7 +668,7 @@ function ensureCaseUnfilteredToggle() {
 
 function buildLivingCaseUrl(p, next) {
   const mode = state.unfiltered ? "unfiltered" : "normal";
-  return `${p.livingCaseUrl}?lang=${state.lang}&mode=${mode}&next=${encodeURIComponent(next.title)}&v=20261218`;
+  return `${p.livingCaseUrl}?lang=${state.lang}&mode=${mode}&next=${encodeURIComponent(next.title)}&v=20261229a`;
 }
 
 function syncLivingCase(p, next) {
@@ -657,6 +724,9 @@ function renderModalContent(projectId, { preserveScroll = false } = {}) {
   modal.classList.remove("is-living-case");
   $("#modalIndex").textContent = `${p.index} / ${p.client} · ${getMediaSummary(p)}`;
 
+  const deliverablesLabel =
+    m.deliverables || (state.lang === "es" ? "ENTREGABLES" : "DELIVERABLES");
+
   const caseBody = $("#caseBody");
   if (
     preserveScroll &&
@@ -675,12 +745,39 @@ function renderModalContent(projectId, { preserveScroll = false } = {}) {
     });
     const creditsLabel = $(".case-credits-label", caseBody);
     if (creditsLabel) creditsLabel.textContent = m.credits;
+    const delivLabelEl = $(".case-deliverables-label", caseBody);
+    if (delivLabelEl) delivLabelEl.textContent = deliverablesLabel;
     const nextSpan = $("#nextProjectBtn span", caseBody);
     if (nextSpan) nextSpan.textContent = `${m.nextProject} ${next.title}`;
     return;
   }
 
   const prevScrollTop = preserveScroll ? caseBody.scrollTop : 0;
+
+  let deliverablesHtml = "";
+  if (p.deliverables && p.deliverables.length) {
+    deliverablesHtml = `
+      <section class="case-deliverables" aria-label="${deliverablesLabel}">
+        <div class="case-deliverables-head">
+          <span class="meta-label muted case-deliverables-label">${deliverablesLabel}</span>
+          <span class="meta-label accent-violet-text">${String(p.deliverables.length).padStart(2, "0")}</span>
+        </div>
+        <ol class="deliverables-grid">
+          ${p.deliverables
+            .map((d, i) => {
+              const text = typeof d === "string" ? d : d[state.lang] || d.es || d.en || "";
+              return `
+                <li class="deliverable-item">
+                  <span class="deliverable-num">${String(i + 1).padStart(2, "0")}</span>
+                  <span class="deliverable-text">${text}</span>
+                </li>
+              `;
+            })
+            .join("")}
+        </ol>
+      </section>
+    `;
+  }
 
   let gallerySectionHtml = "";
   if (p.chapters && p.chapters.length) {
@@ -705,14 +802,14 @@ function renderModalContent(projectId, { preserveScroll = false } = {}) {
             </div>
             <p class="chapter-desc">${ch.desc[state.lang]}</p>
           </div>
-          ${renderMediaGrid(ch.media, `${p.title} — ${ch.title[state.lang]}`)}
+          ${renderMediaGrid(ch.media, `${p.title} — ${ch.title[state.lang]}`, ch.layout)}
         </section>
       `
       )
       .join("");
     gallerySectionHtml = chapterNav + chaptersHtml;
   } else {
-    gallerySectionHtml = renderMediaGrid(p.media || [], p.title);
+    gallerySectionHtml = renderMediaGrid(p.media || [], p.title, p.galleryLayout);
   }
 
   caseBody.innerHTML = `
@@ -760,6 +857,8 @@ function renderModalContent(projectId, { preserveScroll = false } = {}) {
       </div>
     </div>
 
+    ${deliverablesHtml}
+
     <div class="case-gallery">
       ${gallerySectionHtml}
     </div>
@@ -788,7 +887,10 @@ function renderModalContent(projectId, { preserveScroll = false } = {}) {
   });
 
   // Bind Lightbox on all gallery images inside the case study
-  const galleryImgs = $$(".editorial-media-grid img", caseBody);
+  const galleryImgs = $$(
+    ".editorial-media-grid img, .bottle-showcase-grid img, .editorial-wide-frame img, .editorial-detail-pair img",
+    caseBody
+  );
   const galleryUrls = galleryImgs.map((img) => img.src);
   galleryImgs.forEach((img, i) => {
     img.addEventListener("click", () => openLightbox(galleryUrls, i));
