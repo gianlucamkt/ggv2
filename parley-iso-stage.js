@@ -11,8 +11,15 @@ const ANCHOR_POINTS = [
   [662, 921], [1256, 921], [959, 911]
 ];
 
+const FALLBACK_GRADIENT =
+  "radial-gradient(circle at 45% 42%, #cf3b3d 0%, #a52d2e 42%, #4a0f10 78%, #0b0505 100%)";
+
 const FRAG_SHADER = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 r;
 uniform float t;
 uniform vec2 m;
@@ -49,55 +56,144 @@ function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
 }
 
-function initWebGLFluid(canvas, getPointer, isVisible, reduced) {
+function compileShader(gl, type, src) {
+  const sh = gl.createShader(type);
+  if (!sh) return null;
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    console.warn("Parley shader compile failed:", gl.getShaderInfoLog(sh));
+    gl.deleteShader(sh);
+    return null;
+  }
+  return sh;
+}
+
+function createWebGLFluid(canvas, getPointer) {
   let gl = null;
-  try {
-    gl = canvas.getContext("webgl", { antialias: false, alpha: false });
-  } catch (e) {
-    gl = null;
-  }
+  let prog = null;
+  let buf = null;
+  let uR = null;
+  let uT = null;
+  let uM = null;
+  let contextLost = false;
+  let ready = false;
 
-  if (!gl) {
-    canvas.style.background = "radial-gradient(circle at 45% 42%, #cf3b3d 0%, #a52d2e 42%, #4a0f10 78%, #0b0505 100%)";
-    return () => {};
-  }
-
-  const compile = (type, src) => {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    return sh;
-  };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT_SHADER));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG_SHADER));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    canvas.style.background = "radial-gradient(circle at 45% 42%, #cf3b3d 0%, #a52d2e 42%, #4a0f10 78%, #0b0505 100%)";
-    return () => {};
-  }
-
-  gl.useProgram(prog);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, "a");
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-  const uR = gl.getUniformLocation(prog, "r");
-  const uT = gl.getUniformLocation(prog, "t");
-  const uM = gl.getUniformLocation(prog, "m");
-
+  let cachedWidth = 0;
+  let cachedHeight = 0;
   let mx = 0.5;
   let my = 0.5;
-  let rafId = 0;
-  const t0 = performance.now();
 
-  const resize = () => {
+  const setFallback = () => {
+    canvas.style.background = FALLBACK_GRADIENT;
+  };
+
+  const clearFallback = () => {
+    canvas.style.background = "";
+  };
+
+  const destroyGL = () => {
+    ready = false;
+    if (!gl || gl.isContextLost()) {
+      prog = null;
+      buf = null;
+      uR = null;
+      uT = null;
+      uM = null;
+      return;
+    }
+    if (buf) {
+      gl.deleteBuffer(buf);
+      buf = null;
+    }
+    if (prog) {
+      gl.deleteProgram(prog);
+      prog = null;
+    }
+    uR = null;
+    uT = null;
+    uM = null;
+  };
+
+  const initGL = () => {
+    try {
+      if (!gl) {
+        gl = canvas.getContext("webgl", {
+          antialias: false,
+          alpha: false,
+          depth: false,
+          stencil: false
+        });
+      }
+    } catch (e) {
+      gl = null;
+    }
+
+    if (!gl || gl.isContextLost()) {
+      setFallback();
+      return false;
+    }
+
+    const vert = compileShader(gl, gl.VERTEX_SHADER, VERT_SHADER);
+    const frag = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SHADER);
+    if (!vert || !frag) {
+      if (vert) gl.deleteShader(vert);
+      if (frag) gl.deleteShader(frag);
+      setFallback();
+      return false;
+    }
+
+    prog = gl.createProgram();
+    if (!prog) {
+      gl.deleteShader(vert);
+      gl.deleteShader(frag);
+      setFallback();
+      return false;
+    }
+
+    gl.attachShader(prog, vert);
+    gl.attachShader(prog, frag);
+    gl.linkProgram(prog);
+
+    gl.detachShader(prog, vert);
+    gl.detachShader(prog, frag);
+    gl.deleteShader(vert);
+    gl.deleteShader(frag);
+
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn("Parley program link failed:", gl.getProgramInfoLog(prog));
+      gl.deleteProgram(prog);
+      prog = null;
+      setFallback();
+      return false;
+    }
+
+    gl.useProgram(prog);
+    buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const loc = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    uR = gl.getUniformLocation(prog, "r");
+    uT = gl.getUniformLocation(prog, "t");
+    uM = gl.getUniformLocation(prog, "m");
+
+    clearFallback();
+    ready = true;
+    applySize(cachedWidth, cachedHeight);
+    return true;
+  };
+
+  const applySize = (cssWidth, cssHeight) => {
+    cachedWidth = cssWidth;
+    cachedHeight = cssHeight;
+    if (!ready || contextLost || !gl || gl.isContextLost()) return;
     const dpr = Math.min(1.5, window.devicePixelRatio || 1) * 0.65;
-    const w = Math.max(2, Math.round(canvas.clientWidth * dpr));
-    const h = Math.max(2, Math.round(canvas.clientHeight * dpr));
+    const w = Math.max(2, Math.round(cssWidth * dpr));
+    const h = Math.max(2, Math.round(cssHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -106,39 +202,53 @@ function initWebGLFluid(canvas, getPointer, isVisible, reduced) {
     gl.uniform2f(uR, w, h);
   };
 
-  const render = (now) => {
-    if (!isVisible() && !reduced) {
-      rafId = 0;
-      return;
-    }
-    resize();
+  const draw = (timeSec, staticFrame = false) => {
+    if (!ready || contextLost || !gl || gl.isContextLost()) return;
     const ptr = getPointer();
-    mx += (ptr.x - mx) * 0.06;
-    my += (ptr.y - my) * 0.06;
-    gl.uniform1f(uT, reduced ? 12 : (now - t0) / 1000 + 10);
+    if (staticFrame) {
+      mx = 0.5;
+      my = 0.5;
+    } else {
+      mx += (ptr.x - mx) * 0.06;
+      my += (ptr.y - my) * 0.06;
+    }
+    gl.uniform1f(uT, staticFrame ? 12 : timeSec);
     gl.uniform2f(uM, mx, my);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (!reduced) {
-      rafId = requestAnimationFrame(render);
+  };
+
+  const onContextLost = (e) => {
+    e.preventDefault();
+    contextLost = true;
+    ready = false;
+    setFallback();
+  };
+
+  const onContextRestored = () => {
+    contextLost = false;
+    if (initGL()) {
+      draw(12, true);
     }
   };
 
-  resize();
-  if (reduced) {
-    render(0);
-  } else {
-    rafId = requestAnimationFrame(render);
-  }
+  canvas.addEventListener("webglcontextlost", onContextLost);
+  canvas.addEventListener("webglcontextrestored", onContextRestored);
 
-  return (active) => {
-    if (active && !rafId && !reduced) {
-      rafId = requestAnimationFrame(render);
-    }
+  initGL();
+
+  const dispose = () => {
+    canvas.removeEventListener("webglcontextlost", onContextLost);
+    canvas.removeEventListener("webglcontextrestored", onContextRestored);
+    destroyGL();
   };
+
+  return { applySize, draw, dispose };
 }
 
 function mountStage(stage) {
-  if (stage.dataset.mounted === "1") return;
+  if (stage.dataset.mounted === "1") {
+    return typeof stage._parleyDispose === "function" ? stage._parleyDispose : () => {};
+  }
   stage.dataset.mounted = "1";
 
   stage.innerHTML = `
@@ -170,7 +280,9 @@ function mountStage(stage) {
     </svg>
   `;
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduced = reducedMql.matches;
+
   const maskWrap = stage.querySelector(".parley-iso-fluid-mask");
   const canvas = stage.querySelector(".parley-iso-canvas");
   const guidesGroup = stage.querySelector(".parley-iso-guides");
@@ -178,92 +290,294 @@ function mountStage(stage) {
   const strokePath = stage.querySelector(".parley-iso-stroke");
   const anchors = Array.from(stage.querySelectorAll(".parley-iso-anchors circle"));
 
-  let visible = true;
-  const pointer = { x: 0.5, y: 0.5 };
+  let disposed = false;
+  let inView = true;
+  let pageVisible = !document.hidden;
+  let rafId = 0;
+  let pointerRaf = 0;
+  let elapsedOffset = 0;
+  let runStart = performance.now();
 
-  stage.addEventListener("pointermove", (e) => {
-    const r = stage.getBoundingClientRect();
+  const pointer = { x: 0.5, y: 0.5 };
+  let stageRect = null;
+  let rectDirty = true;
+
+  const prevGuides = new Array(guideEls.length).fill("");
+  let prevStrokeOffset = "";
+  let prevStrokeOpacity = "";
+  let prevFillOpacity = "";
+  let prevGuidesOpacity = "";
+  let prevAnchorOpacity = "";
+
+  const measureRect = () => {
+    stageRect = stage.getBoundingClientRect();
+    rectDirty = false;
+    return stageRect;
+  };
+
+  const invalidateRect = () => {
+    rectDirty = true;
+  };
+
+  const flushPointerVars = () => {
+    pointerRaf = 0;
+    if (disposed) return;
+    if (pointer.x === 0.5 && pointer.y === 0.5) {
+      stage.style.setProperty("--mx", "0");
+      stage.style.setProperty("--my", "0");
+      return;
+    }
+    stage.style.setProperty("--mx", ((pointer.x - 0.5) * 2).toFixed(3));
+    stage.style.setProperty("--my", ((0.5 - pointer.y) * 2).toFixed(3));
+  };
+
+  const schedulePointerVars = () => {
+    if (!pointerRaf && !disposed) {
+      pointerRaf = requestAnimationFrame(flushPointerVars);
+    }
+  };
+
+  const onPointerEnter = () => {
+    measureRect();
+  };
+
+  const onPointerMove = (e) => {
+    const r = rectDirty || !stageRect ? measureRect() : stageRect;
     if (!r.width || !r.height) return;
     pointer.x = clamp01((e.clientX - r.left) / r.width);
     pointer.y = clamp01(1 - (e.clientY - r.top) / r.height);
-    stage.style.setProperty("--mx", ((pointer.x - 0.5) * 2).toFixed(3));
-    stage.style.setProperty("--my", ((0.5 - pointer.y) * 2).toFixed(3));
-  });
+    if (!reduced) {
+      schedulePointerVars();
+    }
+  };
 
-  stage.addEventListener("pointerleave", () => {
+  const onPointerLeave = () => {
     pointer.x = 0.5;
     pointer.y = 0.5;
-    stage.style.setProperty("--mx", "0");
-    stage.style.setProperty("--my", "0");
-  });
+    if (!reduced) {
+      schedulePointerVars();
+    }
+  };
 
-  const kickFluid = initWebGLFluid(canvas, () => pointer, () => visible, reduced);
+  stage.addEventListener("pointerenter", onPointerEnter, { passive: true });
+  stage.addEventListener("pointermove", onPointerMove, { passive: true });
+  stage.addEventListener("pointerleave", onPointerLeave, { passive: true });
+  window.addEventListener("scroll", invalidateRect, { passive: true });
+
+  const fluid = createWebGLFluid(canvas, () => pointer);
+
+  const syncCanvasSize = (width, height) => {
+    const w = width || canvas.clientWidth || stage.clientWidth || 320;
+    const h = height || canvas.clientHeight || stage.clientHeight || 200;
+    fluid.applySize(w, h);
+    if (reduced) {
+      fluid.draw(0, true);
+    }
+  };
+
+  let ro = null;
+  if ("ResizeObserver" in window) {
+    ro = new ResizeObserver((entries) => {
+      rectDirty = true;
+      const entry = entries[entries.length - 1];
+      if (!entry) return;
+      const cr = entry.contentRect;
+      if (cr && cr.width > 0 && cr.height > 0) {
+        syncCanvasSize(cr.width, cr.height);
+      }
+    });
+    ro.observe(stage);
+  }
+  syncCanvasSize();
 
   const CYCLE_MS = 7600;
-  const start = performance.now();
-  let timelineRaf = 0;
 
   const paintTimeline = (k) => {
     const gIn = easeOutCubic(span(k, 0.0, 0.22));
     const gOut = span(k, 0.86, 0.98);
     const guideDraw = gIn * (1 - gOut);
 
-    guideEls.forEach((el, i) => {
+    for (let i = 0; i < guideEls.length; i++) {
       const stagger = easeOutCubic(span(k, i * 0.012, 0.22 + i * 0.012));
-      el.style.strokeDashoffset = String((1000 * (1 - stagger)).toFixed(1));
-    });
+      const dash = String((1000 * (1 - stagger)).toFixed(1));
+      if (prevGuides[i] !== dash) {
+        prevGuides[i] = dash;
+        guideEls[i].style.strokeDashoffset = dash;
+      }
+    }
 
     const mIn = easeOutCubic(span(k, 0.14, 0.48));
     const mOut = span(k, 0.88, 0.99);
-    strokePath.style.strokeDashoffset = String((1000 * (1 - mIn)).toFixed(1));
-    strokePath.style.opacity = String((0.92 * (1 - mOut)).toFixed(3));
+    const strokeOffset = String((1000 * (1 - mIn)).toFixed(1));
+    if (prevStrokeOffset !== strokeOffset) {
+      prevStrokeOffset = strokeOffset;
+      strokePath.style.strokeDashoffset = strokeOffset;
+    }
+    const strokeOpacity = String((0.92 * (1 - mOut)).toFixed(3));
+    if (prevStrokeOpacity !== strokeOpacity) {
+      prevStrokeOpacity = strokeOpacity;
+      strokePath.style.opacity = strokeOpacity;
+    }
 
     const fillIn = easeOutCubic(span(k, 0.42, 0.62));
     const fillOut = easeOutCubic(span(k, 0.84, 0.96));
-    const fillOpacity = fillIn * (1 - fillOut);
-    maskWrap.style.opacity = String(fillOpacity.toFixed(3));
+    const fillOpacityVal = fillIn * (1 - fillOut);
+    const fillOpacity = String(fillOpacityVal.toFixed(3));
+    if (prevFillOpacity !== fillOpacity) {
+      prevFillOpacity = fillOpacity;
+      maskWrap.style.opacity = fillOpacity;
+    }
 
-    guidesGroup.style.opacity = String((guideDraw * (1 - fillOpacity * 0.58)).toFixed(3));
+    const guidesOpacity = String((guideDraw * (1 - fillOpacityVal * 0.58)).toFixed(3));
+    if (prevGuidesOpacity !== guidesOpacity) {
+      prevGuidesOpacity = guidesOpacity;
+      guidesGroup.style.opacity = guidesOpacity;
+    }
 
-    const anchorIn = easeOutCubic(span(k, 0.28, 0.50));
+    const anchorIn = easeOutCubic(span(k, 0.28, 0.5));
     const anchorOut = easeOutCubic(span(k, 0.62, 0.82));
-    const anchorOpacity = anchorIn * (1 - anchorOut * 0.72) * (1 - mOut);
-    anchors.forEach((c) => {
-      c.style.opacity = String(anchorOpacity.toFixed(3));
-    });
+    const anchorOpacity = String((anchorIn * (1 - anchorOut * 0.72) * (1 - mOut)).toFixed(3));
+    if (prevAnchorOpacity !== anchorOpacity) {
+      prevAnchorOpacity = anchorOpacity;
+      for (let i = 0; i < anchors.length; i++) {
+        anchors[i].style.opacity = anchorOpacity;
+      }
+    }
+  };
+
+  const renderStaticSettled = () => {
+    stage.style.setProperty("--mx", "0");
+    stage.style.setProperty("--my", "0");
+    fluid.draw(0, true);
+    paintTimeline(0.68);
+  };
+
+  const stopLoop = () => {
+    if (rafId) {
+      elapsedOffset += performance.now() - runStart;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
   };
 
   const tick = (now) => {
-    if (!visible) {
-      timelineRaf = 0;
+    if (disposed || reduced || !inView || !pageVisible) {
+      if (rafId) {
+        elapsedOffset += now - runStart;
+        rafId = 0;
+      }
       return;
     }
-    const k = ((now - start) % CYCLE_MS) / CYCLE_MS;
-    paintTimeline(k);
-    timelineRaf = requestAnimationFrame(tick);
+    const elapsed = elapsedOffset + (now - runStart);
+    fluid.draw(elapsed / 1000 + 10, false);
+    paintTimeline((elapsed % CYCLE_MS) / CYCLE_MS);
+    rafId = requestAnimationFrame(tick);
   };
 
-  if (reduced) {
-    paintTimeline(0.68);
-  } else {
-    timelineRaf = requestAnimationFrame(tick);
+  const syncLoop = () => {
+    if (disposed) return;
+    if (reduced) {
+      stopLoop();
+      renderStaticSettled();
+      return;
+    }
+    if (inView && pageVisible) {
+      if (!rafId) {
+        runStart = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    } else {
+      stopLoop();
+    }
+  };
+
+  const onVisibilityChange = () => {
+    pageVisible = !document.hidden;
+    syncLoop();
+  };
+
+  const onReducedChange = (e) => {
+    reduced = e.matches;
+    syncLoop();
+  };
+
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  if (typeof reducedMql.addEventListener === "function") {
+    reducedMql.addEventListener("change", onReducedChange);
+  } else if (typeof reducedMql.addListener === "function") {
+    reducedMql.addListener(onReducedChange);
   }
 
+  let io = null;
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
+    io = new IntersectionObserver(
       (entries) => {
-        visible = entries[0].isIntersecting;
-        kickFluid(visible);
-        if (visible && !timelineRaf && !reduced) {
-          timelineRaf = requestAnimationFrame(tick);
-        }
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        inView = entry.isIntersecting;
+        syncLoop();
       },
       { threshold: 0.05 }
     );
     io.observe(stage);
   }
+
+  if (reduced) {
+    renderStaticSettled();
+  } else {
+    syncLoop();
+  }
+
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
+    stopLoop();
+    if (pointerRaf) {
+      cancelAnimationFrame(pointerRaf);
+      pointerRaf = 0;
+    }
+    if (io) {
+      io.disconnect();
+      io = null;
+    }
+    if (ro) {
+      ro.disconnect();
+      ro = null;
+    }
+    stage.removeEventListener("pointerenter", onPointerEnter);
+    stage.removeEventListener("pointermove", onPointerMove);
+    stage.removeEventListener("pointerleave", onPointerLeave);
+    window.removeEventListener("scroll", invalidateRect);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    if (typeof reducedMql.removeEventListener === "function") {
+      reducedMql.removeEventListener("change", onReducedChange);
+    } else if (typeof reducedMql.removeListener === "function") {
+      reducedMql.removeListener(onReducedChange);
+    }
+    fluid.dispose();
+    delete stage.dataset.mounted;
+    delete stage._parleyDispose;
+  };
+
+  stage._parleyDispose = dispose;
+  return dispose;
+}
+
+export function disposeParleyIsoStages(root = document) {
+  root.querySelectorAll(".parley-iso-stage").forEach((stage) => {
+    if (typeof stage._parleyDispose === "function") {
+      stage._parleyDispose();
+    }
+  });
 }
 
 export function mountParleyIsoStages(root = document) {
-  root.querySelectorAll(".parley-iso-stage").forEach(mountStage);
+  const disposers = [];
+  root.querySelectorAll(".parley-iso-stage").forEach((stage) => {
+    const d = mountStage(stage);
+    if (typeof d === "function") disposers.push(d);
+  });
+  return () => {
+    disposers.forEach((d) => d());
+  };
 }

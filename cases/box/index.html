@@ -49,7 +49,7 @@ ol,ul{list-style:none}
 /* ───────── secciones ───────── */
 .sec{--bg:var(--fondo);--fg:var(--texto);--ac:var(--primario);
   --sup:color-mix(in srgb,var(--fg) 6%,var(--bg));--sup2:color-mix(in srgb,var(--fg) 11%,var(--bg));
-  --lin:color-mix(in srgb,var(--fg) 20%,transparent);--ten:color-mix(in srgb,var(--fg) 66%,transparent);
+  --lin:color-mix(in srgb,var(--fg) 20%,transparent);--ten:color-mix(in srgb,var(--fg) 72%,transparent);
   position:relative;background:var(--bg);color:var(--fg);min-height:86vh;min-height:86svh;
   padding:calc(clamp(26px,4.6vh,56px) + var(--corte)) var(--pad) calc(clamp(48px,9vh,120px) + var(--corte))}
 .sec + .sec{margin-top:calc(var(--corte) * -1)}
@@ -75,7 +75,7 @@ body.tr-escalon .sec + .sec{clip-path:polygon(0 var(--corte),25% var(--corte),25
 .cab-cuerpo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--hueco) clamp(24px,5vw,100px);align-items:end;padding-top:clamp(16px,2.6vh,34px)}
 .cab-tit,.tit{font-family:var(--f-tit);font-weight:var(--peso-tit);letter-spacing:var(--track-tit);text-transform:var(--caja-tit);line-height:var(--alto-tit)}
 .cab-tit{font-size:clamp(44px,7.2vw,136px);text-wrap:balance}
-.cab-txt{font-size:clamp(14px,1.05vw,17px);line-height:1.55;color:var(--ten);max-width:44ch;text-wrap:pretty;padding-bottom:.5em;justify-self:end}
+.cab-txt{font-size:clamp(14.5px,1.08vw,17px);line-height:1.6;color:var(--ten);max-width:48ch;text-wrap:pretty;padding-bottom:.5em;justify-self:end}
 .nota-caja{display:none;margin-top:14px;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .nota-caja.on{display:grid}
 .nota-caja textarea{width:100%;min-height:74px;resize:vertical;background:var(--sup);border:1px solid var(--lin);border-radius:calc(var(--radio) * .6);padding:12px 14px;font-size:14px;line-height:1.45;outline:none}
@@ -96,7 +96,7 @@ body.tr-escalon .sec + .sec{clip-path:polygon(0 var(--corte),25% var(--corte),25
 .cols > *{padding:clamp(16px,1.8vw,28px) clamp(16px,1.8vw,28px) clamp(16px,1.8vw,28px) 0}
 .cols > * + *{border-left:1px solid var(--lin);padding-left:clamp(16px,1.8vw,28px)}
 .cols .eti{display:block;margin-bottom:12px}
-.cols p{font-size:clamp(16px,1.3vw,21px);line-height:1.4;text-wrap:pretty}
+.cols p{font-size:clamp(15.5px,1.2vw,19.5px);line-height:1.52;max-width:44ch;text-wrap:pretty}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:99px;background:var(--sup)}
 .seg button{font:600 11px/1 var(--f-mono);letter-spacing:.04em;padding:8px 12px;border-radius:99px;transition:.3s var(--curva)}
 .seg button.on{background:var(--fg);color:var(--bg)}
@@ -105,7 +105,7 @@ body.tr-escalon .sec + .sec{clip-path:polygon(0 var(--corte),25% var(--corte),25
 .lista-n li:hover{padding-left:14px;color:var(--ac)}
 .lista-n .num{font:700 11px/1 var(--f-mono);color:var(--ac)}
 .lista-n h3{font-family:var(--f-tit);font-weight:var(--peso-tit);font-size:clamp(24px,3.3vw,56px);letter-spacing:var(--track-tit);line-height:1}
-.lista-n p{font-size:clamp(14px,1.1vw,17px);color:var(--ten);line-height:1.5;max-width:52ch}
+.lista-n p{font-size:clamp(14.5px,1.08vw,17px);color:var(--ten);line-height:1.58;max-width:56ch}
 .rasgos{font-family:var(--f-tit);font-weight:var(--peso-tit);letter-spacing:var(--track-tit);font-size:clamp(22px,3vw,50px);line-height:1.12;display:flex;flex-wrap:wrap;gap:.1em .5em}
 .rasgos span + span::before{content:"/";color:var(--ac);margin-right:.5em;font-weight:400}
 .ejes{display:grid;gap:18px;border-top:1px solid var(--lin);padding-top:22px}
@@ -126,22 +126,20 @@ body.tr-escalon .sec + .sec{clip-path:polygon(0 var(--corte),25% var(--corte),25
 .boton.b2{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
 
 /* ───────── entradas (el carácter de la marca cambia las variables) ───────── */
-[data-a]{opacity:0;transform:translate3d(var(--ex),var(--ey),0) scale(var(--es)) skewX(var(--ek));filter:blur(var(--eb));
-  transition:opacity var(--dur) var(--curva),transform var(--dur) var(--curva),filter var(--dur) var(--curva),clip-path var(--dur) var(--curva);
+[data-a]{opacity:0;transform:translate3d(var(--ex),var(--ey),0) scale(var(--es)) skewX(var(--ek));
+  transition:opacity var(--dur) var(--curva),transform var(--dur) var(--curva);
   transition-delay:calc(var(--i,0) * var(--paso))}
-[data-a="corta"]{clip-path:inset(0 100% 0 0);transform:none;opacity:1}
-[data-a="baja"]{clip-path:inset(0 0 100% 0);transform:none;opacity:1}
-[data-a="pop"]{transform:scale(.82)}
+[data-a="corta"]{transform:translateY(14px);opacity:0}
+[data-a="baja"]{transform:translateY(-12px);opacity:0}
+[data-a="pop"]{transform:scale(.94)}
 [data-a="fade"]{transform:none}
-.vista [data-a],[data-a].vista{opacity:1;transform:none;filter:none;clip-path:inset(0)}
+.vista [data-a],[data-a].vista{opacity:1;transform:none}
 .lin{display:block;overflow:hidden;padding-top:.2em;margin-top:-.2em;padding-bottom:.14em;margin-bottom:-.14em}
 .lin > span{display:block;transform:translateY(110%);transition:transform var(--dur-t) var(--curva);transition-delay:calc(var(--i,0) * var(--paso))}
 .vista .lin > span{transform:none}
 body.c-energico{--curva:cubic-bezier(.16,1,.3,1);--dur:.75s;--dur-t:.9s;--paso:55ms;--ex:-44px;--ey:0px;--ek:-7deg}
 body.c-sereno{--curva:cubic-bezier(.4,0,.1,1);--dur:1.35s;--dur-t:1.5s;--paso:110ms;--ey:26px}
-body.c-preciso{--curva:cubic-bezier(.7,0,.2,1);--dur:.85s;--dur-t:.95s;--paso:60ms;--ey:14px}
-body.c-preciso [data-a="sube"]{clip-path:inset(0 0 100% 0);transform:none;opacity:1}
-body.c-preciso .vista [data-a="sube"]{clip-path:inset(0)}
+body.c-preciso{--curva:cubic-bezier(.2,.8,.2,1);--dur:.48s;--dur-t:.54s;--paso:35ms;--ey:14px}
 body.c-ludico{--curva:cubic-bezier(.3,1.5,.5,1);--dur:.8s;--dur-t:.9s;--paso:65ms;--ey:44px;--es:.88}
 body.c-elegante{--curva:cubic-bezier(.6,0,.1,1);--dur:1.5s;--dur-t:1.7s;--paso:120ms;--ey:16px;--eb:10px}
 body.c-contundente{--curva:cubic-bezier(.85,0,.1,1);--dur:.55s;--dur-t:.65s;--paso:45ms;--ey:0px;--es:1.1}
@@ -205,10 +203,7 @@ body.comp-tecnica .bloque::after{content:"+";position:absolute;right:8px;bottom:
   display:flex;gap:10px;align-items:center;transition:.4s var(--curva);box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .aviso.on{opacity:1;transform:translate(-50%,0)}
 .aviso i{width:12px;height:12px;border-radius:50%;background:var(--c,transparent);box-shadow:0 0 0 1px rgba(128,128,128,.4)}
-.grano{position:fixed;inset:-50%;z-index:55;pointer-events:none;opacity:var(--grano,.06);mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grano 1.2s steps(6) infinite}
-@keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.grano{display:none!important}
 
 /* paneles: índice, revisión, buscador y visor */
 .velo{position:fixed;inset:0;z-index:68;background:color-mix(in srgb,var(--texto) 38%,transparent);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -260,12 +255,11 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .visor [data-vz="x"]{right:20px;top:20px}.visor [data-vz="-1"]{left:20px;top:50%}.visor [data-vz="1"]{right:20px;top:50%}
 [data-visor]{cursor:zoom-in}
 
-/* cinta: una banda que corre con el símbolo y el nombre */
-.cinta{overflow:hidden;border-top:1px solid var(--lin);border-bottom:1px solid var(--lin);padding:12px 0;white-space:nowrap}
-.cinta-in{display:inline-flex;gap:clamp(22px,3vw,48px);align-items:center;animation:cinta 46s linear infinite;padding-right:clamp(22px,3vw,48px)}
-.cinta span{display:inline-flex;gap:clamp(22px,3vw,48px);align-items:center;font-family:var(--f-tit);font-weight:var(--peso-tit);letter-spacing:var(--track-tit);text-transform:var(--caja-tit);font-size:clamp(15px,1.5vw,22px)}
-.cinta .lg{--w:auto;width:auto;height:clamp(16px,1.6vw,24px)}
-@keyframes cinta{to{transform:translateX(-50%)}}
+/* cinta: banda estática de respiración con el símbolo y el nombre */
+.cinta{overflow:hidden;border-top:1px solid var(--lin);border-bottom:1px solid var(--lin);padding:12px var(--pad);white-space:nowrap}
+.cinta-in{display:flex;justify-content:space-between;gap:clamp(20px,3vw,48px);align-items:center;opacity:.85}
+.cinta span{display:inline-flex;gap:12px;align-items:center;font-family:var(--f-tit);font-weight:var(--peso-tit);letter-spacing:var(--track-tit);text-transform:var(--caja-tit);font-size:clamp(14px,1.3vw,20px);flex:none}
+.cinta .lg{--w:auto;width:auto;height:clamp(15px,1.4vw,22px)}
 
 /* ───────── portada: datos arriba, una frase y el logotipo a todo el ancho ───────── */
 .portada{padding:0;min-height:100vh;min-height:100svh;overflow:hidden}
@@ -273,7 +267,7 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .pt-fondo canvas{width:100%;height:100%}
 .pt-velo{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,color-mix(in srgb,var(--bg) 82%,transparent) 30%,color-mix(in srgb,var(--bg) 18%,transparent) 64%,color-mix(in srgb,var(--bg) 46%,transparent) 100%)}
 .pt-in{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(18px,3vh,36px);
-  padding:clamp(18px,2.6vh,30px) var(--pad) calc(clamp(22px,3.6vh,44px) + var(--corte));transform:translateY(calc(var(--p,0) * -12vh));opacity:calc(1 - var(--p,0) * 1.5)}
+  padding:clamp(72px,9vh,92px) var(--pad) calc(clamp(22px,3.6vh,44px) + var(--corte))}
 .pt-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font:600 11px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--lin);padding-bottom:12px}
 .pt-meta span:first-child{color:var(--ac)}
 .pt-meta span:last-child{text-align:right}
@@ -282,16 +276,15 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .pt-ir{font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border-radius:99px;border:1px solid var(--lin);transition:.35s var(--curva)}
 .pt-ir:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .pt-ir i{width:1px;height:16px;background:currentColor;position:relative;overflow:hidden;display:block}
-.pt-ir i::after{content:"";position:absolute;inset:0;background:var(--ac);animation:baja 2.2s var(--curva) infinite}
-@keyframes baja{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+.pt-ir i::after{content:"";position:absolute;inset:0;background:var(--ac);transform-origin:top;transition:transform .25s var(--curva)}
+.pt-ir:hover i::after{background:currentColor;transform:scaleY(.7)}
 .pt-logo .lg{--w:100%;--h:40vh}
-.pt-ventana{position:absolute;right:4vw;top:44%;height:66vh;aspect-ratio:var(--r,1);max-width:54vw;transform:translateY(-50%) rotate(calc(var(--p,0) * 8deg)) scale(calc(1 + var(--p,0) * .2));
+.pt-ventana{position:absolute;right:4vw;top:46%;height:64vh;aspect-ratio:var(--r,1);max-width:54vw;transform:translateY(-50%);
   -webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
 .pt-ventana canvas{width:100%;height:100%}
 .pt-trama{position:absolute;inset:-4% -2%;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(8px,1.6vw,26px);align-content:center;transform:rotate(var(--ang,0deg)) scale(1.18)}
 .pt-trama i{display:block;aspect-ratio:1;color:var(--ac);background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;
-  opacity:.14;animation:late 5s var(--curva) infinite;animation-delay:calc((var(--x) * .18s + var(--y) * .26s) * -1)}
-@keyframes late{0%,100%{opacity:.1;transform:scale(.72) rotate(0deg)}50%{opacity:.95;transform:scale(1) rotate(var(--giro,0deg))}}
+  opacity:.18}
 .pt-foto{position:absolute;inset:-6% 0;background:var(--src) center/cover no-repeat;transform:translateY(calc(var(--p,0) * 8vh)) scale(1.06)}
 .pt-foto::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.35;mix-blend-mode:multiply}
 
@@ -313,22 +306,22 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .mp-v .mp-g{width:62cqw;height:30cqh;border-radius:6px}
 
 /* ───────── frases a pantalla completa: claim y cierre ───────── */
-.sec.frase{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding-left:0;padding-right:0;padding-top:calc(clamp(18px,3vh,34px) + var(--corte))}
+.sec.frase{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding-left:0;padding-right:0;padding-top:calc(clamp(68px,8.5vh,92px) + var(--corte))}
 .fr-in{align-self:end;padding:0 var(--pad);display:grid;gap:clamp(16px,2.6vh,30px);position:relative;z-index:2}
 .fr-tit{font-size:clamp(46px,9.4vw,196px);line-height:.92;text-wrap:balance;max-width:16ch}
-.fr-tit .pal{display:inline-block;opacity:calc(.14 + var(--o,1) * .86);transition:opacity .25s linear}
+.fr-tit .pal{display:inline-block;opacity:1}
 .fr-sub{max-width:48ch;font-size:clamp(15px,1.3vw,21px);opacity:.86;text-wrap:pretty}
 .fr-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:clamp(22px,4vh,44px) var(--pad) 0;font:500 11px/1.5 var(--f-mono);letter-spacing:.04em;position:relative;z-index:2}
 .fr-pie .lg{--w:170px;--h:34px}
-.fr-marca{position:absolute;right:-6vw;top:50%;height:86vh;aspect-ratio:var(--r,1);transform:translateY(-50%) rotate(calc(-8deg + var(--p,0) * 26deg));color:var(--fg);opacity:.09;pointer-events:none}
+.fr-marca{position:absolute;right:-6vw;top:50%;height:84vh;aspect-ratio:var(--r,1);transform:translateY(-50%) rotate(-6deg);color:var(--fg);opacity:.06;pointer-events:none}
 .fr-marca .lg{width:100%;height:100%}
 .ci-bot{display:flex;gap:12px;flex-wrap:wrap}
 .ci-rev{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--lin);padding-top:16px;margin-top:6px;max-width:760px}
 .ci-rev b{font-family:var(--f-tit);font-size:clamp(18px,1.6vw,26px);letter-spacing:var(--track-tit)}
 
 /* ───────── esencia / estrategia ───────── */
-.es-prop{font-family:var(--f-tit);font-weight:var(--peso-tit);letter-spacing:var(--track-tit);font-size:clamp(28px,4.3vw,84px);line-height:1.03;text-wrap:balance;max-width:24ch}
-.es-prop .pal{opacity:calc(.18 + var(--o,1) * .82);transition:opacity .25s linear}
+.es-prop{font-family:var(--f-tit);font-weight:var(--peso-tit);letter-spacing:var(--track-tit);font-size:clamp(28px,3.9vw,72px);line-height:1.08;text-wrap:balance;max-width:24ch}
+.es-prop .pal{opacity:1}
 .es-gr{display:grid;grid-template-columns:minmax(120px,.34fr) minmax(0,1fr);gap:var(--hueco);border-top:1px solid var(--lin);padding-top:16px}
 .es-gr p.g{font-family:var(--f-tit);font-weight:var(--peso-tit);letter-spacing:var(--track-tit);font-size:clamp(24px,3vw,52px);line-height:1.06;text-wrap:balance}
 .es-gr p + p{margin-top:14px;color:var(--ten);max-width:60ch}
@@ -507,7 +500,7 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .degr-f{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;width:100%;min-height:clamp(130px,23vh,240px);padding:18px 20px;border-radius:var(--radio);color:var(--sc);cursor:copy;overflow:hidden}
 .degr-f h3{font-family:var(--f-tit);font-weight:var(--peso-tit);font-size:clamp(24px,3vw,52px);letter-spacing:var(--track-tit);line-height:1}
 .degr-f .eti{color:inherit;opacity:.85;display:block;margin-bottom:8px}
-.degr-f code{font:500 10.5px/1.5 var(--f-mono);color:#fff;background:rgba(0,0,0,.46);padding:8px 10px;border-radius:calc(var(--radio) * .5);backdrop-filter:blur(8px);max-width:46ch;word-break:break-all;text-align:left}
+.degr-f code{font:500 10.5px/1.5 var(--f-mono);color:#fff;background:rgba(0,0,0,.74);padding:8px 10px;border-radius:calc(var(--radio) * .5);max-width:46ch;word-break:break-all;text-align:left}
 .degr-pts{display:flex;gap:6px;margin-top:12px}
 .degr-pts i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 50%,transparent)}
 
@@ -546,8 +539,7 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .elem.an img,.elem.an .con-svg{width:64%;height:56%}
 .elem .con-svg svg{width:100%;height:100%;fill:currentColor}
 .elem .eti{position:absolute;left:14px;bottom:12px;color:inherit;opacity:.72}
-.elem.patron{background:var(--src) 0 0/var(--tam,160px) repeat;animation:patron 28s linear infinite}
-@keyframes patron{to{background-position:var(--tam,160px) var(--tam,160px)}}
+.elem.patron{background:var(--src) 0 0/var(--tam,160px) repeat}
 .galeria{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--hueco)}
 .galeria > *{grid-column:span 6;aspect-ratio:4/3}
 .galeria > .g12{grid-column:span 12;aspect-ratio:16/8}
@@ -555,12 +547,13 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .galeria > .g8{grid-column:span 8;aspect-ratio:16/10}
 .galeria > [style*="--prop"]{aspect-ratio:var(--prop)}
 .foto,.pieza{position:relative;border-radius:var(--radio);overflow:hidden;background:var(--sup)}
-.foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.12) translateY(calc((var(--q,.5) - .5) * -8%));transition:transform .2s linear}
-.foto figcaption,.pieza.img figcaption{position:absolute;left:12px;bottom:12px;z-index:3;font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
-  color:#fff;background:rgba(0,0,0,.5);padding:7px 10px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--curva)}
+@media (hover:hover){.foto:hover img,.pieza.img:hover img{transform:scale(1.015)}}
+.foto figcaption,.pieza.img figcaption{position:absolute;left:12px;bottom:12px;z-index:3;max-width:calc(100% - 24px);font:600 10px/1.35 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:rgba(0,0,0,.76);padding:6px 10px;border-radius:4px}
 .pieza{container-type:size}
 .pieza > .eti{position:absolute;left:16px;top:14px;z-index:3}
-.pieza.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1) translateY(calc((var(--q,.5) - .5) * -7%))}
+.pieza.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--curva)}
 .pieza.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mk{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px}
 .incl{transform:rotateX(calc(var(--ty,0) * -10deg)) rotateY(calc(var(--tx,0) * 14deg));transition:transform .25s ease-out;transform-style:preserve-3d}
@@ -604,9 +597,8 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .tel{height:min(84cqh,150cqw);aspect-ratio:9/19;border-radius:12% / 5.6%;border:6px solid color-mix(in srgb,var(--fg) 85%,var(--bg));background:var(--ia);color:var(--ib);
   display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);container-type:size}
 .tel::before{content:"";position:absolute;top:2.4%;left:50%;width:30%;height:2.6%;border-radius:99px;background:rgba(0,0,0,.55);transform:translateX(-50%);z-index:2}
-.tel .lg{--w:44cqw;--h:20cqh;animation:pulso 3.2s var(--curva) infinite}
+.tel .lg{--w:44cqw;--h:20cqh}
 .tel span{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-size:5cqw;font-weight:600;font-family:var(--f-tit);opacity:.85}
-@keyframes pulso{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.06);opacity:1}}
 
 /* ───────── voz ───────── */
 .voz-f{border-bottom:1px solid var(--lin)}
@@ -624,8 +616,7 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 .mov-g .asa{stroke:var(--fg);stroke-opacity:.45;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
 .mov-g circle{fill:var(--bg);stroke:var(--ac);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .mov-pista{height:14px;border-radius:99px;background:var(--sup2);position:relative}
-.mov-pista i{position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--ac);animation:pista calc(var(--dur) * 2.6) var(--curva) infinite alternate}
-@keyframes pista{0%,12%{left:0}88%,100%{left:calc(100% - 14px)}}
+.mov-pista i{position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--ac)}
 .mov-d{display:grid;align-content:start}
 .mov-d button{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--lin);font:500 12px/1.4 var(--f-mono);cursor:copy;transition:padding .3s var(--curva)}
 .mov-d button:hover{padding-left:8px}
@@ -662,7 +653,7 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 @media (max-width:900px){
   :root{--esp:0px}
   body{padding-bottom:56px}
-  .sec{min-height:0;padding:calc(30px + var(--corte)) var(--pad) calc(54px + var(--corte))}
+  .sec{min-height:0;padding:calc(66px + var(--corte)) var(--pad) calc(54px + var(--corte))}
   .espina{top:auto;right:0;width:auto;height:56px;flex-direction:row;padding:0 8px 0 14px;border-right:0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);gap:10px}
   .esp-ticks,.esp-n,.esp-b.esc-no{display:none}
   .esp-tit{display:block;flex:1;min-width:0;font:600 12px/1.2 var(--f-mono);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -681,9 +672,14 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
   .lista-n li{grid-template-columns:34px minmax(0,1fr)}.lista-n p{grid-column:2}
   .dos,.fam-abajo,.kit,.mov,.plano,.esc,.voz-f > div,.es-gr{grid-template-columns:minmax(0,1fr)}
   .voz-f > div{gap:10px}
-  .pt-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-meta span:nth-child(even){text-align:right}
-  .pt-ventana{height:46vh;max-width:86vw;right:-10vw;top:36%}
-  .pt-logo .lg{--h:26vh}
+  .sec.portada{padding:0}
+  .portada,.pt-in{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+  .pt-in{padding:64px var(--pad) 20px;gap:14px}
+  .pt-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:10px;padding-bottom:10px}.pt-meta span:nth-child(even){text-align:right}
+  .pt-centro{gap:14px}
+  .pt-desc{font-size:clamp(22px,6vw,34px);max-width:15ch}
+  .pt-ventana{height:min(36svh,260px);max-width:70vw;right:-4vw;top:45%}
+  .pt-logo .lg{--h:min(22svh,190px)}
   .fr-marca{height:60vh;right:-30vw}
   .esc-lado{order:2}.esc-tabla,.cons,.prot{min-height:clamp(240px,46vh,420px)}
   .esc-vers{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
@@ -711,7 +707,7 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
   .visor [data-vz="-1"]{left:8px}.visor [data-vz="1"]{right:8px}
 }
 @media (max-width:560px){.dos{grid-template-columns:minmax(0,1fr)}.icos{gap:10px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}[data-a]{opacity:1!important;transform:none!important;clip-path:none!important}.lin>span,.cab-linea{transform:none!important}.fr-tit .pal,.es-prop .pal{opacity:1!important}.prot-caja{clip-path:inset(-40px)!important}}
 @media print{
   .espina,.progreso,.grano,.cajon,.velo,.aviso,.buscar,.visor,.cab-b,.nota-caja{display:none!important}
   #manual{padding-left:0}body{padding:0}
@@ -724,21 +720,21 @@ kbd{font:600 10px/1 var(--f-mono);border:1px solid currentColor;border-radius:4p
 <style id="portfolio-overrides">
 .pal-ctl [data-vis]:not([data-vis=""]){display:none!important}
 .gg-hud{position:fixed;top:18px;right:clamp(16px,3vw,40px);z-index:66;display:flex;align-items:center;gap:8px}
-.gg-hud-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;font:700 10.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:color-mix(in srgb,var(--cbg,#000000) 76%,transparent);color:var(--cfg,#FFFFFF);border:1px solid color-mix(in srgb,var(--cfg,#FFFFFF) 26%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s var(--curva),color .3s var(--curva),border-color .3s var(--curva),transform .25s var(--curva)}
+.gg-hud-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;font:700 10.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:color-mix(in srgb,var(--cbg,#000000) 92%,transparent);color:var(--cfg,#FFFFFF);border:1px solid color-mix(in srgb,var(--cfg,#FFFFFF) 28%,transparent);transition:background .2s var(--curva),color .2s var(--curva),border-color .2s var(--curva),transform .2s var(--curva)}
 .gg-hud-btn:hover{background:var(--cfg,#FFFFFF);color:var(--cbg,#000000);border-color:var(--cfg,#FFFFFF);transform:translateY(-1px)}
 .gg-dossier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px 0;border-top:1px solid var(--lin);border-bottom:1px solid var(--lin)}
 .gg-dossier-item{display:grid;gap:6px;align-content:start}
 .gg-dossier-val{font-size:14px;font-weight:600;line-height:1.35}
 .gg-sin-filtro{display:none;border-left:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--bg));padding:18px 22px;border-radius:4px;gap:6px}
-.gg-sin-filtro p{font-size:15px;line-height:1.55;max-width:66ch}
-body.gg-unfiltered .gg-sin-filtro{display:grid}
+.gg-sin-filtro p{font-size:15px;line-height:1.62;max-width:64ch}
+body.gg-unfiltered .gg-sin-filtro{display:grid;opacity:1;transform:none}
 @media (max-width:900px){.gg-dossier{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.gg-hud{top:12px;right:12px}.gg-hud-idx{display:none}}
+@media (max-width:640px){.gg-hud{top:12px;right:12px}.gg-hud-idx{display:none}.sec.frase{padding-top:calc(64px + var(--corte))}}
 </style></head>
 <body>
 <main id="manual"></main>
 <noscript><p style="padding:40px;font-family:sans-serif">Esta presentación necesita JavaScript para mostrarse.</p></noscript>
-<script>window.MARCA={"marca":"BOX","descriptor":"Arquitectura comercial e institucional.","proyecto":"Dirección Creativa & Identidad","idioma":"es","fecha":"2026","estudio":{"nombre":"Gianluca Gallerani · Camila López","url":"https://camilalopezdg.myportfolio.com"},"revision":false,"kit":false,"portada":{"intensidad":0.65},"secciones":["portada","claim",{"tipo":"esencia","titulo":"Concepto"},{"tipo":"logotipo","tema":"oscuro","titulo":"Logotipo"},{"tipo":"construccion","titulo":"Trazado"},{"tipo":"paleta","titulo":"Paleta"},{"tipo":"elementos","titulo":"Gráfica"},{"tipo":"fotografia","titulo":"Imágenes"},{"tipo":"aplicaciones","titulo":"Soportes","texto":"Presentaciones institucionales, documentación técnica de obra, papelería, sistema editorial y piezas físicas."},"cierre"],"logo":{"versiones":[{"nombre":"Isologo Rojo","fondo":"Blanco","clave":"v0"},{"nombre":"Isologo Azul","fondo":"Blanco","clave":"v1"}],"texto":"Isologotipo construido sobre la caja contenedora pura con calado tipográfico inferior (Museo Sans) y anclaje institucional (Novecento Wide).","construccion":{"texto":"Síntesis geométrica del espacio contenedor: bloque cuadrado de vértices micro-redondeados que delimita el área de intervención técnica con el calado de BOX en su base."}},"colores":[{"nombre":"Negro","hex":"#000000","cmyk":"0 0 0 100","pantone":"Black 6 C","rol":"Contenedor principal"},{"nombre":"Blanco","hex":"#FFFFFF","cmyk":"0 0 0 0","pantone":"000 C","rol":"Soporte editorial y aire"},{"nombre":"Azul","hex":"#144391","cmyk":"100 78 8 0","pantone":"2146 C","rol":"Acento institucional"},{"nombre":"Rojo","hex":"#AD1A18","cmyk":"21 100 98 15","pantone":"2350 C","rol":"Acento constructivo"}],"papeles":{"fondo":"Blanco","texto":"Negro","primario":"Azul","acento":"Rojo"},"paleta":{"texto":"Neutralidad estética en Blanco y Negro como marco espacial que no eclipsa al cliente, articulada por dos tintas institucionales planas: Azul y Rojo.","pares":false,"escalas":false},"fuentes":{"titulos":{"familia":"Archivo Narrow","peso":700,"uso":"Títulos y destacados (Regular · Medium · Bold)","css":"'Archivo Narrow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif","pesos":[400,500,600,700]},"textos":{"familia":"Archivo","uso":"Lectura continua (Regular · Medium · Bold)","css":"'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif","pesos":[400,500,600,700]},"texto":"Archivo Narrow para titulares estructurados de alto orden visual y Archivo para bloques editoriales de lectura continua."},"esencia":{"texto":"Nacida en 2005 bajo la premisa de la síntesis, BOX entiende la arquitectura institucional, comercial y gastronómica como una estructura de precisión técnica y financiera. Desarrollamos contenedores espaciales neutrales donde el protagonista es nuestro cliente y su producto.","claim":"Planificación y diseño\npara marcas *vivas.*","claim_sub":"No diseñamos para el aplauso de los arquitectos; diseñamos para el éxito de nuestros clientes.","proposito":"Somos la estructura invisible que absorbe la complejidad técnica para que las marcas líderes puedan renovarse y expandirse sin fricción.","mision":"Garantizar la viabilidad económica y la expansión de empresas líderes a través del diseño y la construcción de espacios institucionales de alta eficiencia operativa.","vision":"Consolidar la infraestructura operativa del estudio para exportar el modelo BOX a mercados de Latinoamérica, desvinculando el crecimiento de la marca de la coyuntura local.","valores":[{"titulo":"Sociedad · Relaciones que perduran","texto":"Desde el principio hasta después de la entrega, BOX trabaja como si fuera parte de la marca."},{"titulo":"Viabilidad · Éxito financiero del layout","texto":"La premisa no es lo estético, es el ROI del negocio, por la capacidad buscada o su distribución."},{"titulo":"Pericia · Idoneidad técnica absoluta","texto":"Rigor en planos, costos y obra. Nada es al azar: todo tiene su qué, cómo y por qué."},{"titulo":"Previsibilidad · Procesos ordenados","texto":"Absorción total del caos de obra mediante planificación en el anteproyecto, la obra y la entrega."}],"personalidad":["Pericia","Viabilidad","Previsibilidad","Expansión"]},"elementos":[{"nombre":"Grilla modular · Rojo & Azul","fondo":"Blanco","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 283.465 283.465\"><defs><clipPath id=\"g099c4-mv-clip_1\"><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 283.465H283.465V0H0Z\" /><\/clipPath><\/defs><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 230.906H52.766V283.465H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 173.086H52.766V226.019H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 230.906H110.42V283.465H57.654Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 230.906H168.074V283.465H115.307Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 230.906H225.728V283.465H172.961Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 230.906H283.381V283.465H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 173.086H57.654V226.019H110.42Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 173.086H115.30801V226.019H168.074Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 173.086H172.962V226.019H225.728Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 173.086H283.381V226.019H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 115.266H52.766V168.199H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 57.446H52.766V110.379H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 115.266H57.654V168.199H110.42Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 115.266H115.30801V168.199H168.074Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 115.266H172.962V168.199H225.728Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 115.266H283.381V168.199H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 57.446H57.654V110.379H110.42Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 57.446H115.30801V110.379H168.074Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.698 0H283.465V52.559H230.698Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 57.446H283.381V110.379H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 0H52.766V52.559H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 0H110.42V52.559H57.654Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 0H168.074V52.559H115.307Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 0H225.728V52.559H172.961Z\" fill=\"#AD1A18\" /><g clip-path=\"url(#g099c4-mv-clip_1)\"><path transform=\"matrix(1,0,0,-1,179.0983,223.587)\" d=\"M0 0H2.614C3.883 0 4.505 .871 4.505 1.867 4.505 2.862 3.908 3.684 2.639 3.684H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,182.9067,214.7756)\" d=\"M0 0C0 .821-.473 1.518-1.643 1.518H-3.808V-1.643H-1.568C-.473-1.643 0-.846 0 0\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,216.6688,221.937)\" d=\"M0 0C-.187-.409-.542-1.161-.963-1.918L-2.146-4.082H2.146L.962-1.916C.542-1.161 .187-.409 0 0\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,225.5058,173.0863)\" d=\"M0 0H-52.323C-52.491 0-52.628-.137-52.628-.305V-52.628C-52.628-52.796-52.491-52.933-52.323-52.933H-50.763V-36.437H-44.217C-40.658-36.437-38.168-38.03-38.168-41.092-38.168-42.585-38.89-44.104-40.234-44.875V-44.925C-38.193-45.547-37.447-47.364-37.447-48.933-37.447-50.795-38.192-52.089-39.356-52.933H-31.516C-33.953-51.273-35.471-48.47-35.471-45.224-35.471-40.121-31.538-36.138-26.161-36.138-20.785-36.138-16.852-40.121-16.852-45.224-16.852-48.47-18.369-51.273-20.806-52.933H-16.133L-11.637-45.578-17.172-36.437H-11.79L-9.798-40.192C-9.393-40.952-9.03-41.742-8.839-42.171-8.652-41.746-8.296-40.964-7.875-40.19L-5.858-36.437H-.477L-6.037-45.578-1.521-52.933H0C.168-52.933 .305-52.796 .305-52.628V-.305C.305-.137 .168 0 0 0\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,204.1486,218.31009)\" d=\"M0 0C0 2.912-2.141 5.103-4.804 5.103-7.467 5.103-9.608 2.912-9.608 0-9.608-3.037-7.467-5.327-4.804-5.327-2.141-5.327 0-3.037 0 0\" fill=\"#144391\" /><\/g><\/svg>"},{"nombre":"Grilla modular · Azul & Rojo","fondo":"Blanco","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 283.465 283.465\"><defs><clipPath id=\"g46e5b-mv-clip_1\"><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 283.465H283.465V0H0Z\" /><\/clipPath><\/defs><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 230.906H52.766V283.465H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 173.086H52.766V226.019H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 230.906H110.42V283.465H57.654Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 230.906H168.074V283.465H115.307Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 230.906H225.728V283.465H172.961Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 230.906H283.381V283.465H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 173.086H57.654V226.019H110.42Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 173.086H115.30801V226.019H168.074Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 173.086H172.962V226.019H225.728Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 173.086H283.381V226.019H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 115.266H52.766V168.199H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 57.446H52.766V110.379H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 115.266H57.654V168.199H110.42Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 115.266H115.30801V168.199H168.074Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 115.266H172.962V168.199H225.728Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 115.266H283.381V168.199H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 57.446H57.654V110.379H110.42Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 57.446H115.30801V110.379H168.074Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.698 0H283.465V52.559H230.698Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 57.446H283.381V110.379H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 0H52.766V52.559H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 0H110.42V52.559H57.654Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 0H168.074V52.559H115.307Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 0H225.728V52.559H172.961Z\" fill=\"#144391\" /><g clip-path=\"url(#g46e5b-mv-clip_1)\"><path transform=\"matrix(1,0,0,-1,179.0983,223.587)\" d=\"M0 0H2.614C3.883 0 4.505 .871 4.505 1.867 4.505 2.862 3.908 3.684 2.639 3.684H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,182.9067,214.7756)\" d=\"M0 0C0 .821-.473 1.518-1.643 1.518H-3.808V-1.643H-1.568C-.473-1.643 0-.846 0 0\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,216.6688,221.937)\" d=\"M0 0C-.187-.409-.542-1.161-.963-1.918L-2.146-4.082H2.146L.962-1.916C.542-1.161 .187-.409 0 0\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,225.5058,173.0863)\" d=\"M0 0H-52.323C-52.491 0-52.628-.137-52.628-.305V-52.628C-52.628-52.796-52.491-52.933-52.323-52.933H-50.763V-36.437H-44.217C-40.658-36.437-38.168-38.03-38.168-41.092-38.168-42.585-38.89-44.104-40.234-44.875V-44.925C-38.193-45.547-37.447-47.364-37.447-48.933-37.447-50.795-38.192-52.089-39.356-52.933H-31.516C-33.953-51.273-35.471-48.47-35.471-45.224-35.471-40.121-31.538-36.138-26.161-36.138-20.785-36.138-16.852-40.121-16.852-45.224-16.852-48.47-18.369-51.273-20.806-52.933H-16.133L-11.637-45.578-17.172-36.437H-11.79L-9.798-40.192C-9.393-40.952-9.03-41.742-8.839-42.171-8.652-41.746-8.296-40.964-7.875-40.19L-5.858-36.437H-.477L-6.037-45.578-1.521-52.933H0C.168-52.933 .305-52.796 .305-52.628V-.305C.305-.137 .168 0 0 0\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,204.1486,218.31009)\" d=\"M0 0C0 2.912-2.141 5.103-4.804 5.103-7.467 5.103-9.608 2.912-9.608 0-9.608-3.037-7.467-5.327-4.804-5.327-2.141-5.327 0-3.037 0 0\" fill=\"#AD1A18\" /><\/g><\/svg>"},{"nombre":"Módulo central · Negro","fondo":"Blanco","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0.176 0.221 103.069 103.342\"><g><g><g><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 310.132H12.081999V329.379H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 289.108H12.081999V308.355H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 310.132H33.045V329.379H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 310.132H54.008V329.379H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 310.132H74.972V329.379H94.158Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 310.132H95.935V329.379H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 289.108H33.045V308.355H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 289.108H54.008V308.355H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 289.108H74.972V308.355H94.158Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 289.108H95.935V308.355H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 268.084H12.081999V287.33103H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 247.061H12.081999V266.308H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 268.084H33.045V287.33103H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M75.002 266.307H94.188V247.06002H75.002Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 268.084H74.972V287.33103H94.158Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 268.084H95.935V287.33103H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 247.061H33.045V266.308H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 247.061H54.008V266.308H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M95.965 245.284H115.151V226.037H95.965Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 247.061H95.935V266.308H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 226.037H12.081999V245.284H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 226.037H33.045V245.284H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 226.037H54.008V245.284H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 226.037H74.972V245.284H94.158Z\" /><path transform=\"matrix(1,0,0,-1,44.36458,60.631349)\" d=\"M0 0H.95C1.412 0 1.638 .317 1.638 .679 1.638 1.041 1.421 1.339 .959 1.339H0Z\" /><path transform=\"matrix(1,0,0,-1,45.74928,57.42746)\" d=\"M0 0C0 .299-.172 .552-.597 .552H-1.385V-.597H-.57C-.172-.597 0-.308 0 0\" /><path transform=\"matrix(1,0,0,-1,58.02538,60.03134)\" d=\"M0 0C-.068-.149-.197-.422-.35-.697L-.78-1.484H.78L.35-.697C.197-.422 .068-.149 0 0\" /><path transform=\"matrix(1,0,0,-1,61.238576,42.269044)\" d=\"M0 0H-19.025C-19.086 0-19.136-.05-19.136-.111V-19.136C-19.136-19.197-19.086-19.247-19.025-19.247H-18.458V-13.249H-16.078C-14.783-13.249-13.878-13.828-13.878-14.941-13.878-15.484-14.141-16.036-14.629-16.317V-16.335C-13.887-16.561-13.616-17.222-13.616-17.792-13.616-18.469-13.887-18.94-14.31-19.247H-11.46C-12.346-18.643-12.897-17.624-12.897-16.444-12.897-14.588-11.467-13.14-9.512-13.14-7.557-13.14-6.127-14.588-6.127-16.444-6.127-17.624-6.679-18.643-7.565-19.247H-5.866L-4.231-16.572-6.244-13.249H-4.287L-3.563-14.614C-3.415-14.89-3.283-15.178-3.214-15.334-3.146-15.179-3.016-14.895-2.863-14.613L-2.13-13.249H-.173L-2.195-16.572-.553-19.247H0C.061-19.247 .111-19.197 .111-19.136V-.111C.111-.05 .061 0 0 0\" /><path transform=\"matrix(1,0,0,-1,53.47288,58.712556)\" d=\"M0 0C0 1.059-.778 1.855-1.747 1.855-2.715 1.855-3.494 1.059-3.494 0-3.494-1.104-2.715-1.937-1.747-1.937-.778-1.937 0-1.104 0 0\" /><\/g><\/g><\/g><\/svg>"},{"tipo":"patron","src":"assets/patron-reticula.svg","nombre":"Trama continua · Contenedores","fondo":"Blanco","color":"#CFD6E4","tam":120}],"fotografia":{"texto":"Tres registros complementarios: el espacio comercial finalizado como contenedor neutral, el rigor constructivo del oficio en obra y la materialidad de superficies, texturas y luz.","imagenes":[{"src":"assets/foto-espacio-retail.jpg","pie":"Espacios comerciales · Contenedor neutral de alta eficiencia","ancho":"g6","w":1600,"h":1200},{"src":"assets/foto-espacio-havanna.jpg","pie":"Arquitectura gastronómica · Marco espacial para marcas líderes","ancho":"g6","w":1600,"h":1200},{"src":"assets/foto-obra-terreno.jpg","pie":"Obra · Pericia técnica y supervisión en terreno","ancho":"g4","w":1200,"h":1500},{"src":"assets/foto-oficio-estructura.jpg","pie":"El oficio · Rigor constructivo como parte del proceso","ancho":"g4","w":1200,"h":1500},{"src":"assets/foto-materialidad.jpg","pie":"Materialidad · Luz, textura y proporción espacial","ancho":"g4","w":1200,"h":1500}]},"aplicaciones":[{"tipo":"imagen","src":"assets/app-ppt-institucional.jpg","titulo":"Presentación institucional y grillas de proyecto","ancho":"g12","w":2400,"h":1200},{"tipo":"imagen","src":"assets/app-posavasos-mockup.jpg","titulo":"Merchandising · Posavasos modulares","ancho":"g6","w":1448,"h":1086},{"tipo":"imagen","src":"assets/app-papeleria-planos.jpg","titulo":"Papelería corporativa y rótulos de plano técnico","ancho":"g6","w":1600,"h":1200},{"tipo":"imagen","src":"assets/app-social-institucional.jpg","titulo":"Sistema editorial RRSS · Línea Institucional","ancho":"g12","w":2400,"h":1200},{"tipo":"imagen","src":"assets/app-perfil-rrss.jpg","titulo":"Ecosistema digital · Avatar, perfil e historias destacadas","ancho":"g6","w":1600,"h":1200},{"tipo":"imagen","src":"assets/app-carpetas-institucionales.jpg","titulo":"Carpetas institucionales A4 Selflock","ancho":"g6","w":1600,"h":1200}],"movimiento":{"caracter":"preciso","composicion":"editorial","transicion":"recto","radio":2,"portada":"ventana","grano":0.04,"mostrar":false},"cierre":{"titulo":"El peso de la\ntrayectoria.","texto":"Consultoría y ejecución de arquitectura comercial, institucional y gastronómica."},"logos":{"principal":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1593.35\"><g id=\"lp-Capa_1\"><g><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" /><\/g><g><path d=\"M49.53,1542.51l-10.04,27.06h-21.93l44.89-114.8h26.03l44.89,114.8h-22.35l-10.04-27.06h-51.45ZM86.02,1501.92c-7.38-19.68-10.25-28.91-10.46-29.11h-.61l-11.07,30.34-7.59,20.71h37.92l-8.2-21.93Z\" /><path d=\"M190.04,1527.13c-3.69.2-9.64.2-11.89.2h-10.04v42.23h-21.52v-114.8h41.2c29.31,0,46.33,13.53,46.33,36.28,0,17.63-10.04,28.08-23.58,31.98l28.29,46.53h-23.16l-25.62-42.43ZM188.81,1510.53c15.37,0,23.37-6.15,23.37-18.24s-8.4-18.04-23.37-18.04h-20.71v36.28h20.71Z\" /><path d=\"M317.85,1571.21v22.14h-21.53v-22.35c-29.11-4.51-49.81-27.88-49.81-58.83,0-34.64,26.03-59.65,60.68-59.65s61.09,25.01,61.09,59.65c0,31.16-21.11,54.53-50.43,59.04ZM346.34,1512.17c0-23.78-16.61-39.97-39.15-39.97s-38.95,16.19-38.95,39.97,16.4,39.97,38.95,39.97,39.15-16.19,39.15-39.97Z\" /><path d=\"M485.85,1518.11c0,36.69-19.27,53.71-50.84,53.71s-50.63-17.01-50.63-53.71v-63.34h21.93v65.39c0,21.73,9.43,31.98,29.11,31.98s29.11-10.25,29.11-31.98v-65.39h21.32v63.34Z\" /><path d=\"M509.55,1454.77h21.53v114.8h-21.53v-114.8Z\" /><path d=\"M605.73,1474.86v94.71h-21.52v-94.71h-38.95v-20.09h99.22v20.09h-38.74Z\" /><path d=\"M658.96,1454.77h83.84v20.09h-62.32v26.24h46.94v19.06h-46.94v29.31h63.34v20.09h-84.87v-114.8Z\" /><path d=\"M867.01,1538.41c-9.43,19.89-28.7,33.41-54.73,33.41-35.67,0-61.29-25.01-61.29-59.45s25.63-59.86,61.09-59.86c23.98,0,45.1,11.48,54.53,33.83l-20.5,5.53c-3.07-4.72-12.09-19.68-33.82-19.68-23.37,0-39.56,16.4-39.56,39.97s16.6,39.97,39.36,39.97c16.81,0,28.29-8.61,34.44-19.27l20.5,5.53Z\" /><path d=\"M936.45,1474.86v94.71h-21.52v-94.71h-38.95v-20.09h99.22v20.09h-38.74Z\" /><path d=\"M1090.42,1518.11c0,36.69-19.27,53.71-50.84,53.71s-50.63-17.01-50.63-53.71v-63.34h21.93v65.39c0,21.73,9.43,31.98,29.11,31.98s29.11-10.25,29.11-31.98v-65.39h21.32v63.34Z\" /><path d=\"M1157.33,1527.13c-3.69.2-9.63.2-11.89.2h-10.04v42.23h-21.53v-114.8h41.2c29.31,0,46.33,13.53,46.33,36.28,0,17.63-10.04,28.08-23.57,31.98l28.29,46.53h-23.16l-25.63-42.43ZM1156.1,1510.53c15.37,0,23.37-6.15,23.37-18.24s-8.4-18.04-23.37-18.04h-20.7v36.28h20.7Z\" /><path d=\"M1247.45,1542.51l-10.04,27.06h-21.93l44.89-114.8h26.03l44.89,114.8h-22.34l-10.04-27.06h-51.45ZM1283.94,1501.92c-7.38-19.68-10.25-28.91-10.45-29.11h-.62l-11.07,30.34-7.59,20.71h37.92l-8.2-21.93Z\" /><\/g><\/g><\/g><\/svg>","mono":true,"colores":["#000000"],"ratio":0.8416},"isotipo":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1341\"><g id=\"li-Capa_1\"><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" /><\/g><\/g><\/svg>","mono":true,"colores":["#000000"],"ratio":1.0},"v0":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1341\"><defs><\/defs><g id=\"lv0-Capa_1\"><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" fill=\"#ad1a18\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" fill=\"#ad1a18\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" fill=\"#ad1a18\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" fill=\"#ad1a18\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" fill=\"#ad1a18\" /><\/g><\/g><\/svg>","mono":true,"colores":["#AD1A18"],"ratio":1.0},"v1":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1341\"><defs><\/defs><g id=\"lv1-Capa_1\"><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" fill=\"#144391\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" fill=\"#144391\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" fill=\"#144391\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" fill=\"#144391\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" fill=\"#144391\" /><\/g><\/g><\/svg>","mono":true,"colores":["#144391"],"ratio":1.0}}};</script>
+<script>window.MARCA={"marca":"BOX","descriptor":"Arquitectura comercial e institucional.","proyecto":"Dirección Creativa & Identidad","idioma":"es","fecha":"2026","estudio":{"nombre":"Gianluca Gallerani · Camila López","url":"https://camilalopezdg.myportfolio.com"},"revision":false,"kit":false,"portada":{"intensidad":0.65},"secciones":["portada","claim",{"tipo":"esencia","titulo":"Concepto"},{"tipo":"logotipo","tema":"oscuro","titulo":"Logotipo"},{"tipo":"construccion","titulo":"Trazado"},{"tipo":"paleta","titulo":"Paleta"},{"tipo":"elementos","titulo":"Gráfica"},{"tipo":"fotografia","titulo":"Imágenes"},{"tipo":"aplicaciones","titulo":"Soportes","texto":"Presentaciones institucionales, documentación técnica de obra, papelería, sistema editorial y piezas físicas."},"cierre"],"logo":{"versiones":[{"nombre":"Isologo Rojo","fondo":"Blanco","clave":"v0"},{"nombre":"Isologo Azul","fondo":"Blanco","clave":"v1"}],"texto":"Isologotipo construido sobre la caja contenedora pura con calado tipográfico inferior (Museo Sans) y anclaje institucional (Novecento Wide).","construccion":{"texto":"Síntesis geométrica del espacio contenedor: bloque cuadrado de vértices micro-redondeados que delimita el área de intervención técnica con el calado de BOX en su base."}},"colores":[{"nombre":"Negro","hex":"#000000","cmyk":"0 0 0 100","pantone":"Black 6 C","rol":"Contenedor principal"},{"nombre":"Blanco","hex":"#FFFFFF","cmyk":"0 0 0 0","pantone":"000 C","rol":"Soporte editorial y aire"},{"nombre":"Azul","hex":"#144391","cmyk":"100 78 8 0","pantone":"2146 C","rol":"Acento institucional"},{"nombre":"Rojo","hex":"#AD1A18","cmyk":"21 100 98 15","pantone":"2350 C","rol":"Acento constructivo"}],"papeles":{"fondo":"Blanco","texto":"Negro","primario":"Azul","acento":"Rojo"},"paleta":{"texto":"Neutralidad estética en Blanco y Negro como marco espacial que no eclipsa al cliente, articulada por dos tintas institucionales planas: Azul y Rojo.","pares":false,"escalas":false},"fuentes":{"titulos":{"familia":"Archivo Narrow","peso":700,"uso":"Títulos y destacados (Regular · Medium · Bold)","css":"'Archivo Narrow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif","pesos":[400,500,600,700]},"textos":{"familia":"Archivo","uso":"Lectura continua (Regular · Medium · Bold)","css":"'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif","pesos":[400,500,600,700]},"texto":"Archivo Narrow para titulares estructurados de alto orden visual y Archivo para bloques editoriales de lectura continua."},"esencia":{"texto":"Nacida en 2005 bajo la premisa de la síntesis, BOX entiende la arquitectura institucional, comercial y gastronómica como una estructura de precisión técnica y financiera. Desarrollamos contenedores espaciales neutrales donde el protagonista es nuestro cliente y su producto.","claim":"Planificación y diseño\npara marcas *vivas.*","claim_sub":"No diseñamos para el aplauso de los arquitectos; diseñamos para el éxito de nuestros clientes.","proposito":"Somos la estructura invisible que absorbe la complejidad técnica para que las marcas líderes puedan renovarse y expandirse sin fricción.","mision":"Garantizar la viabilidad económica y la expansión de empresas líderes a través del diseño y la construcción de espacios institucionales de alta eficiencia operativa.","vision":"Consolidar la infraestructura operativa del estudio para exportar el modelo BOX a mercados de Latinoamérica, desvinculando el crecimiento de la marca de la coyuntura local.","valores":[{"titulo":"Sociedad · Relaciones que perduran","texto":"Desde el principio hasta después de la entrega, BOX trabaja como si fuera parte de la marca."},{"titulo":"Viabilidad · Éxito financiero del layout","texto":"La premisa no es lo estético, es el ROI del negocio, por la capacidad buscada o su distribución."},{"titulo":"Pericia · Idoneidad técnica absoluta","texto":"Rigor en planos, costos y obra. Nada es al azar: todo tiene su qué, cómo y por qué."},{"titulo":"Previsibilidad · Procesos ordenados","texto":"Absorción total del caos de obra mediante planificación en el anteproyecto, la obra y la entrega."}],"personalidad":["Pericia","Viabilidad","Previsibilidad","Expansión"]},"elementos":[{"nombre":"Grilla modular · Rojo & Azul","fondo":"Blanco","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 283.465 283.465\"><defs><clipPath id=\"g099c4-mv-clip_1\"><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 283.465H283.465V0H0Z\" /><\/clipPath><\/defs><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 230.906H52.766V283.465H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 173.086H52.766V226.019H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 230.906H110.42V283.465H57.654Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 230.906H168.074V283.465H115.307Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 230.906H225.728V283.465H172.961Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 230.906H283.381V283.465H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 173.086H57.654V226.019H110.42Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 173.086H115.30801V226.019H168.074Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 173.086H172.962V226.019H225.728Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 173.086H283.381V226.019H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 115.266H52.766V168.199H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 57.446H52.766V110.379H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 115.266H57.654V168.199H110.42Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 115.266H115.30801V168.199H168.074Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 115.266H172.962V168.199H225.728Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 115.266H283.381V168.199H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 57.446H57.654V110.379H110.42Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 57.446H115.30801V110.379H168.074Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.698 0H283.465V52.559H230.698Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 57.446H283.381V110.379H230.615Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 0H52.766V52.559H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 0H110.42V52.559H57.654Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 0H168.074V52.559H115.307Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 0H225.728V52.559H172.961Z\" fill=\"#AD1A18\" /><g clip-path=\"url(#g099c4-mv-clip_1)\"><path transform=\"matrix(1,0,0,-1,179.0983,223.587)\" d=\"M0 0H2.614C3.883 0 4.505 .871 4.505 1.867 4.505 2.862 3.908 3.684 2.639 3.684H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,182.9067,214.7756)\" d=\"M0 0C0 .821-.473 1.518-1.643 1.518H-3.808V-1.643H-1.568C-.473-1.643 0-.846 0 0\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,216.6688,221.937)\" d=\"M0 0C-.187-.409-.542-1.161-.963-1.918L-2.146-4.082H2.146L.962-1.916C.542-1.161 .187-.409 0 0\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,225.5058,173.0863)\" d=\"M0 0H-52.323C-52.491 0-52.628-.137-52.628-.305V-52.628C-52.628-52.796-52.491-52.933-52.323-52.933H-50.763V-36.437H-44.217C-40.658-36.437-38.168-38.03-38.168-41.092-38.168-42.585-38.89-44.104-40.234-44.875V-44.925C-38.193-45.547-37.447-47.364-37.447-48.933-37.447-50.795-38.192-52.089-39.356-52.933H-31.516C-33.953-51.273-35.471-48.47-35.471-45.224-35.471-40.121-31.538-36.138-26.161-36.138-20.785-36.138-16.852-40.121-16.852-45.224-16.852-48.47-18.369-51.273-20.806-52.933H-16.133L-11.637-45.578-17.172-36.437H-11.79L-9.798-40.192C-9.393-40.952-9.03-41.742-8.839-42.171-8.652-41.746-8.296-40.964-7.875-40.19L-5.858-36.437H-.477L-6.037-45.578-1.521-52.933H0C.168-52.933 .305-52.796 .305-52.628V-.305C.305-.137 .168 0 0 0\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,204.1486,218.31009)\" d=\"M0 0C0 2.912-2.141 5.103-4.804 5.103-7.467 5.103-9.608 2.912-9.608 0-9.608-3.037-7.467-5.327-4.804-5.327-2.141-5.327 0-3.037 0 0\" fill=\"#144391\" /><\/g><\/svg>"},{"nombre":"Grilla modular · Azul & Rojo","fondo":"Blanco","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 283.465 283.465\"><defs><clipPath id=\"g46e5b-mv-clip_1\"><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 283.465H283.465V0H0Z\" /><\/clipPath><\/defs><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 230.906H52.766V283.465H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 173.086H52.766V226.019H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 230.906H110.42V283.465H57.654Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 230.906H168.074V283.465H115.307Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 230.906H225.728V283.465H172.961Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 230.906H283.381V283.465H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 173.086H57.654V226.019H110.42Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 173.086H115.30801V226.019H168.074Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 173.086H172.962V226.019H225.728Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 173.086H283.381V226.019H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 115.266H52.766V168.199H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 57.446H52.766V110.379H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 115.266H57.654V168.199H110.42Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 115.266H115.30801V168.199H168.074Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M225.728 115.266H172.962V168.199H225.728Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 115.266H283.381V168.199H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M110.42 57.446H57.654V110.379H110.42Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M168.074 57.446H115.30801V110.379H168.074Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.698 0H283.465V52.559H230.698Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M230.615 57.446H283.381V110.379H230.615Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M0 0H52.766V52.559H0Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M57.654 0H110.42V52.559H57.654Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M115.307 0H168.074V52.559H115.307Z\" fill=\"#144391\" /><path transform=\"matrix(1,0,0,-1,0,283.465)\" d=\"M172.961 0H225.728V52.559H172.961Z\" fill=\"#144391\" /><g clip-path=\"url(#g46e5b-mv-clip_1)\"><path transform=\"matrix(1,0,0,-1,179.0983,223.587)\" d=\"M0 0H2.614C3.883 0 4.505 .871 4.505 1.867 4.505 2.862 3.908 3.684 2.639 3.684H0Z\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,182.9067,214.7756)\" d=\"M0 0C0 .821-.473 1.518-1.643 1.518H-3.808V-1.643H-1.568C-.473-1.643 0-.846 0 0\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,216.6688,221.937)\" d=\"M0 0C-.187-.409-.542-1.161-.963-1.918L-2.146-4.082H2.146L.962-1.916C.542-1.161 .187-.409 0 0\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,225.5058,173.0863)\" d=\"M0 0H-52.323C-52.491 0-52.628-.137-52.628-.305V-52.628C-52.628-52.796-52.491-52.933-52.323-52.933H-50.763V-36.437H-44.217C-40.658-36.437-38.168-38.03-38.168-41.092-38.168-42.585-38.89-44.104-40.234-44.875V-44.925C-38.193-45.547-37.447-47.364-37.447-48.933-37.447-50.795-38.192-52.089-39.356-52.933H-31.516C-33.953-51.273-35.471-48.47-35.471-45.224-35.471-40.121-31.538-36.138-26.161-36.138-20.785-36.138-16.852-40.121-16.852-45.224-16.852-48.47-18.369-51.273-20.806-52.933H-16.133L-11.637-45.578-17.172-36.437H-11.79L-9.798-40.192C-9.393-40.952-9.03-41.742-8.839-42.171-8.652-41.746-8.296-40.964-7.875-40.19L-5.858-36.437H-.477L-6.037-45.578-1.521-52.933H0C.168-52.933 .305-52.796 .305-52.628V-.305C.305-.137 .168 0 0 0\" fill=\"#AD1A18\" /><path transform=\"matrix(1,0,0,-1,204.1486,218.31009)\" d=\"M0 0C0 2.912-2.141 5.103-4.804 5.103-7.467 5.103-9.608 2.912-9.608 0-9.608-3.037-7.467-5.327-4.804-5.327-2.141-5.327 0-3.037 0 0\" fill=\"#AD1A18\" /><\/g><\/svg>"},{"nombre":"Módulo central · Negro","fondo":"Blanco","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0.176 0.221 103.069 103.342\"><g><g><g><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 310.132H12.081999V329.379H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 289.108H12.081999V308.355H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 310.132H33.045V329.379H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 310.132H54.008V329.379H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 310.132H74.972V329.379H94.158Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 310.132H95.935V329.379H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 289.108H33.045V308.355H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 289.108H54.008V308.355H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 289.108H74.972V308.355H94.158Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 289.108H95.935V308.355H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 268.084H12.081999V287.33103H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 247.061H12.081999V266.308H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 268.084H33.045V287.33103H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M75.002 266.307H94.188V247.06002H75.002Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 268.084H74.972V287.33103H94.158Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 268.084H95.935V287.33103H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 247.061H33.045V266.308H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 247.061H54.008V266.308H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M95.965 245.284H115.151V226.037H95.965Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M115.121 247.061H95.935V266.308H115.121Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M31.268 226.037H12.081999V245.284H31.268Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M52.231 226.037H33.045V245.284H52.231Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M73.194 226.037H54.008V245.284H73.194Z\" /><path transform=\"matrix(1,0,0,-1,-11.90552,329.59996)\" d=\"M94.158 226.037H74.972V245.284H94.158Z\" /><path transform=\"matrix(1,0,0,-1,44.36458,60.631349)\" d=\"M0 0H.95C1.412 0 1.638 .317 1.638 .679 1.638 1.041 1.421 1.339 .959 1.339H0Z\" /><path transform=\"matrix(1,0,0,-1,45.74928,57.42746)\" d=\"M0 0C0 .299-.172 .552-.597 .552H-1.385V-.597H-.57C-.172-.597 0-.308 0 0\" /><path transform=\"matrix(1,0,0,-1,58.02538,60.03134)\" d=\"M0 0C-.068-.149-.197-.422-.35-.697L-.78-1.484H.78L.35-.697C.197-.422 .068-.149 0 0\" /><path transform=\"matrix(1,0,0,-1,61.238576,42.269044)\" d=\"M0 0H-19.025C-19.086 0-19.136-.05-19.136-.111V-19.136C-19.136-19.197-19.086-19.247-19.025-19.247H-18.458V-13.249H-16.078C-14.783-13.249-13.878-13.828-13.878-14.941-13.878-15.484-14.141-16.036-14.629-16.317V-16.335C-13.887-16.561-13.616-17.222-13.616-17.792-13.616-18.469-13.887-18.94-14.31-19.247H-11.46C-12.346-18.643-12.897-17.624-12.897-16.444-12.897-14.588-11.467-13.14-9.512-13.14-7.557-13.14-6.127-14.588-6.127-16.444-6.127-17.624-6.679-18.643-7.565-19.247H-5.866L-4.231-16.572-6.244-13.249H-4.287L-3.563-14.614C-3.415-14.89-3.283-15.178-3.214-15.334-3.146-15.179-3.016-14.895-2.863-14.613L-2.13-13.249H-.173L-2.195-16.572-.553-19.247H0C.061-19.247 .111-19.197 .111-19.136V-.111C.111-.05 .061 0 0 0\" /><path transform=\"matrix(1,0,0,-1,53.47288,58.712556)\" d=\"M0 0C0 1.059-.778 1.855-1.747 1.855-2.715 1.855-3.494 1.059-3.494 0-3.494-1.104-2.715-1.937-1.747-1.937-.778-1.937 0-1.104 0 0\" /><\/g><\/g><\/g><\/svg>"},{"tipo":"patron","src":"assets/patron-reticula.svg","nombre":"Trama continua · Contenedores","fondo":"Blanco","color":"#CFD6E4","tam":120}],"fotografia":{"texto":"Tres registros complementarios: el espacio comercial finalizado como contenedor neutral, el rigor constructivo del oficio en obra y la materialidad de superficies, texturas y luz.","imagenes":[{"src":"assets/foto-espacio-retail.jpg","pie":"Espacios comerciales · Contenedor neutral de alta eficiencia","ancho":"g6","w":1600,"h":1200},{"src":"assets/foto-espacio-havanna.jpg","pie":"Arquitectura gastronómica · Marco espacial para marcas líderes","ancho":"g6","w":1600,"h":1200},{"src":"assets/foto-obra-terreno.jpg","pie":"Obra · Pericia técnica y supervisión en terreno","ancho":"g4","w":1200,"h":1500},{"src":"assets/foto-oficio-estructura.jpg","pie":"El oficio · Rigor constructivo como parte del proceso","ancho":"g4","w":1200,"h":1500},{"src":"assets/foto-materialidad.jpg","pie":"Materialidad · Luz, textura y proporción espacial","ancho":"g4","w":1200,"h":1500}]},"aplicaciones":[{"tipo":"imagen","src":"assets/app-ppt-institucional.jpg","titulo":"Presentación institucional y grillas de proyecto","ancho":"g12","w":1600,"h":800},{"tipo":"imagen","src":"assets/app-posavasos-mockup.jpg","titulo":"Merchandising · Posavasos modulares","ancho":"g6","w":1448,"h":1086},{"tipo":"imagen","src":"assets/app-papeleria-planos.jpg","titulo":"Papelería corporativa y rótulos de plano técnico","ancho":"g6","w":1600,"h":1200},{"tipo":"imagen","src":"assets/app-social-institucional.jpg","titulo":"Sistema editorial RRSS · Línea Institucional","ancho":"g12","w":2400,"h":1200},{"tipo":"imagen","src":"assets/app-perfil-rrss.jpg","titulo":"Ecosistema digital · Avatar, perfil e historias destacadas","ancho":"g6","w":1600,"h":1200},{"tipo":"imagen","src":"assets/app-carpetas-institucionales.jpg","titulo":"Carpetas institucionales A4 Selflock","ancho":"g6","w":1600,"h":1200}],"movimiento":{"caracter":"preciso","composicion":"editorial","transicion":"recto","radio":2,"portada":"ventana","grano":0,"mostrar":false},"cierre":{"titulo":"El peso de la\ntrayectoria.","texto":"Consultoría y ejecución de arquitectura comercial, institucional y gastronómica."},"logos":{"principal":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1593.35\"><g id=\"lp-Capa_1\"><g><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" /><\/g><g><path d=\"M49.53,1542.51l-10.04,27.06h-21.93l44.89-114.8h26.03l44.89,114.8h-22.35l-10.04-27.06h-51.45ZM86.02,1501.92c-7.38-19.68-10.25-28.91-10.46-29.11h-.61l-11.07,30.34-7.59,20.71h37.92l-8.2-21.93Z\" /><path d=\"M190.04,1527.13c-3.69.2-9.64.2-11.89.2h-10.04v42.23h-21.52v-114.8h41.2c29.31,0,46.33,13.53,46.33,36.28,0,17.63-10.04,28.08-23.58,31.98l28.29,46.53h-23.16l-25.62-42.43ZM188.81,1510.53c15.37,0,23.37-6.15,23.37-18.24s-8.4-18.04-23.37-18.04h-20.71v36.28h20.71Z\" /><path d=\"M317.85,1571.21v22.14h-21.53v-22.35c-29.11-4.51-49.81-27.88-49.81-58.83,0-34.64,26.03-59.65,60.68-59.65s61.09,25.01,61.09,59.65c0,31.16-21.11,54.53-50.43,59.04ZM346.34,1512.17c0-23.78-16.61-39.97-39.15-39.97s-38.95,16.19-38.95,39.97,16.4,39.97,38.95,39.97,39.15-16.19,39.15-39.97Z\" /><path d=\"M485.85,1518.11c0,36.69-19.27,53.71-50.84,53.71s-50.63-17.01-50.63-53.71v-63.34h21.93v65.39c0,21.73,9.43,31.98,29.11,31.98s29.11-10.25,29.11-31.98v-65.39h21.32v63.34Z\" /><path d=\"M509.55,1454.77h21.53v114.8h-21.53v-114.8Z\" /><path d=\"M605.73,1474.86v94.71h-21.52v-94.71h-38.95v-20.09h99.22v20.09h-38.74Z\" /><path d=\"M658.96,1454.77h83.84v20.09h-62.32v26.24h46.94v19.06h-46.94v29.31h63.34v20.09h-84.87v-114.8Z\" /><path d=\"M867.01,1538.41c-9.43,19.89-28.7,33.41-54.73,33.41-35.67,0-61.29-25.01-61.29-59.45s25.63-59.86,61.09-59.86c23.98,0,45.1,11.48,54.53,33.83l-20.5,5.53c-3.07-4.72-12.09-19.68-33.82-19.68-23.37,0-39.56,16.4-39.56,39.97s16.6,39.97,39.36,39.97c16.81,0,28.29-8.61,34.44-19.27l20.5,5.53Z\" /><path d=\"M936.45,1474.86v94.71h-21.52v-94.71h-38.95v-20.09h99.22v20.09h-38.74Z\" /><path d=\"M1090.42,1518.11c0,36.69-19.27,53.71-50.84,53.71s-50.63-17.01-50.63-53.71v-63.34h21.93v65.39c0,21.73,9.43,31.98,29.11,31.98s29.11-10.25,29.11-31.98v-65.39h21.32v63.34Z\" /><path d=\"M1157.33,1527.13c-3.69.2-9.63.2-11.89.2h-10.04v42.23h-21.53v-114.8h41.2c29.31,0,46.33,13.53,46.33,36.28,0,17.63-10.04,28.08-23.57,31.98l28.29,46.53h-23.16l-25.63-42.43ZM1156.1,1510.53c15.37,0,23.37-6.15,23.37-18.24s-8.4-18.04-23.37-18.04h-20.7v36.28h20.7Z\" /><path d=\"M1247.45,1542.51l-10.04,27.06h-21.93l44.89-114.8h26.03l44.89,114.8h-22.34l-10.04-27.06h-51.45ZM1283.94,1501.92c-7.38-19.68-10.25-28.91-10.45-29.11h-.62l-11.07,30.34-7.59,20.71h37.92l-8.2-21.93Z\" /><\/g><\/g><\/g><\/svg>","mono":true,"colores":["#000000"],"ratio":0.8416},"isotipo":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1341\"><g id=\"li-Capa_1\"><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" /><\/g><\/g><\/svg>","mono":true,"colores":["#000000"],"ratio":1.0},"v0":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1341\"><defs><\/defs><g id=\"lv0-Capa_1\"><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" fill=\"#ad1a18\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" fill=\"#ad1a18\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" fill=\"#ad1a18\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" fill=\"#ad1a18\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" fill=\"#ad1a18\" /><\/g><\/g><\/svg>","mono":true,"colores":["#AD1A18"],"ratio":1.0},"v1":{"tipo":"svg","svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1341 1341\"><defs><\/defs><g id=\"lv1-Capa_1\"><g><path d=\"M157.58,1279.38h66.21c32.16,0,47.93-22.07,47.93-47.29s-15.13-46.03-47.3-46.03h-66.84v93.33Z\" fill=\"#144391\" /><path d=\"M254.07,1056.15c0-20.81-11.98-38.47-41.62-38.47h-54.86v80.09h56.76c27.74,0,39.73-20.18,39.73-41.62Z\" fill=\"#144391\" /><path d=\"M1109.39,1237.58c-4.73,10.36-13.74,29.41-24.39,48.58l-29.98,54.83h108.73l-29.99-54.86c-10.64-19.15-19.65-38.2-24.37-48.55Z\" fill=\"#144391\" /><path d=\"M1333.27,0H7.73C3.46,0,0,3.46,0,7.73v1325.54c0,4.27,3.46,7.73,7.73,7.73h39.5v-417.9h165.85c90.18,0,153.24,40.36,153.24,117.92,0,37.83-18.29,76.3-52.34,95.85v1.26c51.71,15.76,70.63,61.8,70.63,101.53,0,47.17-18.88,79.96-48.38,101.34h198.61c-61.74-42.04-100.18-113.07-100.18-195.3,0-129.27,99.63-230.17,235.84-230.17s235.84,100.89,235.84,230.17c0,82.23-38.44,153.25-100.18,195.3h118.41l113.9-186.33-140.23-231.56h136.33l50.47,95.12c10.27,19.26,19.46,39.28,24.31,50.14,4.73-10.78,13.75-30.57,24.41-50.18l51.1-95.08h136.34l-140.87,231.56,114.42,186.33h38.52c4.27,0,7.73-3.46,7.73-7.73V7.73c0-4.27-3.46-7.73-7.73-7.73Z\" fill=\"#144391\" /><path d=\"M792.21,1145.7c0-73.78-54.23-129.27-121.71-129.27s-121.71,55.49-121.71,129.27,54.23,134.95,121.71,134.95,121.71-58.01,121.71-134.95Z\" fill=\"#144391\" /><\/g><\/g><\/svg>","mono":true,"colores":["#144391"],"ratio":1.0}}};</script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
@@ -750,6 +746,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
   var M = window.MARCA;
   if (!M) return;
   if (lang === 'en') {
+    document.documentElement.lang = 'en';
     M.idioma = 'en';
     M.descriptor = "Commercial & institutional architecture.";
     M.proyecto = "Creative Direction & Identity";
@@ -768,8 +765,99 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
       if (typeof s === 'string') return secTitles[s] ? { tipo: s, titulo: secTitles[s] } : s;
       var o = {}; for (var k in s) o[k] = s[k];
       if (secTitles[o.tipo]) o.titulo = secTitles[o.tipo];
+      if (o.tipo === 'aplicaciones') o.texto = "Institutional presentations, technical construction documents, stationery, editorial system, and physical pieces.";
       return o;
     });
+    var colorHex = {};
+    (M.colores || []).forEach(function (c) { colorHex[String(c.nombre).toLowerCase()] = c.hex; });
+    if (M.papeles) {
+      for (var pk in M.papeles) {
+        var ph = colorHex[String(M.papeles[pk]).toLowerCase()];
+        if (ph) M.papeles[pk] = ph;
+      }
+    }
+    var colorEn = {
+      negro: { nombre: 'Black', rol: 'Primary container' },
+      blanco: { nombre: 'White', rol: 'Editorial ground & breathing room' },
+      azul: { nombre: 'Blue', rol: 'Institutional accent' },
+      rojo: { nombre: 'Red', rol: 'Construction accent' }
+    };
+    (M.colores || []).forEach(function (c) {
+      var tr = colorEn[String(c.nombre).toLowerCase()];
+      if (tr) { c.nombre = tr.nombre; c.rol = tr.rol; }
+    });
+    if (M.logo) {
+      M.logo.texto = "Logotype built around the pure container box with recessed lower typography (Museo Sans) and an institutional anchor (Novecento Wide).";
+      if (M.logo.construccion) {
+        M.logo.construccion.texto = "Geometric synthesis of the enclosing space: a square block with micro-rounded corners framing the technical intervention area, with BOX cut out at its base.";
+      }
+      var verNames = { v0: 'Red Symbol', v1: 'Blue Symbol' };
+      (M.logo.versiones || []).forEach(function (v) {
+        if (v.fondo && colorHex[String(v.fondo).toLowerCase()]) v.fondo = colorHex[String(v.fondo).toLowerCase()];
+        if (verNames[v.clave]) v.nombre = verNames[v.clave];
+      });
+    }
+    if (M.paleta) {
+      M.paleta.texto = "Black-and-white restraint acts as a spatial frame that never overshadows the client, anchored by two flat institutional inks: Blue and Red.";
+    }
+    if (M.fuentes) {
+      if (M.fuentes.titulos) M.fuentes.titulos.uso = "Headlines & callouts (Regular · Medium · Bold)";
+      if (M.fuentes.textos) M.fuentes.textos.uso = "Body copy (Regular · Medium · Bold)";
+      M.fuentes.texto = "Archivo Narrow for structured, high-order headlines and Archivo for continuous editorial reading.";
+    }
+    if (M.esencia) {
+      M.esencia.texto = "Founded in 2005 around the principle of synthesis, BOX approaches institutional, commercial, and hospitality architecture as a structure of technical and financial precision. We build neutral spatial containers where the client and their product take center stage.";
+      M.esencia.claim = "Planning and design\nfor *living* brands.";
+      M.esencia.claim_sub = "We don't design for architects' applause; we design for our clients' success.";
+      M.esencia.proposito = "We are the invisible structure that absorbs technical complexity so leading brands can evolve and scale without friction.";
+      M.esencia.mision = "To secure the financial viability and expansion of leading companies through the design and construction of operationally efficient institutional spaces.";
+      M.esencia.vision = "To consolidate the studio's operational infrastructure to export the BOX model across Latin America, decoupling brand growth from local market cycles.";
+      M.esencia.valores = [
+        { titulo: "Partnership · Relationships that last", texto: "From day one through post-handover, BOX operates as an extension of the brand." },
+        { titulo: "Viability · Commercial performance of the layout", texto: "The starting point isn't aesthetics—it's business ROI, driven by target capacity and spatial flow." },
+        { titulo: "Expertise · Absolute technical rigor", texto: "Precision across drawings, budgets, and site execution. Nothing is accidental: every decision has a what, how, and why." },
+        { titulo: "Predictability · Ordered processes", texto: "Full absorption of on-site chaos through disciplined planning across schematic design, build-out, and handover." }
+      ];
+      M.esencia.personalidad = ["Expertise", "Viability", "Predictability", "Expansion"];
+    }
+    var elemNames = [
+      'Modular grid · Red & Blue',
+      'Modular grid · Blue & Red',
+      'Core module · Black',
+      'Continuous pattern · Containers'
+    ];
+    (M.elementos || []).forEach(function (el, i) {
+      if (el.fondo && colorHex[String(el.fondo).toLowerCase()]) el.fondo = colorHex[String(el.fondo).toLowerCase()];
+      if (elemNames[i]) el.nombre = elemNames[i];
+    });
+    if (M.fotografia) {
+      M.fotografia.texto = "Three complementary registers: the finished commercial space as a neutral container, the constructive rigor of on-site craft, and the materiality of surfaces, textures, and light.";
+      var fotoCaptions = [
+        'Commercial spaces · High-efficiency neutral container',
+        'Hospitality architecture · Spatial frame for leading brands',
+        'On site · Technical expertise and field supervision',
+        'The craft · Constructive rigor as part of the process',
+        'Materiality · Light, texture, and spatial proportion'
+      ];
+      (M.fotografia.imagenes || []).forEach(function (im, i) {
+        if (fotoCaptions[i]) im.pie = fotoCaptions[i];
+      });
+    }
+    var appTitles = [
+      'Institutional deck & project grids',
+      'Merchandising · Modular coasters',
+      'Corporate stationery & technical drawing title blocks',
+      'Editorial social system · Institutional line',
+      'Digital ecosystem · Avatar, profile & highlight covers',
+      'Institutional folders · A4 Selflock'
+    ];
+    (M.aplicaciones || []).forEach(function (ap, i) {
+      if (appTitles[i]) ap.titulo = appTitles[i];
+    });
+    if (M.cierre) {
+      M.cierre.titulo = "The weight of\ntrack record.";
+      M.cierre.texto = "Advisory and delivery of commercial, institutional, and hospitality architecture.";
+    }
   }
 })();
 </script>
@@ -888,7 +976,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
     acento: function (bg, fg) {
       var P = MV.P, cand = [P.primario, P.acento].concat(MV.hexes.slice().sort(function (a, b) { return C.sat(b) - C.sat(a); }));
       for (var i = 0; i < cand.length; i++) {
-        if (cand[i] && cand[i] !== fg && cand[i] !== bg && C.contraste(bg, cand[i]) >= 2.4) return cand[i];
+        if (cand[i] && cand[i] !== fg && cand[i] !== bg && C.contraste(bg, cand[i]) >= 4.5) return cand[i];
       }
       return fg;
     },
@@ -1280,7 +1368,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
   var grafico = MV.grafico = function (it, cls) {
     if (it.svg) return '<span class="con-svg ' + (cls || '') + '">' + it.svg + '</span>';
     if (it.clave) return MV.logo(it.clave, { forzar: true });
-    if (it.src) return '<img src="' + esc(it.src) + '" alt="' + esc(it.nombre || '') + '" loading="lazy">';
+    if (it.src) return '<img src="' + esc(it.src) + '" alt="' + esc(it.nombre || '') + '" loading="lazy" decoding="async">';
     return '<span class="con-pal">' + rico(it.texto || it.nombre || '') + '</span>';
   };
   /* tabla reglada: la última celda ocupa lo que falte para cerrar la fila */
@@ -1294,8 +1382,8 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
   /* banda que corre con el símbolo y el nombre */
   MV.cinta = function () {
     var uno = '<span>' + MV.logo(MV.iso(), { forzar: true }) + esc(M.marca || '') + '</span>', fila = '';
-    for (var i = 0; i < 8; i++) fila += uno;
-    return '<div class="cinta" aria-hidden="true"><div class="cinta-in">' + fila + fila + '</div></div>';
+    for (var i = 0; i < 5; i++) fila += uno;
+    return '<div class="cinta" aria-hidden="true"><div class="cinta-in">' + fila + '</div></div>';
   };
   /* versiones del logotipo, en el orden en que se ofrecen */
   var versiones = MV.versiones = function () {
@@ -1397,14 +1485,14 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
     html: function () {
       var en = M.idioma === 'en';
       var dossier = '<div class="gg-dossier ver" data-a="fade">' +
-        '<div class="gg-dossier-item"><span class="eti">' + (en ? 'ROLE' : 'ROL') + '</span><span class="gg-dossier-val">' + (en ? 'Creative Direction & Strategy' : 'Dirección Creativa & Estrategia') + '</span></div>' +
+        '<div class="gg-dossier-item"><span class="eti">' + (en ? 'ROLE' : 'ROL') + '</span><span class="gg-dossier-val">' + (en ? 'Creative & Project Direction' : 'Dirección Creativa & de Proyecto') + '</span></div>' +
         '<div class="gg-dossier-item"><span class="eti">' + (en ? 'CLIENT' : 'CLIENTE') + '</span><span class="gg-dossier-val">' + "BOX Arquitectura" + '</span></div>' +
-        '<div class="gg-dossier-item"><span class="eti">' + (en ? 'LOCATION' : 'LOCACIÓN') + '</span><span class="gg-dossier-val">' + "Mendoza · Argentina" + '</span></div>' +
-        '<div class="gg-dossier-item"><span class="eti">' + (en ? 'CREDITS' : 'CRÉDITOS') + '</span><span class="gg-dossier-val">' + "Gianluca Gallerani · Camila López" + '</span></div>' +
+        '<div class="gg-dossier-item"><span class="eti">' + (en ? 'LOCATION' : 'LOCACIÓN') + '</span><span class="gg-dossier-val">' + "Buenos Aires · Argentina" + '</span></div>' +
+        '<div class="gg-dossier-item"><span class="eti">' + (en ? 'CREDITS' : 'CRÉDITOS') + '</span><span class="gg-dossier-val">' + (en ? "Gianluca Gallerani (Creative & Project Direction) · Camila López (Design)" : "Gianluca Gallerani (Dirección Creativa & de Proyecto) · Camila López (Diseño)") + '</span></div>' +
         '</div>';
-      var sinFiltro = '<div class="gg-sin-filtro ver" data-a="fade">' +
+      var sinFiltro = '<div class="gg-sin-filtro">' +
         '<span class="eti ac">' + (en ? "DIRECTOR'S NOTE · UNFILTERED" : 'NOTA DEL DIRECTOR · SIN FILTRO') + '</span>' +
-        '<p>' + (en ? "Commercial architecture is full of studios hiding behind cold renders and textbook jargon. With BOX we anchored the identity in technical precision, real construction, and craft." : "La arquitectura comercial está llena de estudios que se venden con renders fríos y discursos de manual. Con BOX ordenamos la identidad desde la precisión técnica, la obra real y el oficio.") + '</p>' +
+        '<p>' + (en ? "BOX Arquitectura spent 15 years building spaces for half of Buenos Aires under a brand frozen in time. The easy trap? A trendy facelift that strips away the craft. Instead, we updated it without losing its backbone: living grids and an editorial lens that put the finished space center stage—with BOX unmistakably behind it—backed by a voice-and-tone manual, project-by-project comms strategy, technical stationery (blueprints and letterheads), social systems, and on-site wall graphics." : "BOX Arquitectura llevaba 15 años haciéndoles los locales a medio Buenos Aires con una marca congelada en el tiempo. El riesgo era obvio: maquillarla para ganar likes y matarle el oficio. La dimos vuelta sin romper lo que funcionaba: retículas vivas y cabeza editorial para que el protagonista sea el proyecto entregado —con el sello BOX siempre atrás—, más manual de voz y tono, estrategia por obra, papelería técnica (planos y membretadas), sistema de redes y gráfica para obra y paredes.") + '</p>' +
         '</div>';
       var h = dossier + sinFiltro;
       if (E.proposito || E.manifiesto) h += '<div class="ver"><p class="es-prop" data-pal>' + MV.palabras(E.proposito || E.manifiesto) + '</p></div>';
@@ -1455,7 +1543,8 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
       var tabla = $('.esc-tabla', el), hueco = $('.esc-hueco', el), nom = $('.esc-nom', el), ok = $('.esc-ok', el), vs = versiones(), T = cx.tema;
       var sup = C.mezcla(T.bg, T.fg, .06), e = { ver: 'principal', trat: 'original', fondo: '', tinta: '' };
       function pinta() {
-        var L = MV.L(e.ver) || {}, real = e.fondo || sup, mono = e.trat !== 'original' || !!L.mono, tinta = e.fondo ? tintaPaleta(e.fondo).hex : T.fg;
+        var L = MV.L(e.ver) || {}, real = e.fondo || sup, mono = e.trat !== 'original' || !!L.mono, propia = (e.trat === 'original' && e.ver !== 'principal' && e.ver !== 'isotipo' && Array.isArray(L.colores) && L.colores.length === 1) ? L.colores[0] : null;
+        var tinta = (propia && C.contraste(propia, real) >= 2.4) ? propia : (e.fondo ? tintaPaleta(e.fondo).hex : T.fg);
         if (e.fondo) tabla.style.setProperty('--eb', e.fondo); else tabla.style.removeProperty('--eb');
         tabla.style.setProperty('--ef', mono || e.fondo ? tinta : T.fg);
         tabla.classList.toggle('trazo', e.trat === 'contorno'); tabla.classList.toggle('iso', (L.ratio || 1) < 1.7);
@@ -1593,7 +1682,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
         svg.querySelector('.g-guia').style.opacity = 1 - MV.tramo(v, .9, 1) * .55;
       }
       function corre() {
-        cancelAnimationFrame(anim); var t0 = performance.now(), dur = 5200 * (MOV.ritmo || 1);
+        cancelAnimationFrame(anim); var t0 = performance.now(), dur = 1800 * (MOV.ritmo || 1);
         (function paso(now) { var v = Math.min(1, (now - t0) / dur); pinta(v); if (v < 1) anim = requestAnimationFrame(paso); })(t0);
       }
       armar();
@@ -1604,7 +1693,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
         b.addEventListener('click', function () { var on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); pan.classList.toggle('sin-' + b.dataset.capa, !on); });
       });
       if (MV.fijo) pinta(MV.capturaK != null ? MV.capturaK : .78);
-      else new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { corre(); ob.disconnect(); } }, { threshold: .45 }).observe(pan);
+      else new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { corre(); ob.disconnect(); } }, { threshold: .15 }).observe(pan);
     }
   };
 
@@ -1866,7 +1955,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
       var F = M.fotografia, im = F.imagenes.map(function (x) { return typeof x === 'string' ? { src: x } : x; }), patron = ['g12', 'g4', 'g8', '', '', 'g8', 'g4'];
       var rep = MV.reparto(im.map(function (x, i) { return { ancho: x.ancho, w: x.w, h: x.h, defecto: im.length === 1 ? 'g12' : patron[i % patron.length] }; }));
       var h = '<div class="galeria ver">' + im.map(function (x, i) {
-        return '<figure class="foto ' + rep[i].cls + '" data-a="corta" data-q data-visor="' + esc(x.pie || '') + '" style="--i:' + (i % 3) + (rep[i].prop ? ';--prop:' + rep[i].prop.toFixed(3) : '') + '"><img src="' + esc(x.src) + '" alt="' + esc(x.pie || '') + '" loading="lazy">' + (x.pie ? '<figcaption>' + esc(x.pie) + '</figcaption>' : '') + '</figure>';
+        return '<figure class="foto ' + rep[i].cls + '" data-a="corta" data-visor="' + esc(x.pie || '') + '" style="--i:' + (i % 3) + (rep[i].prop ? ';--prop:' + rep[i].prop.toFixed(3) : '') + '"><img src="' + esc(x.src) + '" alt="' + esc(x.pie || '') + '"' + (x.w ? ' width="' + x.w + '"' : '') + (x.h ? ' height="' + x.h + '"' : '') + ' loading="lazy" decoding="async">' + (x.pie ? '<figcaption>' + esc(x.pie) + '</figcaption>' : '') + '</figure>';
       }).join('') + '</div>';
       if (tiene(F.si) || tiene(F.no)) h += '<div class="dos ver">' + sino(F.si, t('si'), '') + sino(F.no, t('no'), 'no') + '</div>';
       return h;
@@ -1909,8 +1998,8 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
       var P = MV.P, im = MV.lista(a.imagenes), fr = String(a.texto || E.claim || M.marca || '').replace(/\*/g, '');
       return '<div class="mk"><div class="posts">' +
         '<div class="post" style="background:' + P.primario + ';color:' + C.sobre(P.primario) + '"><span class="tit">' + esc(fr).replace(/\n/g, '<br>') + '</span>' + MV.logo('principal', { forzar: true, clase: 'esq' }) + '</div>' +
-        '<div class="post" style="background:' + MV.oscuro + ';color:' + C.sobre(MV.oscuro) + '">' + (im[0] ? '<img class="f" src="' + esc(im[0]) + '" alt="" loading="lazy">' + MV.logo('principal', { forzar: true, clase: 'esq', color: '#fff' }) : MV.logo(MV.iso(), { forzar: true, color: C.acento(MV.oscuro, C.sobre(MV.oscuro)) })) + '</div>' +
-        '<div class="post" style="background:' + MV.claro + ';color:' + C.sobre(MV.claro) + '">' + (im[1] ? '<img class="f" src="' + esc(im[1]) + '" alt="" loading="lazy">' : MV.logo('principal', { forzar: true })) + '</div></div></div>';
+        '<div class="post" style="background:' + MV.oscuro + ';color:' + C.sobre(MV.oscuro) + '">' + (im[0] ? '<img class="f" src="' + esc(im[0]) + '" alt="" loading="lazy" decoding="async">' + MV.logo('principal', { forzar: true, clase: 'esq', color: '#fff' }) : MV.logo(MV.iso(), { forzar: true, color: C.acento(MV.oscuro, C.sobre(MV.oscuro)) })) + '</div>' +
+        '<div class="post" style="background:' + MV.claro + ';color:' + C.sobre(MV.claro) + '">' + (im[1] ? '<img class="f" src="' + esc(im[1]) + '" alt="" loading="lazy" decoding="async">' : MV.logo('principal', { forzar: true })) + '</div></div></div>';
     },
     perfil: function (a) {
       var P = MV.P, im = MV.lista(a.imagenes), usuario = a.usuario || String(M.marca || 'marca').toLowerCase().replace(/[^a-z0-9]/g, ''), k = MV.iso();
@@ -1920,7 +2009,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
         '<div class="pf-num"><span><b>128</b> ' + idi('publicaciones', 'posts') + '</span><span><b>12,4 k</b> ' + idi('seguidores', 'followers') + '</span></div></div></div><div class="pf-red">' +
         cel.map(function (c, i) {
           var fg = C.sobre(c[0]);
-          if (im[i]) return '<div><img src="' + esc(im[i]) + '" alt="" loading="lazy"></div>';
+          if (im[i]) return '<div><img src="' + esc(im[i]) + '" alt="" loading="lazy" decoding="async"></div>';
           return '<div style="background:' + c[0] + ';color:' + fg + '">' + (c[1] === 't' && pal[c[2]] ? '<span class="tit">' + esc(pal[c[2]]) + '</span>' : MV.logo(c[1] === 't' ? k : c[2], { forzar: true })) + '</div>';
         }).join('') + '</div></div></div>';
     },
@@ -1941,7 +2030,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
       }));
       return '<div class="galeria ver">' + ap.map(function (a, i) {
         var ancho = rep[i].cls, prop = rep[i].prop && a.tipo === 'imagen' ? ';--prop:' + rep[i].prop.toFixed(3) : '';
-        if (a.tipo === 'imagen') return '<figure class="pieza img ' + ancho + '" data-a="corta" data-q data-visor="' + esc(a.titulo || '') + '" style="--i:' + (i % 3) + prop + '"><img src="' + esc(a.src) + '" alt="' + esc(a.titulo || '') + '" loading="lazy">' + (a.titulo ? '<figcaption>' + esc(a.titulo) + '</figcaption>' : '') + '</figure>';
+        if (a.tipo === 'imagen') return '<figure class="pieza img ' + ancho + '" data-a="corta" data-visor="' + esc(a.titulo || '') + '" style="--i:' + (i % 3) + prop + '"><img src="' + esc(a.src) + '" alt="' + esc(a.titulo || '') + '"' + (a.w ? ' width="' + a.w + '"' : '') + (a.h ? ' height="' + a.h + '"' : '') + ' loading="lazy" decoding="async">' + (a.titulo ? '<figcaption>' + esc(a.titulo) + '</figcaption>' : '') + '</figure>';
         if (a.tipo === 'video') return '<figure class="pieza vid ' + ancho + '" data-a="corta" style="--i:' + (i % 3) + '"><video src="' + esc(a.src) + '" muted loop playsinline autoplay preload="metadata"></video></figure>';
         if (!MK[a.tipo]) return '';
         return '<div class="pieza ' + ancho + '" data-a="sube" style="--i:' + (i % 3) + (a.tipo === 'perfil' ? ';aspect-ratio:16/9' : '') + '"><span class="eti">' + esc(a.titulo || t(a.tipo === 'app' ? 'ico_t' : a.tipo)) + '</span>' + MK[a.tipo](a, cx.tema) + '</div>';
@@ -2018,7 +2107,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
     cuando: function () { return M.cierre !== false; }, tema: 'primario', libre: true, clase: 'frase cierre', fuera: true,
     html: function (cx) {
       var c = M.cierre || {}, L = MV.L(MV.iso()) || {}, es = M.estudio || {}, svg = L.tipo === 'svg';
-      return '<div class="fr-pie" style="padding-top:0;align-items:center"><span>' + MV.logo('principal', { forzar: true, color: cx.tema.fg }) + '</span><span>' + esc([M.proyecto, M.version ? 'v' + M.version : '', M.fecha].filter(Boolean).join(' · ')) + '</span></div>' +
+      return '<div class="fr-pie" style="padding-top:0;align-items:center"><span>' + MV.logo('principal', { forzar: true, color: cx.tema.fg }) + '</span><span style="text-align:right">' + esc([M.proyecto, M.version ? 'v' + M.version : '', M.fecha].filter(Boolean).join(' · ')) + '</span></div>' +
         '<div class="fr-marca' + (svg ? ' trazo' : '') + '" style="--r:' + (L.ratio || 1) + (svg ? ';opacity:.2' : '') + '">' + MV.logo(MV.iso(), { forzar: true }) + '</div>' +
         '<div class="fr-in ver"><h2 class="fr-tit tit">' + MV.lineas(c.titulo || t('gracias'), 1) + '</h2>' + (c.texto ? '<p class="fr-sub" data-a="sube" style="--i:6">' + rico(c.texto) + '</p>' : '') +
         '<div class="ci-bot" data-a="sube" style="--i:8">' +
@@ -2064,7 +2153,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
     var gl = null;
     try { gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!MV.fijo }); } catch (e) { }
     if (!gl) {
-      cv.style.background = 'linear-gradient(120deg,' + cols.join(',') + ')'; cv.style.backgroundSize = '300% 300%'; cv.style.animation = 'fluye 14s ease-in-out infinite alternate';
+      cv.style.background = 'linear-gradient(135deg,' + cols.join(',') + ')';
       return;
     }
     function sh(tp, src) { var s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); return s; }
@@ -2076,23 +2165,18 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
     var U = {}; ['r', 't', 'k', 'm', 'c0', 'c1', 'c2', 'c3', 'esc', 'g'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     ['c0', 'c1', 'c2', 'c3'].forEach(function (n, i) { gl.uniform3fv(U[n], v3(cols[i])); });
     gl.uniform1f(U.k, o.k != null ? o.k : .6); gl.uniform1f(U.esc, o.escala || 1.25); gl.uniform1f(U.g, o.grano != null ? o.grano : .03);
-    var mx = .5, my = .5, tx = .5, ty = .5, visible = true, vel = (o.velocidad || 1) * ((MV.M.movimiento || {}).ritmo ? 1 / MV.M.movimiento.ritmo : 1), t0 = performance.now();
     function talla() {
       var d = Math.min(1.5, window.devicePixelRatio || 1) * .6, w = Math.max(2, Math.round(cv.clientWidth * d)), hh = Math.max(2, Math.round(cv.clientHeight * d));
       if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; gl.viewport(0, 0, w, hh); }
       gl.uniform2f(U.r, w, hh);
     }
-    function cuadro(now) {
-      if (!visible && !MV.fijo) return;
-      talla(); mx += (tx - mx) * .04; my += (ty - my) * .04;
-      gl.uniform1f(U.t, MV.fijo ? 21 : (now - t0) / 1000 * vel + 20); gl.uniform2f(U.m, mx, my);
+    function cuadro() {
+      talla();
+      gl.uniform1f(U.t, 21); gl.uniform2f(U.m, .5, .5);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (!MV.fijo) requestAnimationFrame(cuadro);
     }
-    window.addEventListener('pointermove', function (e) { tx = e.clientX / window.innerWidth; ty = 1 - e.clientY / window.innerHeight; }, { passive: true });
-    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !visible) { visible = true; requestAnimationFrame(cuadro); } visible = v; }).observe(cv);
-    new ResizeObserver(function () { if (MV.fijo) cuadro(0); }).observe(cv);
-    requestAnimationFrame(cuadro);
+    cuadro();
+    if (window.ResizeObserver) new ResizeObserver(cuadro).observe(cv);
   };
 })();
 
@@ -2539,8 +2623,8 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
       todas.map(function (s) { return '<li><a href="#' + s.id + '"><small>' + (s.n || '·') + '</small><span>' + nom(s) + '</span><em></em></a></li>'; }).join('') + '</ol>' +
       '<p class="cajon-pie"><span><kbd>↓</kbd><kbd>↑</kbd>' + t('teclas') + '</span><span><kbd>M</kbd>' + t('t_indice') + '</span><span><kbd>ESC</kbd>' + (en ? 'close' : 'cerrar') + '</span></p></aside>' +
       '<div class="buscar" role="dialog" aria-label="' + t('buscar') + '"><input type="text" placeholder="' + t('buscar_ph') + '" aria-label="' + t('buscar') + '" autocomplete="off" spellcheck="false"><ul></ul></div>' +
-      '<div class="visor" role="dialog"><img alt=""><p></p><button data-vz="x" aria-label="' + t('cerrar') + '">✕</button><button data-vz="-1" aria-label="←">←</button><button data-vz="1" aria-label="→">→</button></div>' +
-      '<div class="aviso" role="status"></div>' + ((MOV.grano != null ? MOV.grano : .06) > 0 ? '<div class="grano"></div>' : '');
+      '<div class="visor" role="dialog" aria-modal="true"><img alt=""><p></p><button data-vz="x" aria-label="' + t('cerrar') + '">✕</button><button data-vz="-1" aria-label="' + (en ? 'Previous' : 'Anterior') + '">←</button><button data-vz="1" aria-label="' + (en ? 'Next' : 'Siguiente') + '">→</button></div>' +
+      '<div class="aviso" role="status"></div>';
     while (d.firstChild) B.appendChild(d.firstChild);
   }
   function cajon(nombre, on) {
@@ -2637,7 +2721,7 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
     addEventListener('resize', function () { corte(); titulos(); pinta.i = -1; pinta(); });
   }
 
-  var pend = false, pals, qs, prog, ticks, eN, eT, idx;
+  var pend = false, prog, ticks, eN, eT, idx;
   function pinta() {
     pend = false;
     var vh = innerHeight, y = sy(), max = Math.max(1, (MV.falsoY != null ? $('#manual').scrollHeight : R.scrollHeight) - vh);
@@ -2652,26 +2736,17 @@ body.gg-unfiltered .gg-sin-filtro{display:grid}
       idx.forEach(function (a, k) { a.classList.toggle('on', k === i); });
       eN.textContent = s.n || '·';
       eT.innerHTML = (s.n ? '<small>' + s.n + '</small>' : '') + esc(s.tipo === 'portada' ? (M.marca || s.titulo) : s.titulo);
+      for (var vk = 0; vk <= i; vk++) if (todas[vk].el) $$('.ver:not(.vista)', todas[vk].el).forEach(function (v) { v.classList.add('vista'); });
     }
-    secs.forEach(function (s, k) {
-      var r = s.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40) return;
-      s.style.setProperty('--p', (k === 0 ? MV.clamp(-r.top / r.height, 0, 1) : MV.clamp((vh - r.top) / (vh + r.height), 0, 1)).toFixed(4));
-    });
-    pals.forEach(function (el) {
-      var r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
-      var ws = el._w || (el._w = $$('.pal', el)), p = (MV.fijo ? 1 : MV.clamp((vh * .9 - r.top) / (vh * .55), 0, 1)) * (ws.length + 1);
-      ws.forEach(function (w, j) { w.style.setProperty('--o', MV.clamp(p - j, 0, 1).toFixed(2)); });
-    });
-    qs.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; el.style.setProperty('--q', MV.clamp((vh - r.top) / (vh + r.height), 0, 1).toFixed(3)); });
   }
   function observar() {
-    pals = $$('[data-pal]'); qs = $$('[data-q]'); prog = $('.progreso i'); ticks = $$('.esp-ticks a'); idx = $$('.indice a'); eN = $('.esp-n'); eT = $('.esp-tit');
+    prog = $('.progreso i'); ticks = $$('.esp-ticks a'); idx = $$('.indice a'); eN = $('.esp-n'); eT = $('.esp-tit');
     /* lo que entra animado sin un contenedor .ver se observa por su cuenta */
     $$('#manual [data-a]').forEach(function (e) { if (!e.closest('.ver')) e.classList.add('ver'); });
     var vs = $$('.ver');
     if (MV.fijo || !('IntersectionObserver' in window)) vs.forEach(function (v) { v.classList.add('vista'); });
     else {
-      var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vista'); ob.unobserve(e.target); } }); }, { threshold: .08, rootMargin: '0px 0px -6% 0px' });
+      var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vista'); ob.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
       vs.forEach(function (v) { ob.observe(v); });
     }
     addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });

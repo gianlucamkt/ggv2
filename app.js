@@ -6,6 +6,7 @@ import { mountParleyIsoStages } from "./parley-iso-stage.js?v=20261218";
 const state = {
   lang: "es",
   filter: "all",
+  clientsFilter: "all",
   archiveExpanded: false,
   unfiltered: false,
   focalIndex: 0,
@@ -13,8 +14,10 @@ const state = {
 };
 
 let heroReel = null;
+let disposeParleyStages = null;
 
 const FOCAL_PROJECTS = PROJECTS.filter((p) => p.featured);
+const projectById = new Map(PROJECTS.map((p) => [p.id, p]));
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -137,11 +140,14 @@ function updateFocalSlide(idx, restartProgress = true) {
   const applyMeta = () => {
     title.textContent = project.title;
     role.textContent = `${project.role[state.lang]} · ${project.discipline[state.lang]}`;
-    counter.textContent = `0${idx + 1} / 0${FOCAL_PROJECTS.length}`;
+    counter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(FOCAL_PROJECTS.length).padStart(2, "0")}`;
   };
 
-  if (!img.getAttribute("src")) {
-    img.src = project.cover;
+  if (!img.getAttribute("src") || img.dataset.projectId === project.id) {
+    if (img.dataset.projectId !== project.id) {
+      img.src = project.cover;
+      img.dataset.projectId = project.id;
+    }
     img.alt = project.title;
     img.style.opacity = "1";
     applyMeta();
@@ -149,6 +155,7 @@ function updateFocalSlide(idx, restartProgress = true) {
     img.style.opacity = "0.2";
     setTimeout(() => {
       img.src = project.cover;
+      img.dataset.projectId = project.id;
       img.alt = project.title;
       img.style.opacity = "1";
       applyMeta();
@@ -173,9 +180,9 @@ function updateFocalSlide(idx, restartProgress = true) {
 
 function renderFocalDots() {
   const wrap = $("#focalDots");
-  if (!wrap) return;
+  if (!wrap || !FOCAL_PROJECTS.length) return;
   wrap.innerHTML = FOCAL_PROJECTS.map(
-    (p, i) => `<button type="button" class="focal-dot-btn ${i === 0 ? "is-active" : ""}" data-focal-idx="${i}" aria-label="${p.title}">0${i + 1}</button>`
+    (p, i) => `<button type="button" class="focal-dot-btn ${i === 0 ? "is-active" : ""}" data-focal-idx="${i}" aria-label="${p.title}">${String(i + 1).padStart(2, "0")}</button>`
   ).join("");
   $$(".focal-dot-btn", wrap).forEach((btn) => {
     btn.addEventListener("mouseenter", () => cursorEl.classList.remove("is-expanded"));
@@ -188,6 +195,7 @@ function renderFocalDots() {
 }
 
 function startFocalRotation() {
+  if (!FOCAL_PROJECTS.length) return;
   updateFocalSlide(state.focalIndex, true);
   clearInterval(focalTimer);
   focalTimer = setInterval(() => {
@@ -200,6 +208,11 @@ function startFocalRotation() {
 function renderFeaturedProjects() {
   const container = $("#featuredProjects");
   if (!container) return;
+
+  if (typeof disposeParleyStages === "function") {
+    disposeParleyStages();
+    disposeParleyStages = null;
+  }
 
   const featured = PROJECTS.filter((p) => p.featured);
   const dict = getDict();
@@ -233,7 +246,7 @@ function renderFeaturedProjects() {
     )
     .join("");
 
-  mountParleyIsoStages(container);
+  disposeParleyStages = mountParleyIsoStages(container);
   $$(".editorial-card", container).forEach((card) => {
     card.addEventListener("click", () => openCaseModal(card.dataset.projectId));
   });
@@ -341,26 +354,125 @@ function renderServices() {
 }
 
 // ==================== SWISS EDITORIAL CLIENT GRID ====================
+function getClientFilterDefs() {
+  const dict = getDict();
+  const cl = dict.clients || {};
+  const wk = dict.work || {};
+  const isEs = state.lang === "es";
+  return [
+    { id: "all", label: cl.filterAll || wk.filterAll || (isEs ? "Todos" : "All") },
+    { id: "branding", label: cl.filterBranding || wk.filterBranding || "Branding" },
+    { id: "campaigns", label: cl.filterCampaigns || wk.filterCampaigns || (isEs ? "Campañas" : "Campaigns") },
+    { id: "audiovisual", label: cl.filterAudiovisual || wk.filterAudiovisual || "Audiovisual" },
+    { id: "universo-vigil", label: cl.filterVigil || cl.filterUniversoVigil || "Universo Vigil" }
+  ];
+}
+
+function getClientCategory(c) {
+  if (c.category) return c.category;
+  const proj = projectById.get(c.projectId);
+  return proj ? proj.category : null;
+}
+
+function isUniversoVigil(c) {
+  if (c.group === "universo-vigil") return true;
+  if (typeof c.universe === "string" && c.universe.toLowerCase().includes("vigil")) return true;
+  return false;
+}
+
+function matchesClientFilter(c, filterId) {
+  if (filterId === "all") return true;
+  if (filterId === "universo-vigil") return isUniversoVigil(c);
+  return getClientCategory(c) === filterId;
+}
+
+function getClientNote(c) {
+  if (!c.note) return "";
+  if (typeof c.note === "string") return c.note;
+  return c.note[state.lang] || c.note.es || c.note.en || "";
+}
+
 function renderClients() {
   const grid = $("#clientsGrid");
   if (!grid) return;
-  grid.innerHTML = CLIENTS.map(
-    (c) => `
+
+  const isEs = state.lang === "es";
+  const filters = getClientFilterDefs();
+  if (!filters.some((f) => f.id === state.clientsFilter)) {
+    state.clientsFilter = "all";
+  }
+
+  let filterBar = $("#clientsFilterBar");
+  if (!filterBar) {
+    filterBar = document.createElement("div");
+    filterBar.id = "clientsFilterBar";
+    filterBar.className = "clients-filter-bar reveal is-in";
+    filterBar.setAttribute("role", "tablist");
+    grid.parentNode.insertBefore(filterBar, grid);
+  }
+  filterBar.setAttribute("aria-label", isEs ? "Filtrar clientes y universos" : "Filter clients and universes");
+
+  const filtered = CLIENTS.filter((c) => matchesClientFilter(c, state.clientsFilter));
+  const totalCount = CLIENTS.length;
+  const visibleCount = filtered.length;
+  const countText =
+    state.clientsFilter === "all"
+      ? `${String(totalCount).padStart(2, "0")}`
+      : `${String(visibleCount).padStart(2, "0")} / ${String(totalCount).padStart(2, "0")}`;
+
+  filterBar.innerHTML = `
+    <div class="clients-filter-pills">
+      ${filters
+        .map((f) => {
+          const count = CLIENTS.filter((c) => matchesClientFilter(c, f.id)).length;
+          const active = f.id === state.clientsFilter;
+          const countBadge = count > 0 ? `<span class="clients-pill-count">${String(count).padStart(2, "0")}</span>` : "";
+          return `<button type="button" class="clients-filter-pill${active ? " is-active" : ""}" data-clients-filter="${f.id}" role="tab" aria-selected="${active}">${f.label}${countBadge}</button>`;
+        })
+        .join("")}
+    </div>
+    <span class="clients-filter-count meta-label muted">${countText}</span>
+  `;
+
+  $$(".clients-filter-pill", filterBar).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextFilter = btn.dataset.clientsFilter;
+      if (state.clientsFilter === nextFilter) return;
+      state.clientsFilter = nextFilter;
+      renderClients();
+    });
+  });
+
+  const vigilLabel = (getDict().clients && (getDict().clients.filterVigil || getDict().clients.filterUniversoVigil)) || "Universo Vigil";
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="clients-empty meta-label muted">${isEs ? "Sin marcas en esta categoría." : "No brands in this category yet."}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((c) => {
+      const isVigil = isUniversoVigil(c);
+      const note = getClientNote(c);
+      return `
       <button type="button" class="client-cell" data-project-id="${c.projectId}">
         <div class="client-cell-top">
           <span class="client-cell-name">${c.name}</span>
           <span class="client-cell-right">
-            ${c.isLivingCase ? `<span class="client-live-pill">${state.lang === "es" ? "CASO VIVO" : "LIVE"}</span>` : ""}
+            ${c.isLivingCase ? `<span class="client-live-pill">${isEs ? "CASO VIVO" : "LIVE"}</span>` : ""}
             <span class="client-cell-arrow" aria-hidden="true">↗</span>
           </span>
         </div>
+        ${isVigil ? `<span class="client-universe-tag">${vigilLabel}</span>` : ""}
+        ${note ? `<p class="client-cell-note">${note}</p>` : ""}
         <div class="client-cell-meta">
           <span>${c.sector}</span>
           <span>${c.origin}</span>
         </div>
       </button>
-    `
-  ).join("");
+    `;
+    })
+    .join("");
 
   $$(".client-cell", grid).forEach((cell) => {
     cell.addEventListener("click", () => openCaseModal(cell.dataset.projectId));
@@ -417,6 +529,41 @@ function closeCaseModal() {
   $("#caseBody").innerHTML = "";
 }
 
+function buildLivingCaseUrl(p, next) {
+  const mode = state.unfiltered ? "unfiltered" : "normal";
+  return `${p.livingCaseUrl}?lang=${state.lang}&mode=${mode}&next=${encodeURIComponent(next.title)}&v=20261218`;
+}
+
+function syncLivingCase(p, next) {
+  const mode = state.unfiltered ? "unfiltered" : "normal";
+  const frame = $("#livingCaseFrame");
+  if (frame && frame.dataset.projectId === p.id) {
+    if (frame.dataset.lang !== state.lang) {
+      if (frame.contentWindow) {
+        frame.contentWindow.postMessage(
+          { type: "gg-case:sync", unfiltered: state.unfiltered, lang: state.lang },
+          "*"
+        );
+      }
+      frame.dataset.lang = state.lang;
+      frame.dataset.mode = mode;
+      frame.src = buildLivingCaseUrl(p, next);
+      return;
+    }
+    frame.dataset.mode = mode;
+    if (frame.contentWindow) {
+      frame.contentWindow.postMessage(
+        { type: "gg-case:sync", unfiltered: state.unfiltered, lang: state.lang },
+        "*"
+      );
+    }
+    return;
+  }
+
+  const url = buildLivingCaseUrl(p, next);
+  $("#caseBody").innerHTML = `<iframe class="living-case-frame" id="livingCaseFrame" src="${url}" title="${p.title}" data-project-id="${p.id}" data-lang="${state.lang}" data-mode="${mode}" allow="fullscreen"></iframe>`;
+}
+
 function renderModalContent(projectId) {
   const idx = PROJECTS.findIndex((p) => p.id === projectId);
   const p = PROJECTS[idx];
@@ -428,8 +575,7 @@ function renderModalContent(projectId) {
 
   if (p.livingCaseUrl) {
     modal.classList.add("is-living-case");
-    const url = `${p.livingCaseUrl}?lang=${state.lang}&mode=${state.unfiltered ? "unfiltered" : "normal"}&next=${encodeURIComponent(next.title)}&v=20261218`;
-    $("#caseBody").innerHTML = `<iframe class="living-case-frame" id="livingCaseFrame" src="${url}" title="${p.title}" allow="fullscreen"></iframe>`;
+    syncLivingCase(p, next);
     return;
   }
 
@@ -837,7 +983,6 @@ function init() {
   }
 
   renderFocalDots();
-  renderClients();
   applyLanguage("es");
   startFocalRotation();
   initCursor();
@@ -845,7 +990,8 @@ function init() {
   initScrollEffects();
 
   $("#heroFocalFrame").addEventListener("click", () => {
-    openCaseModal(FOCAL_PROJECTS[state.focalIndex].id);
+    const activeFocal = FOCAL_PROJECTS[state.focalIndex];
+    if (activeFocal) openCaseModal(activeFocal.id);
   });
 
   $$(".lang-btn").forEach((btn) => {
@@ -862,10 +1008,6 @@ function init() {
       const tooltip = $("#unfilteredTooltip");
       if (tooltip) tooltip.classList.remove("is-visible");
       if (heroReel) heroReel.setMode(state.unfiltered ? "unfiltered" : "normal", true);
-      const frame = $("#livingCaseFrame");
-      if (frame && frame.contentWindow) {
-        frame.contentWindow.postMessage({ type: "gg-case:sync", unfiltered: state.unfiltered }, "*");
-      }
       applyLanguage(state.lang);
     };
 

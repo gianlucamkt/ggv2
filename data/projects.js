@@ -1,124 +1,70 @@
-// Archivo central de proyectos de Gianluca Gallerani (22 casos consolidados por cliente).
+// Archivo central de proyectos de Gianluca Gallerani (25 proyectos consolidados).
 // Soporta `chapters` (subdivisiones por campaña/capítulo) y `media` (imágenes y videos embebidos).
 
 export const PROJECTS = [
   // =========================================================================
-  // TOP 6 DESTACADOS EN HOME (MATE BIKE · ESCORIHUELA · ESTANCIA VIGIL · ARDA · CHIPIRÓN · PARLEY)
+  // TOP 7 DESTACADOS EN HOME (ESCORIHUELA · MATE BIKE · ESTANCIA VIGIL · PARLEY · CHIPIRÓN · ARDA · CHAPAS)
   // =========================================================================
   {
-    id: "mate-bike",
+    id: "escorihuela-gascon",
     index: "01",
     featured: true,
     layout: "hero-wide",
-    title: "MATE BIKE",
-    client: "MATE Bike",
-    location: "Copenhagen → Mendoza",
-    year: "2024—2025",
-    category: "campaigns",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Campaña Audiovisual & Identidad SS25 · 2 Capítulos", en: "Audiovisual Campaign & SS25 Identity · 2 Chapters" },
-    tagline: {
-      es: "Dos campañas integrales para traer el diseño eléctrico danés al pulso de la cordillera argentina.",
-      en: "Two integrated campaigns translating Danish electric design into the pulse of the Argentine Andes."
-    },
-    unfilteredTagline: {
-      es: "Una bici eléctrica danesa en plena montaña mendocina: dos campañas distintas para que ese choque cultural hable solo.",
-      en: "A Danish e-bike in the Mendoza Andes: two campaigns letting that cultural contrast do the talking."
-    },
-    description: {
-      es: "Dirección creativa integral para el desembarco y consolidación de MATE Bike en Argentina. El proyecto se divide en dos grandes campañas complementarias: primero, el lanzamiento documental en cuatro capítulos audiovisuales ('From Copenhagen to Argentina'); luego, la campaña de temporada SS25 ('Chase the Sun'), construida alrededor de geometría de alto impacto, velocidad y movimiento constante.",
-      en: "End-to-end creative direction for MATE Bike's arrival and consolidation in Argentina. The work unfolds across two major chapters: first, the four-part audiovisual launch ('From Copenhagen to Argentina'); second, the SS25 seasonal campaign ('Chase the Sun'), built on high-impact geometry, velocity, and constant motion."
-    },
-    unfilteredDescription: {
-      es: "Con MATE hicimos el recorrido completo: primero los cuatro capítulos audiovisuales para presentar la marca en Argentina cruzando su ADN danés con la cordillera; después la campaña de temporada Chase the Sun, donde bajamos todo a movimiento, geometría y fotos con ritmo real.",
-      en: "With MATE we did the full arc: first four short films introducing the brand in Argentina by crossing its Danish DNA with the Andes; then the Chase the Sun seasonal campaign built around real motion, geometry, and punchy photography."
-    },
-    directorsNote: {
-      es: "El cruce entre diseño nórdico y montaña mendocina era el corazón de la campaña. La clave fue no disfrazarlo y dejar que contraste solo.",
-      en: "The contrast between Nordic design and the Mendoza Andes was the whole point — we just let it breathe."
-    },
-    credits: [
-      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Producción General", name: "Agostina Savina, Claudia La Fata" },
-      { role: "Diseño Gráfico", name: "Emiliana López" },
-      { role: "Redacción", name: "Bernarda Bastías" },
-      { role: "Dirección de Fotografía", name: "Martina Capalbo, Luciana Perviú" }
-    ],
-    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/58907ab2-6394-4b81-880c-5fdcc95f3093_rwc_0x0x3832x2160x3832.jpg?h=8716645b8babebad0c9f17f06c77aa78",
-    chapters: [
-      {
-        id: "mate-copenhagen",
-        num: "01",
-        title: { es: "From Copenhagen to Argentina", en: "From Copenhagen to Argentina" },
-        desc: {
-          es: "Campaña de lanzamiento en Mendoza narrada en cuatro capítulos audiovisuales: el viaje, el territorio, el artwork y la historia detrás de la marca.",
-          en: "Launch campaign in Mendoza told across four audiovisual chapters: the journey, the territory, the artwork, and the story behind the brand."
-        },
-        media: [
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/N2HcoDjKEpu/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 01 — THE JOURNEY" },
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/AJzcn3exI9z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 02 — THE TERRITORY" },
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/5Y59N3qNFn-/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 03 — THE ARTWORK" },
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/PywF2IdXGnT/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 04 — THE STORY" }
-        ]
-      },
-      {
-        id: "mate-chase-the-sun",
-        num: "02",
-        title: { es: "Chase the Sun — SS25", en: "Chase the Sun — SS25" },
-        desc: {
-          es: "Identidad en movimiento constante: el manifiesto SS25 de una generación que no espera que el día pase, sino que sale a perseguirlo.",
-          en: "Identity in constant motion: the SS25 manifesto of a generation that refuses to wait for the day to pass."
-        },
-        media: [
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/ac4042c6-992c-47e5-9002-07416a67d966.jpg?h=5c614e5b30189e75ff5c2ab3ca0c55de" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c4795e3d-6b0f-428e-a6ee-0c75f42ce99d.jpg?h=492bbf065c7a7968dd4ccc06012df283" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/24870f68-57f5-46e9-82ee-b279b948b956.jpg?h=9bf0fc3b9cecb3c0036c467b5d8feef7" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f7df5e37-e5a5-4ac4-9a9c-64f64e419a08.jpg?h=37ba662a004508e048beab7be20fed24" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/fdd94715-ad00-41ca-bee6-33222d960314.jpg?h=51c746f5e534b1dfba04ea52ad5fc25d" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c0e316a7-85a7-43f4-825d-4bd10b53ee5d.jpg?h=1ad3e96b26eca820d34ef8986a9af2cf" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c08f79a2-7c43-4461-89ad-ca1e239f1a1a.jpg?h=6d2835f9e1b22cc77ad47d07a9d0b7a6" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/27d1f679-6bf3-490a-9559-f7c28eb8a5c6.jpg?h=5a07fd716fcfe92dd613c35e6d95dc8f" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/8a669cb3-b38a-4ea7-9d02-6c76b3903c1e.jpg?h=7d33546ab0c7c5f6265aa94b828f48b5" },
-          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f4af7e97-bb1c-4f7c-8ffa-6a519f93c6ba.jpg?h=a336b2282e5a4557df45e9ff030939bb" }
-        ]
-      }
-    ]
-  },
-  {
-    id: "escorihuela-gascon",
-    index: "02",
-    featured: true,
-    layout: "split-left",
     title: "ESCORIHUELA GASCÓN",
     client: "Bodega Escorihuela Gascón (1884)",
     location: "Mendoza · Global",
     year: "2025—2026",
     category: "campaigns",
     role: { es: "Dirección Creativa & Estrategia", en: "Creative Direction & Strategy" },
-    discipline: { es: "Estrategia · Brandbook · Lanzamientos · Producciones", en: "Strategy · Brandbook · Launches · Productions" },
+    discipline: { es: "Estrategia · Brandbook · Web · Lanzamientos · Producciones", en: "Strategy · Brandbook · Web · Launches · Productions" },
     tagline: {
-      es: "Estrategia y dirección creativa integral para una bodega histórica de 1884: arquitectura de líneas, manual fotográfico, lanzamientos y producciones a gran escala.",
-      en: "Strategy and full creative direction for a historic 1884 winery: portfolio architecture, photography manual, launches, and large-scale productions."
+      es: "Estrategia y dirección creativa integral para una bodega de 1884: diferenciar cada línea y acercarla al lujo contemporáneo sin soltar sus más de 140 años de historia.",
+      en: "End-to-end strategy and creative direction for an 1884 winery: sharpening every line toward contemporary luxury without losing over 140 years of heritage."
     },
     unfilteredTagline: {
-      es: "Un laburo enorme de estrategia y dirección creativa para ordenar cómo se ve y habla una bodega de 1884 en todas sus líneas, desde megaproducciones de fotos hasta lanzamientos enteros.",
-      en: "A huge strategy and creative direction process aligning how an 1884 winery looks and speaks across every line — from major shoots to full launch events."
+      es: "Ordenar el relato, la foto, la web y cada botella de una bodega fundada en 1884 para que hable en código de lujo actual sin parecer un museo.",
+      en: "Aligning the story, imagery, website, and every single line of an 1884 winery so it speaks modern luxury without feeling like a museum."
     },
     description: {
-      es: "Un proceso integral de estrategia y dirección creativa para redefinir cómo se ve, habla y se posiciona Escorihuela Gascón en todo su portfolio. Abarcó Brandbook, Manual Fotográfico, guidelines visuales por línea, una gran producción fotográfica integral multi-línea, el lanzamiento completo de Colección Rosaura (partiendo estratégicamente del efecto Lindy, con evento de lanzamiento y dos producciones fotográficas), Pequeñas Producciones, pauta en medios, videos educativos y ecosistema digital.",
-      en: "An end-to-end strategy and creative direction process redefining how Escorihuela Gascón looks, speaks, and positions its entire portfolio. It spanned Brandbook, Photography Manual, line-by-line visual guidelines, a major cross-line photography production, the full Colección Rosaura launch (anchored in the Lindy effect with a launch event and two photo productions), Pequeñas Producciones, media, educational films, and digital."
+      es: "Proceso integral de estrategia y dirección creativa (en curso) junto a Virginia 'Vicky' López (Gerencia de Marketing de Escorihuela Gascón) para ordenar y diferenciar todo el portfolio de la bodega. Abarca Brandbook y Estrategia, Key Message Matrix, Brochure y Presentación Institucional, Q&A Institucional, Bio & Q&A de Matías Ciciani Soler, Guidelines Visuales por línea, Manual Fotográfico (Brand Documentary), Manual de Cobertura de Eventos, Producción Fotográfica Integral multi-línea 2025—2026 (incl. equipo COMEX, visita Matthew Luczy e inserts), campaña y lanzamiento de Colección Rosaura (efecto Lindy, evento y dos producciones fotográficas), Pequeñas Producciones (incl. articulación chef), Jóvenes Talentos, naming President's Partida Especial, Estiba EG-1884, web completa ES/EN (9 líneas con videos hero), videos educativos, salutación de fin de año, newsletters, pauta en medios, fichas técnicas, firmas digitales y papelería de tienda.",
+      en: "Ongoing end-to-end strategy and creative direction alongside Virginia 'Vicky' López (Marketing Manager, Escorihuela Gascón) to sharpen and differentiate the entire winery portfolio. Scope spans Brandbook & Strategy, Key Message Matrix, Institutional Brochure & Deck, Institutional Q&A, Bio & Q&A for Matías Ciciani Soler, line-by-line Visual Guidelines, Photography Manual (Brand Documentary), Event Coverage Manual, cross-line 2025—2026 photo production (incl. COMEX team, Matthew Luczy visit, and inserts), Colección Rosaura campaign & launch (Lindy effect, event, and two photo shoots), Pequeñas Producciones (incl. chef pairing), Jóvenes Talentos, naming for President's Partida Especial, Estiba EG-1884, full bilingual ES/EN website (9 lines with hero films), educational videos, year-end greeting, newsletters, media ads, spec sheets, email signatures, and retail stationery."
     },
     unfilteredDescription: {
-      es: "Acá metimos mucha cabeza estratégica antes de prender una cámara. Ordenamos el universo visual de toda la bodega, hicimos una producción fotográfica gigante que abarcó varias líneas (no solo una botella puntual) y para Colección Rosaura tomamos el efecto Lindy como punto de partida —lo que resiste el paso del tiempo— para armar la campaña, el evento de lanzamiento y dos producciones de fotos completas.",
-      en: "We put a lot of strategic thinking into this before touching a camera. We aligned the winery's visual system across lines, ran a massive multi-line photo production, and for Colección Rosaura we used the Lindy effect as our conceptual starting point to shape the campaign, launch event, and two full photo shoots."
+      es: "El problema era claro: una bodega histórica de 1884 con muchísimas líneas hablando todas demasiado parecido y un código visual que necesitaba aire de lujo actual. Laburando mano a mano con Vicky López armamos el sistema entero antes de salir a disparar una sola cámara: 21 carpetas de entregables reales que van desde la Key Message Matrix, la bio de Matías Ciciani Soler y los manuales de foto y eventos hasta el lanzamiento de Colección Rosaura, Pequeñas Producciones con chef, el naming de President's Partida Especial, la Estiba EG-1884, la web completa ES/EN de 9 líneas con videos hero, papelería de tienda, newsletters, firmas digitales y fichas técnicas. Orden de verdad, escala grande y ejecución al milímetro.",
+      en: "The brief was clear: a historic 1884 winery with a broad lineup speaking in too similar a voice, needing a contemporary luxury reset without erasing its weight. Working side by side with Vicky López, we built the entire backbone before calling action: 21 folders of real deliverables ranging from the Key Message Matrix, Matías Ciciani Soler's bio & Q&A, and documentary photo/event manuals to the Colección Rosaura launch, Pequeñas Producciones with a guest chef, President's Partida Especial naming, Estiba EG-1884, a full ES/EN website covering 9 wine lines with hero films, retail stationery, newsletters, email signatures, and tech sheets. Heavy lift, zero shortcuts."
     },
     directorsNote: {
-      es: "Actualizar una bodega con más de 140 años de historia sin perder su peso ni volverla un museo: ese fue el verdadero desafío estratégico.",
-      en: "Updating a 140-year-old winery without losing its gravity or freezing it in a museum — that was the real strategic challenge."
+      es: "Actualizar una bodega con más de 140 años sin congelarla en una vitrina ni disfrazarla de moda pasajera: ahí estuvo el verdadero juego estratégico.",
+      en: "Modernizing a 140-year-old winery without freezing it in a display case or chasing passing trends — that was the real strategic tightrope."
     },
+    deliverables: [
+      { es: "Estrategia & Brandbook completo", en: "Full Strategy & Brandbook" },
+      { es: "Key Message Matrix", en: "Key Message Matrix" },
+      { es: "Brochure & Presentación Institucional", en: "Institutional Brochure & Deck" },
+      { es: "Q&A Institucional", en: "Institutional Q&A" },
+      { es: "Bio & Q&A de Matías Ciciani Soler", en: "Matías Ciciani Soler Bio & Q&A" },
+      { es: "Guidelines Visuales por línea", en: "Line-by-Line Visual Guidelines" },
+      { es: "Manual Fotográfico (Brand Documentary)", en: "Photography Manual (Brand Documentary)" },
+      { es: "Manual de Cobertura de Eventos", en: "Event Coverage Manual" },
+      { es: "Producción Fotográfica Integral 2025—2026 (COMEX, visita Matthew Luczy, inserts)", en: "Cross-Line Photo Production 2025—2026 (COMEX, Matthew Luczy visit, inserts)" },
+      { es: "Campaña & Lanzamiento Colección Rosaura (efecto Lindy + evento + 2 producciones)", en: "Colección Rosaura Campaign & Launch (Lindy effect + event + 2 shoots)" },
+      { es: "Campaña Pequeñas Producciones (incl. articulación chef)", en: "Pequeñas Producciones Campaign (incl. chef collaboration)" },
+      { es: "Jóvenes Talentos", en: "Jóvenes Talentos" },
+      { es: "Naming President's Partida Especial", en: "President's Partida Especial Naming" },
+      { es: "Estiba EG-1884", en: "Estiba EG-1884" },
+      { es: "Web completa ES/EN (9 líneas + videos hero)", en: "Full ES/EN Website (9 lines + hero films)" },
+      { es: "Videos Educativos", en: "Educational Videos" },
+      { es: "Salutación Fin de Año", en: "Year-End Greeting" },
+      { es: "Newsletters", en: "Newsletters" },
+      { es: "Pauta en Medios", en: "Paid Media" },
+      { es: "Fichas Técnicas & Firmas Digitales", en: "Spec Sheets & Email Signatures" },
+      { es: "Tienda & Papelería (membretada, block, tarjetas, dedicatorias, carpeta, cinta)", en: "Retail & Stationery (letterhead, notepad, cards, dedications, folder, ribbon)" }
+    ],
     credits: [
       { role: "Dirección Creativa & Estrategia", name: "Gianluca Gallerani" },
-      { role: "Alcance", name: "Estrategia · Brandbook · Lanzamientos · Producciones" }
+      { role: "Gerencia de Marketing (Cliente)", name: "Virginia \"Vicky\" López" },
+      { role: "Enología · Bio & Q&A", name: "Matías Ciciani Soler" },
+      { role: "Alcance", name: "21 frentes · Estrategia, Brandbook, Web, Campañas & Producciones" }
     ],
     cover: "./assets/escorihuela/rosaura-lanz-01.jpg",
     chapters: [
@@ -127,8 +73,8 @@ export const PROJECTS = [
         num: "01",
         title: { es: "Colección Rosaura — Estrategia (Efecto Lindy) & Lanzamiento", en: "Colección Rosaura — Strategy (Lindy Effect) & Launch" },
         desc: {
-          es: "Tomando el efecto Lindy como punto de partida —lo que perdura en el tiempo gana valor—, acompañamos la dirección estratégica y el evento de lanzamiento, realizamos dos producciones fotográficas completas para presentar los nuevos varietales de Rosaura.",
-          en: "Using the Lindy effect as a strategic starting point — what endures gains value — we accompanied the strategic direction and launch event, and produced two full photo shoots to introduce Rosaura's new varietals."
+          es: "Partiendo del efecto Lindy —lo que perdura en el tiempo gana valor—, desarrollamos la estrategia, el evento de lanzamiento y dos producciones fotográficas completas para presentar los nuevos varietales de Rosaura.",
+          en: "Anchored in the Lindy effect — what endures gains value — we crafted the strategy, launch event, and two full photo productions introducing Rosaura's new varietals."
         },
         media: [
           { type: "image", src: "./assets/escorihuela/rosaura-lanz-01.jpg" },
@@ -148,8 +94,8 @@ export const PROJECTS = [
         num: "02",
         title: { es: "Producción Fotográfica Integral & Nuevo Lenguaje Visual", en: "Cross-Line Photography Production & Visual Language" },
         desc: {
-          es: "Parte de una producción fotográfica a gran escala que abarcó múltiples líneas de la bodega (incluyendo Miguel Escorihuela Gascón), sentando las bases del Manual Fotográfico y los guidelines visuales.",
-          en: "Part of a large-scale photography production spanning multiple winery lines (including Miguel Escorihuela Gascón), establishing the Photography Manual and visual guidelines."
+          es: "Producción multi-línea 2025—2026 (incluyendo Miguel Escorihuela Gascón, equipo COMEX, visita de Matthew Luczy e inserts) que bajó a tierra el Manual Fotográfico Brand Documentary y los guidelines por línea.",
+          en: "Cross-line 2025—2026 production (including Miguel Escorihuela Gascón, the COMEX team, Matthew Luczy's visit, and inserts) bringing the Brand Documentary photography manual and line guidelines to life."
         },
         media: [
           { type: "image", src: "./assets/escorihuela/foto2026-01.jpg" },
@@ -163,16 +109,97 @@ export const PROJECTS = [
       {
         id: "eg-pp",
         num: "03",
-        title: { es: "Pequeñas Producciones — Arte & Maridaje", en: "Pequeñas Producciones — Art & Pairing" },
+        title: { es: "Pequeñas Producciones — Arte, Chef & Maridaje", en: "Pequeñas Producciones — Art, Chef & Pairing" },
         desc: {
-          es: "Bodegones contemporáneos, textura gastronómica y dirección de arte táctil para la línea Pequeñas Producciones.",
-          en: "Contemporary still-lifes, gastronomic texture, and tactile art direction for Pequeñas Producciones."
+          es: "Bodegones contemporáneos, articulación con chef, textura gastronómica y dirección de arte táctil para diferenciar Pequeñas Producciones dentro del portfolio.",
+          en: "Contemporary still-lifes, chef collaboration, gastronomic texture, and tactile art direction carving out a distinct visual lane for Pequeñas Producciones."
         },
         media: [
           { type: "image", src: "./assets/escorihuela/pp-04.jpg" },
           { type: "image", src: "./assets/escorihuela/pp-05.jpg" },
           { type: "image", src: "./assets/escorihuela/pp-06.jpg" },
           { type: "image", src: "./assets/escorihuela/pp-07.jpg" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "mate-bike",
+    index: "02",
+    featured: true,
+    layout: "split-left",
+    title: "MATE BIKE",
+    client: "MATE Bike",
+    location: "Copenhagen → Mendoza / AR",
+    year: "2024—2025",
+    category: "campaigns",
+    role: { es: "Dirección Creativa", en: "Creative Direction" },
+    discipline: { es: "Lanzamiento Nacional & Campaña SS25 · 2 Capítulos", en: "National Launch & SS25 Campaign · 2 Chapters" },
+    tagline: {
+      es: "Dos campañas integrales para traer el diseño eléctrico danés desde Mendoza a toda Argentina, ligándolo a la moda y no solo a la movilidad.",
+      en: "Two integrated campaigns launching Danish electric design from Mendoza across Argentina — framed as fashion, not just transport."
+    },
+    unfilteredTagline: {
+      es: "Bajar una bici eléctrica danesa ultra europeizada a tono argentino: cero catálogo técnico, pura actitud y ~100 unidades vendidas el primer año.",
+      en: "Translating a hyper-European Danish e-bike into Argentine street language: fashion attitude first, ~100 bikes sold in year one."
+    },
+    description: {
+      es: "Dirección creativa integral para el desembarco de MATE Bike en Argentina, operado desde Mendoza para todo el país. En 'From Copenhagen to Argentina' tradujimos su estética europeizada a una narrativa local que posicionó a la bicicleta eléctrica dentro del territorio de la moda y el estilo de vida, superando ampliamente las proyecciones iniciales (~100 bicicletas vendidas en el primer año). Luego consolidamos la propuesta con 'Chase the Sun — SS25', reforzando verano y movilidad eléctrica a escala nacional.",
+      en: "End-to-end creative direction for MATE Bike's arrival in Argentina, launched out of Mendoza nationwide. 'From Copenhagen to Argentina' softened its European polish into a local voice positioning the e-bike inside fashion and lifestyle rather than mere commuting — far beating forecasts (~100 bikes sold in year one). 'Chase the Sun — SS25' followed up to own summer and electric mobility nationwide."
+    },
+    unfilteredDescription: {
+      es: "La marca venía con una estética súper europea que acá podía sonar lejana y carísima sin razón. La bajamos a tierra desde Mendoza para todo el país vendiendo actitud y moda en vez de specs de batería. El primer capítulo ('From Copenhagen to Argentina') nos trajo un resultado concreto: cerca de 100 bicis vendidas en el primer año, muy por arriba de lo que estaba proyectado. Después redoblamos con 'Chase the Sun — SS25' para apropiarnos del verano y la movilidad eléctrica.",
+      en: "MATE arrived with a polished European aesthetic that risked feeling distant in Argentina. Working out of Mendoza for the entire country, we reframed the e-bike around fashion and attitude instead of battery specs. Result from year one: roughly 100 bikes sold, blowing past projections. Then we doubled down with 'Chase the Sun — SS25' to lock in summer and electric mobility nationally."
+    },
+    directorsNote: {
+      es: "Nadie se enamora de una bici eléctrica por leer los watts del motor. Si el objeto tiene facha de moda, vendelo como tal.",
+      en: "Nobody falls for an e-bike because of motor wattage. If the object reads like fashion, shoot it like fashion."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Filmmaker & Edición", name: "Lucas Sartori" },
+      { role: "Producción General", name: "Agostina Savina, Claudia La Fata" },
+      { role: "Diseño Gráfico", name: "Emiliana López" },
+      { role: "Redacción", name: "Bernarda Bastías" },
+      { role: "Dirección de Fotografía", name: "Martina Capalbo, Luciana Perviú" },
+      { role: "Equipo", name: "PAGE." }
+    ],
+    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/58907ab2-6394-4b81-880c-5fdcc95f3093_rwc_0x0x3832x2160x3832.jpg?h=8716645b8babebad0c9f17f06c77aa78",
+    chapters: [
+      {
+        id: "mate-copenhagen",
+        num: "01",
+        title: { es: "From Copenhagen to Argentina", en: "From Copenhagen to Argentina" },
+        desc: {
+          es: "Lanzamiento desde Mendoza para toda Argentina en cuatro capítulos audiovisuales: adaptar su ADN danés al pulso local, unir bici eléctrica con moda y cerrar ~100 unidades vendidas el primer año.",
+          en: "National launch out of Mendoza told in four films: adapting Danish DNA to local rhythm, linking e-bikes to fashion, and closing ~100 units sold in year one."
+        },
+        media: [
+          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/N2HcoDjKEpu/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 01 — THE JOURNEY" },
+          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/AJzcn3exI9z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 02 — THE TERRITORY" },
+          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/5Y59N3qNFn-/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 03 — THE ARTWORK" },
+          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/PywF2IdXGnT/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 04 — THE STORY" }
+        ]
+      },
+      {
+        id: "mate-chase-the-sun",
+        num: "02",
+        title: { es: "Chase the Sun — SS25", en: "Chase the Sun — SS25" },
+        desc: {
+          es: "Campaña de verano para reforzar la movilidad eléctrica en todo el país: geometría, velocidad, luz dura y movimiento constante.",
+          en: "Summer campaign reinforcing electric mobility nationwide: sharp geometry, speed, bright light, and non-stop motion."
+        },
+        media: [
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/ac4042c6-992c-47e5-9002-07416a67d966.jpg?h=5c614e5b30189e75ff5c2ab3ca0c55de" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c4795e3d-6b0f-428e-a6ee-0c75f42ce99d.jpg?h=492bbf065c7a7968dd4ccc06012df283" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/24870f68-57f5-46e9-82ee-b279b948b956.jpg?h=9bf0fc3b9cecb3c0036c467b5d8feef7" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f7df5e37-e5a5-4ac4-9a9c-64f64e419a08.jpg?h=37ba662a004508e048beab7be20fed24" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/fdd94715-ad00-41ca-bee6-33222d960314.jpg?h=51c746f5e534b1dfba04ea52ad5fc25d" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c0e316a7-85a7-43f4-825d-4bd10b53ee5d.jpg?h=1ad3e96b26eca820d34ef8986a9af2cf" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c08f79a2-7c43-4461-89ad-ca1e239f1a1a.jpg?h=6d2835f9e1b22cc77ad47d07a9d0b7a6" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/27d1f679-6bf3-490a-9559-f7c28eb8a5c6.jpg?h=5a07fd716fcfe92dd613c35e6d95dc8f" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/8a669cb3-b38a-4ea7-9d02-6c76b3903c1e.jpg?h=7d33546ab0c7c5f6265aa94b828f48b5" },
+          { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f4af7e97-bb1c-4f7c-8ffa-6a519f93c6ba.jpg?h=a336b2282e5a4557df45e9ff030939bb" }
         ]
       }
     ]
@@ -187,33 +214,35 @@ export const PROJECTS = [
     title: "ESTANCIA VIGIL",
     client: "Universo Vigil",
     location: "Los Cardales · Buenos Aires",
-    year: "2024",
+    year: "2024—2025",
     category: "branding",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Universo de Marca · Identidad · Ilustración", en: "Brand Universe · Identity · Illustration" },
+    discipline: { es: "Universo de Marca · Escudo · Manual · Ilustración", en: "Brand Universe · Crest · Manual · Illustration" },
     tagline: {
-      es: "Alta cocina de autor y vino donde el tiempo se detiene y manda la calma natural.",
-      en: "High-end signature cuisine and wine where time stands still and natural calm rules."
+      es: "Un pedacito de Mendoza en Buenos Aires: identidad, escudo y tono para la extensión de Casa Vigil en clave de estancia de campo porteña.",
+      en: "A slice of Mendoza in Buenos Aires: identity, crest, and voice translating Casa Vigil into a countryside estancia retreat."
     },
     unfilteredTagline: {
-      es: "Armamos toda la identidad de Estancia Vigil pensando en esa calma de campo que te hace bajar un cambio apenas llegás.",
-      en: "We built Estancia Vigil's entire identity around that countryside calm that slows your pulse the second you arrive."
+      es: "Llevar el alma de Casa Vigil a Los Cardales sin copiar y pegar: escudo nuevo que dialoga con el original y clima de estancia donde te sentís recibido.",
+      en: "Bringing Casa Vigil's spirit to Los Cardales without copy-pasting: a brand-new crest nodding to the original and calm estancia hospitality."
     },
     description: {
-      es: "Dirección creativa integral para Estancia Vigil en Los Cardales: desde la narrativa de marca hasta el sistema gráfico, la ilustración botánica y la experiencia visual de un espacio donde la gastronomía de autor dialoga con la quietud del campo bonaerense.",
-      en: "End-to-end creative direction for Estancia Vigil in Los Cardales: from brand storytelling to graphic system, botanical illustration, and the visual atmosphere of a space where signature cuisine meets countryside stillness."
+      es: "Dirección creativa integral para la extensión de Casa Vigil (Mendoza) en Buenos Aires. Bajo el concepto 'un pedacito de Mendoza en Buenos Aires', diseñamos la marca entera de cero —incluyendo un escudo propio que referencia el escudo de Casa Vigil—, el manual de identidad, el tono verbal y los recursos gráficos botánicos para acompañar la arquitectura de estancia porteña pensada para aislarse del ritmo urbano.",
+      en: "Full creative direction for Casa Vigil's expansion from Mendoza into Buenos Aires. Built on the idea of 'a slice of Mendoza in Buenos Aires,' we crafted the entire brand from scratch — including an original crest referencing Casa Vigil's emblem — alongside the brand manual, verbal tone, and botanical graphic system designed to frame a Buenos Aires countryside estancia built for slowing down."
     },
     unfilteredDescription: {
-      es: "Para Estancia Vigil en Los Cardales nos propusimos acompañar la experiencia real del lugar sin competirle: un logo limpio, ilustraciones botánicas con mucho oficio y piezas pensadas para que todo se sienta cálido, tranquilo y atemporal.",
-      en: "For Estancia Vigil in Los Cardales we wanted the brand to accompany the place rather than compete with it: a clean mark, crafted botanical illustrations, and touchpoints that feel warm, calm, and timeless."
+      es: "Cuando abrís una extensión de Casa Vigil en Los Cardales no podés hacer una fotocopia ni tampoco perder el linaje. Partimos del imaginario de estancia de campo porteña: llegás, te aislás del kilombo de la ciudad y sentís que te están esperando. Diseñamos un escudo de cero que guiña al de Casa Vigil, manual completo, tono y todos los recursos gráficos trabajando codo a codo con BOX Arquitectura en interiorismo y archigrafía.",
+      en: "When you extend Casa Vigil into Los Cardales, you can't just photocopy the Mendoza brand or lose its lineage. We anchored everything in the Buenos Aires countryside estancia feeling: arrive, tune out the city noise, and feel genuinely hosted. We built a fresh crest nodding to Casa Vigil's, the full manual, tone, and graphic system, working directly alongside BOX Arquitectura on interiors and wayfinding."
     },
     directorsNote: {
-      es: "Si el lugar te baja las pulsaciones apenas entrás, la marca no puede gritarte como un cartel de liquidación.",
-      en: "If the place slows your pulse the second you arrive, the brand can't yell like a clearance sign."
+      es: "Si el lugar te baja las pulsaciones apenas cruzás la tranquera, la marca no te puede gritar.",
+      en: "If the place lowers your heart rate the second you pull in, the brand shouldn't be shouting at you."
     },
     credits: [
       { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Diseño Gráfico & Ilustración", name: "Luciana Piazzoli" }
+      { role: "Diseño Gráfico & Ilustración", name: "Luciana Piazzoli" },
+      { role: "Interiorismo & Archigrafía", name: "BOX Arquitectura" },
+      { role: "Equipo", name: "PAGE." }
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/0a576026-e38c-47a3-afd7-fab9c255c164_rwc_0x0x3832x2160x3832.jpg?h=3caa015be45d1e2214030e9dca1a4624",
     media: [
@@ -230,45 +259,148 @@ export const PROJECTS = [
     ]
   },
   {
-    id: "arda-bodegon",
+    id: "parley",
     index: "04",
     featured: true,
     layout: "hero-wide",
+    liveIsoStage: true,
+    livingCaseUrl: "./cases/parley/index.html",
+    livingCaseBadge: { es: "CASO VIVO · 8 SECCIONES", en: "LIVING CASE · 8 SECTIONS" },
+    title: "PARLEY — ALTA COCTELERÍA",
+    client: "Parley",
+    location: "Mendoza · Argentina",
+    year: "2026",
+    category: "branding",
+    role: { es: "Dirección Creativa & Concepto", en: "Creative Direction & Concept" },
+    discipline: { es: "Concepto · Identidad · Interiorismo · Lanzamiento", en: "Concept · Identity · Interiors · Launch" },
+    tagline: {
+      es: "Concepto y marca creados desde cero frente a una noche mendocina excluyente y de pose: tregua, disfrute y derecho a ser quien sos.",
+      en: "Concept and brand built from zero against Mendoza's exclusionary nightlife scene: a truce, real drinks, and room to be yourself."
+    },
+    unfilteredTagline: {
+      es: "Una noche cara, careta y de aparentar pedía un corte: nació Parley, rojo carmesí y sin derecho de admisión.",
+      en: "Expensive, performative nightlife needed a reset — enter Parley: crimson ink, sharp type, no velvet-rope attitude."
+    },
+    description: {
+      es: "Marca y concepto desarrollados íntegramente desde cero (actualmente en implementación). Antes de encontrar su eje en la tregua, el disfrute y la autenticidad, el proyecto atravesó búsquedas como pub inglés y bar básico hasta dar con una postura propia en rojo carmesí (#A52D2E), crema y negro. Acompañamos interiorismo, indumentaria, aplicaciones de barra, lanzamiento y acciones de entrada.",
+      en: "Concept and brand developed entirely from scratch (currently rolling out). Before locking onto truce, enjoyment, and authenticity, the project moved past early English-pub and basic-bar drafts to claim a sharp crimson (#A52D2E), cream, and black voice. Scope covers interior direction, apparel, bar applications, launch, and entry activations."
+    },
+    unfilteredDescription: {
+      es: "La noche mendocina se puso cara, excluyente y llena de gente haciendo fila para aparentar. Con Parley empezamos probando de todo —pasó por pub inglés y por bar clásico de barrio— hasta que cayó la ficha: hacía falta una tregua. Un lugar para tomar bien y ser quien sos sin pagar peaje estético. De ahí salió la doble P, la tinta roja y todo el acompañamiento en interiorismo, indumentaria, aplicaciones, lanzamiento y acciones de entrada. Hoy está en plena implementación.",
+      en: "Mendoza nightlife turned pricey, exclusionary, and painfully performative. Parley bounced through early English-pub and plain-bar concepts before the real angle clicked: the city needed a truce — a spot to drink well and show up as yourself without dressing for a bouncer. That birthed the double-P mark, crimson palette, and full support across interiors, uniforms, bar goods, launch, and entry activations. Currently rolling out."
+    },
+    directorsNote: {
+      es: "La tregua es obligatoria; la decisión es con qué. Cuando un bar tiene postura real, no necesita derecho de admisión.",
+      en: "The truce is mandatory; the pour is your call. A bar with a real stance doesn't need velvet ropes."
+    },
+    credits: [
+      { role: "Dirección Creativa & Concepto", name: "Gianluca Gallerani" },
+      { role: "Diseño Gráfico", name: "Camila López" }
+    ],
+    cover: "./assets/parley/iso-animado.svg",
+    media: [
+      { type: "image", src: "./assets/parley/iso-animado.svg" },
+      { type: "image", src: "./assets/parley/01.jpg" },
+      { type: "image", src: "./assets/parley/02.png" }
+    ]
+  },
+  {
+    id: "chipiron",
+    index: "05",
+    featured: true,
+    layout: "split-left",
+    livingCaseUrl: "./cases/chipiron/index.html",
+    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
+    title: "CHIPIRÓN",
+    client: "Universo Vigil (Rosat + Vigil)",
+    location: "Mendoza · Argentina",
+    year: "2024",
+    category: "branding",
+    role: { es: "Dirección Creativa", en: "Creative Direction" },
+    discipline: { es: "Identidad · Packaging · Vajilla · Interiorismo", en: "Identity · Packaging · Tableware · Interiors" },
+    tagline: {
+      es: "Cocina marítima de Francisco Rosat junto a los vinos de Vigil, aterrizada en una Mendoza lejos del mar con guiños náuticos descontracturados.",
+      en: "Francisco Rosat's seafood kitchen paired with Vigil wines, brought to landlocked Mendoza with relaxed maritime cues."
+    },
+    unfilteredTagline: {
+      es: "Traer pescado de calidad a Mendoza sin volverse un fine dining cheto ni llenar la pared de redes y anclas truchas. Pegó fuerte en Planta Uno y se duplicó en Palmares.",
+      en: "Bringing serious seafood to landlocked Mendoza without stiff fine-dining energy or tacky fishing nets. Hit big in Planta Uno, replicated in Palmares."
+    },
+    description: {
+      es: "Dirección creativa integral para el proyecto de Francisco Rosat junto a Universo Vigil. El desafío era acercar cocina de mar de alta calidad en una provincia sin costa, usando guiños náuticos descontracturados que evitaran tanto el restaurante excluyente como el cliché marino. Diseñamos logo, manual, tono, packaging, indumentaria, vajilla, individuales y acompañamos el interiorismo. Abrió en Planta Uno con gran recepción y luego se replicó en Palmares.",
+      en: "Comprehensive creative direction for Francisco Rosat's joint venture with Universo Vigil. The brief was to bring quality seafood to a landlocked province with easygoing maritime touches — sidestepping both stiff fine dining and souvenir-shop clichés. We developed the logo, manual, voice, packaging, apparel, tableware, placemats, and interior direction. Opened to major acclaim at Planta Uno and quickly expanded to Palmares."
+    },
+    unfilteredDescription: {
+      es: "Mendoza está lejísimos del mar y cualquier restaurante de pescado acá corre dos riesgos: o se pone fine dining cheto e impagable, o parece fonda con timón de madera pegado en el durlock. Con Francisco Rosat y los vinos de Vigil jugamos al medio: guiños náuticos frescos, buen humor y todo el oficio en el plato. Hicimos logo, manual, tono, packaging, ropa, vajilla, individuales e interiorismo. Resultado real: explotó en Planta Uno y al toque se replicó en Palmares.",
+      en: "Mendoza is nowhere near the ocean, so seafood spots usually fall into one of two traps: pricey, uptight fine dining or plastic ship-wheel kitsch. Alongside Francisco Rosat and Vigil wines, we threaded the needle — relaxed nautical nods, sharp craft, zero stiffness. Logo, manual, tone, packaging, uniforms, tableware, placemats, interiors. Real-world result: packed out Planta Uno and spun up a second spot in Palmares."
+    },
+    directorsNote: {
+      es: "Cuando el lugar funciona tan bien que replicás la fórmula en Palmares sin cambiar el espíritu, el concepto estuvo bien anclado desde el día uno.",
+      en: "When a spot works so well you open a second one in Palmares without touching the spirit, the concept landed cleanly on day one."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Dirección de Arte & Diseño", name: "Luciana Piazzoli" },
+      { role: "Diseño Gráfico", name: "Facundo Alario" },
+      { role: "Dirección de Arte Foto", name: "Luciana Perviú, Martina Capalbo" },
+      { role: "Fotografía", name: "Florencia Groppa" },
+      { role: "Equipo", name: "PAGE." }
+    ],
+    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/92ae872f-1969-411a-984c-ccbd82d6a87e_rwc_0x0x3832x2160x3832.jpg?h=994c44730d798e94cced9fa233cfd4a6",
+    media: [
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/38b5da6e-846f-41f8-b5fb-1c2dcf1c626d.jpg?h=9f6254e27741ae57b0a3df662d63e157" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/a08051b4-0fe5-43ac-8cb6-fb43f1d0164d.gif?h=039a39adedec67786762fad91a294b58" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/5e8ad5f9-a8c9-409b-b9b7-a22e553a8af2.jpg?h=064da90288519f61b9c2a310cc716393" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/322c0ca4-86ed-48d9-99d7-bc0634897a44.jpg?h=f2af4755cc2f30c7c8fa2bcf5e9045e3" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/05b47bc3-f78b-4eee-9927-16a5158164f0.jpg?h=5c496e7a141416aed230078099e29493" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/b74b3100-d1ae-48f9-b9f2-a1af71146c22.jpg?h=efc8551df511af09b03f95ae9240880d" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/569221da-732c-46cc-b650-fd061669ac7d.jpg?h=09193fc0cd1b8cd43eff0f76b4afab49" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/853b02ab-a38b-41b4-97d2-7d740666b1fc.jpg?h=fe715aab7c826dd47224c006115ce2ff" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/059cc0fa-0d13-48fc-9176-62ecd5d03721.jpg?h=45a17d7f1f646276606529fdfe520237" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/dfe770bd-a8a5-43a3-8208-33f543fa409f.jpg?h=ee7ad37559b532bc085b90dbb5697b4f" }
+    ]
+  },
+  {
+    id: "arda-bodegon",
+    index: "06",
+    featured: true,
+    layout: "split-right",
     livingCaseUrl: "./cases/arda/index.html",
     livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
     title: "ARDA — BODEGÓN DE FUEGO",
     client: "ARDA",
     location: "Mendoza · Argentina",
-    year: "2024",
+    year: "2024—2025",
     category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Branding · Gráfica Vernácula · Dirección de Arte", en: "Branding · Vernacular Graphics · Art Direction" },
+    role: { es: "Dirección Creativa & Concepto", en: "Creative Direction & Concept" },
+    discipline: { es: "Rebranding · Código de Color · Packaging · Local", en: "Rebranding · Color Code · Packaging · Venue" },
     tagline: {
-      es: "Bodegón contemporáneo: cocina casera cruzada con humor popular, ilustración expresiva y códigos pop.",
-      en: "Contemporary bodegón: homemade tradition colliding with vernacular humor, expressive illustration, and pop cues."
+      es: "Bodegón de parrilla y fuego con identidad popular sin caer en camisetas de fútbol, código de color funcional y opciones celíacas y veggie.",
+      en: "Fire-driven bodegón with Argentine vernacular wit — no soccer-jersey clichés, a smart color code, plus celiac and veggie options."
     },
     unfilteredTagline: {
-      es: "Un bodegón moderno con onda popular, humor y mucha calle: cocina rica sin caretearla.",
-      en: "A modern bodegón with street humor and warmth — great food with zero pretense."
+      es: "Cambiarle el nombre a un local ya lleno sin espantar clientes: no solo no bajó el consumo, subió y hoy labura a pleno.",
+      en: "Rebranding a busy restaurant without losing regulars: traffic didn't dip, it climbed — still operating at full capacity."
     },
     description: {
-      es: "Dirección creativa integral para ARDA. Construimos un sistema visual descarado que mezcla la gráfica popular argentina, personajes ilustrados y guiños de cultura fast-food para reinterpretar el bodegón clásico con pulso contemporáneo y cero protocolo.",
-      en: "End-to-end creative direction for ARDA. We built an irreverent visual system blending Argentine vernacular graphics, expressive characters, and fast-food visual cues to reimagine the classic bodegón with modern pulse and zero formality."
+      es: "ARDA nació para reemplazar a un local ya posicionado por un cambio de marca interno, con el reto de sostener y hacer crecer la clientela existente. Armamos un bodegón de fuerte presencia parrillera con opciones celíacas y veggie ordenadas por código de color (azul = pastas, verde = veggie, rojo = carne/parrilla) y guiños de cultura argentina sin caer en clichés futboleros. Abarcó marca, indumentaria, packaging, intervenciones en local, vía pública, prensa e influencers, aumentando el consumo.",
+      en: "ARDA replaced an already-established venue following an internal rebrand, facing the challenge of retaining and growing an existing crowd. We crafted a grill-forward bodegón offering celiac and veggie dishes organized by a functional color code (blue = pasta, green = veggie, red = meat/grill), leaning into Argentine culture without soccer-jersey clichés. Scope covered brand, uniforms, packaging, venue graphics, OOH, press, and influencer rollout — driving higher covers and full-capacity service."
     },
     unfilteredDescription: {
-      es: "Con ARDA nos divertimos muchísimo: mezclamos la gráfica de bodegón clásico con ilustraciones expresivas y guiños pop para armar una marca cercana, con humor y que te da ganas de sentarte a comer apenas la ves.",
-      en: "ARDA was a blast: we mixed classic bodegón graphics with expressive illustration and pop cues to build a warm, witty brand that makes you want to pull up a chair right away."
+      es: "El riesgo era bravísimo: el local anterior ya funcionaba y había que cambiarle la piel por un tema interno sin perder mesas. Para no caer en la típica parrilla con camiseta de la selección colgada al lado del baño, inventamos un sistema argento moderno y un código de color simple que ordena la carta (azul = pastas, verde = veggie, rojo = carne/parrilla), sumando opciones celíacas de verdad. Hicimos marca, ropa, packaging, intervenciones en salón, vía pública, prensa e influencers. No cayó el consumo: creció y sigue operativo a pleno.",
+      en: "High-stakes job: swap the brand on a venue that was already busy without scaring off regulars. Instead of slapping a framed soccer jersey on the wall, we built a sharp vernacular system with a clear color code (blue = pasta, green = veggie, red = grill/meat) and real celiac/veggie options. Brand, apparel, packaging, venue interventions, billboards, press, and influencers. Covers didn't drop — they climbed, and the dining room runs full."
     },
     directorsNote: {
-      es: "Dirección creativa aplicada a comer rico sin ponerse corbata ni hacerse el chef parisino.",
-      en: "Creative direction applied to eating well without wearing a tie or pretending to be in Paris."
+      es: "Cambiar la piel de un local que ya factura te obliga a respetar al cliente que ya come ahí antes de enamorar al que falta llegar.",
+      en: "Rebranding a profitable room means earning trust from tonight's regulars before chasing tomorrow's crowd."
     },
     credits: [
-      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Dirección Creativa & Concepto", name: "Gianluca Gallerani" },
       { role: "Dirección de Arte & Diseño", name: "Camila López" },
       { role: "Dirección de Arte Foto", name: "Martina Capalbo" },
       { role: "Fotografía", name: "Santiago Mañanet" },
-      { role: "Copywriting", name: "Bernarda Bastías" }
+      { role: "Redacción", name: "Bernarda Bastías" },
+      { role: "Equipo", name: "PAGE." }
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/e8932974-ce53-4fb4-87a8-c83956b50411_car_16x9.jpg?h=19521f64d9392ad04b251c3d62892cf4",
     media: [
@@ -287,114 +419,306 @@ export const PROJECTS = [
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/d364e980-fc00-439a-b694-6b20ca92fd21.jpg?h=6a03f08b871266d355b47d5f5004e0a4" }
     ]
   },
+
   {
-    id: "chipiron",
-    index: "05",
+    id: "chapas",
+    index: "07",
     featured: true,
-    layout: "split-left",
-    livingCaseUrl: "./cases/chipiron/index.html",
+    layout: "hero-wide",
+    livingCaseUrl: "./cases/chapas/index.html",
     livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
-    title: "CHIPIRÓN",
-    client: "Francisco Rosat & Ale Vigil",
-    location: "Mendoza · Argentina",
-    year: "2024",
+    title: "CHAPAS — COCINA & BAR",
+    client: "Chapas",
+    location: "Mendoza · Palmares",
+    year: "2026",
     category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Identidad de Marca · Dirección de Arte · Fotografía", en: "Brand Identity · Art Direction · Photography" },
+    role: { es: "Dirección Estratégica & Creativa", en: "Strategic & Creative Direction" },
+    discipline: { es: "Investigación · Rebranding · Local · Campañas", en: "Research · Rebranding · Venue · Campaigns" },
     tagline: {
-      es: "Cocina de mar atlántica aterrizada en plena tierra de vinos mendocina.",
-      en: "Atlantic seafood cuisine landing right in the heart of Mendoza wine country."
+      es: "Renovación total en Palmares: nuevo público, propuesta gastronómica, arquitectura, carta, equipo de comunicación y campañas.",
+      en: "Complete overhaul in Palmares: new audience, menu direction, architecture, identity, communications team, and campaigns."
     },
     unfilteredTagline: {
-      es: "Cocina de mar en plena tierra de vinos: armamos una identidad fresca, luminosa y sin caer en el cliché del ancla.",
-      en: "Atlantic seafood in the middle of wine country: a fresh, bright identity without a single nautical cliché."
+      es: "No le pusimos un parche: dimos vuelta Chapas de arriba abajo y el resultado se vio rápido en ticket, delivery y posicionamiento.",
+      en: "No band-aid rebrand here: we flipped Chapas inside out and watched the average check, delivery, and Palmares standing climb."
     },
     description: {
-      es: "Dirección creativa, universo gráfico y fotografía para el proyecto gastronómico de Francisco Rosat y Alejandro Vigil. Tradujimos la frescura salina del Atlántico y el desenfado marino en un sistema editorial limpio, vibrante y memorable.",
-      en: "Creative direction, graphic universe, and photography for the seafood dining concept by Francisco Rosat and Alejandro Vigil. We translated Atlantic salinity and maritime ease into a crisp, memorable editorial identity."
+      es: "Intervención estratégica y creativa integral para Chapas en Palmares. Incluyó investigación de mercado, redefinición de público, nicho y propuesta gastronómica, rebranding completo, rediseño del local y fachada, nueva carta, armado del equipo de comunicación y campañas. El proceso elevó el ticket promedio, impulsó el canal de delivery y reposicionó la marca dentro de Palmares.",
+      en: "End-to-end strategic and creative overhaul for Chapas in Palmares. Work covered research, audience and culinary repositioning, full rebranding, interior and facade redesign, new menu, communications team assembly, and launch campaigns. Result: higher average check, stronger delivery volume, and renewed standing inside Palmares."
     },
     unfilteredDescription: {
-      es: "Un proyecto de Francisco Rosat y Ale Vigil para traer el mar a Mendoza. En vez de irnos a lo obvio, trabajamos una estética súper limpia, con fotos frescas y un sistema gráfico que respira aire de costa con naturalidad.",
-      en: "A project by Francisco Rosat and Ale Vigil bringing the ocean to Mendoza. Instead of going obvious, we built a super clean look with crisp photography that breathes coastal ease naturally."
+      es: "Cuando un local se queda estancado, cambiar el logo solo sirve para gastar plata. Con Chapas entramos a fondo: investigamos, cambiamos el público objetivo, afinamos la propuesta de comida, rehicimos marca, fachada, salón y carta, y hasta armamos el equipo de comunicación y las campañas junto a ODD LAB e Ivana Bernardos. ¿Resultado concreto? Subió el ticket promedio, creció el delivery y volvió a pisar fuerte en Palmares.",
+      en: "When a restaurant plateaus, slapping on a fresh logo just burns cash. At Chapas we went down to the studs: research, new audience, sharper menu, full rebrand, facade, dining room, menus, and even staffing the comms team and campaigns alongside ODD LAB and Ivana Bernardos. Outcome: average check up, delivery up, and a clear comeback inside Palmares."
     },
     directorsNote: {
-      es: "Traer cocina de mar a una provincia sin mar podía salir muy mal. La clave fue cero anclas de cotillón y mucho criterio.",
-      en: "Bringing seafood to a landlocked province could have gone sideways. Zero nautical clichés did the trick."
+      es: "Rediseñar sin revisar negocio, ticket y carta es hacer maquillaje. Acá se tocó todo para que los números acompañen.",
+      en: "Redesigning without fixing positioning, pricing, and menu is just makeup. We moved every lever so the numbers matched."
     },
     credits: [
-      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Dirección de Arte", name: "Luciana Piazzoli" },
-      { role: "Diseño Gráfico", name: "Luciana Piazzoli, Facundo Alario" },
-      { role: "Dirección de Arte Foto", name: "Luciana Perviú, Martina Capalbo" },
-      { role: "Fotografía", name: "Florencia Groppa" }
+      { role: "Dirección Estratégica & Creativa", name: "Gianluca Gallerani" },
+      { role: "Diseño", name: "ODD LAB" },
+      { role: "Arquitectura", name: "Ivana Bernardos" }
     ],
-    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/92ae872f-1969-411a-984c-ccbd82d6a87e_rwc_0x0x3832x2160x3832.jpg?h=994c44730d798e94cced9fa233cfd4a6",
+    cover: "./assets/chapas/mockup-01.jpg",
     media: [
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/38b5da6e-846f-41f8-b5fb-1c2dcf1c626d.jpg?h=9f6254e27741ae57b0a3df662d63e157" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/a08051b4-0fe5-43ac-8cb6-fb43f1d0164d.gif?h=039a39adedec67786762fad91a294b58" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/5e8ad5f9-a8c9-409b-b9b7-a22e553a8af2.jpg?h=064da90288519f61b9c2a310cc716393" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/322c0ca4-86ed-48d9-99d7-bc0634897a44.jpg?h=f2af4755cc2f30c7c8fa2bcf5e9045e3" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/05b47bc3-f78b-4eee-9927-16a5158164f0.jpg?h=5c496e7a141416aed230078099e29493" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/b74b3100-d1ae-48f9-b9f2-a1af71146c22.jpg?h=efc8551df511af09b03f95ae9240880d" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/569221da-732c-46cc-b650-fd061669ac7d.jpg?h=09193fc0cd1b8cd43eff0f76b4afab49" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/853b02ab-a38b-41b4-97d2-7d740666b1fc.jpg?h=fe715aab7c826dd47224c006115ce2ff" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/059cc0fa-0d13-48fc-9176-62ecd5d03721.jpg?h=45a17d7f1f646276606529fdfe520237" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/dfe770bd-a8a5-43a3-8208-33f543fa409f.jpg?h=ee7ad37559b532bc085b90dbb5697b4f" }
-    ]
-  },
-  {
-    id: "parley",
-    index: "06",
-    featured: true,
-    layout: "split-right",
-    liveIsoStage: true,
-    livingCaseUrl: "./cases/parley/index.html",
-    livingCaseBadge: { es: "CASO VIVO · 8 SECCIONES", en: "LIVING CASE · 8 SECTIONS" },
-    title: "PARLEY — ALTA COCTELERÍA",
-    client: "Parley",
-    location: "Mendoza · Argentina",
-    year: "2025—2026",
-    category: "branding",
-    role: { es: "Dirección Creativa & Estrategia", en: "Creative Direction & Strategy" },
-    discipline: { es: "Identidad · Estrategia · Sistema Gráfico · Aplicaciones", en: "Identity · Strategy · Graphic System · Applications" },
-    tagline: {
-      es: "Alta coctelería [Sin derecho de admisión]: identidad nocturna, roja y filosa bajada a cada objeto de barra y a un caso interactivo vivo.",
-      en: "High-end mixology [No admission rules]: sharp crimson nocturnal identity built into every bar touchpoint and a live interactive case."
-    },
-    unfilteredTagline: {
-      es: "Un bar en la Arístides que se plantó contra los clones nocturnos: tinta roja, tipografía con filo y cero pose.",
-      en: "An Arístides bar that refused the nightlife clone template: crimson ink, sharp type, zero pretense."
-    },
-    description: {
-      es: "Dirección creativa integral, posicionamiento y manual vivo para Parley. Desarrollamos una identidad provocadora en rojo carmesí (#A52D2E), crema y negro que vive en el monograma doble P, sellos, gráfica de ficción distópica, posavasos, cartas texturadas, fósforos, tote bags, uniformes y activaciones de lanzamiento.",
-      en: "End-to-end creative direction, positioning, and living brand book for Parley. We crafted a provocative crimson (#A52D2E), cream, and black identity across a double-P monogram, seals, dystopian-fiction art direction, coasters, textured menus, matchboxes, tote bags, uniforms, and launch activations."
-    },
-    unfilteredDescription: {
-      es: "La noche mendocina estaba llena de bares copiándose el mismo molde industrial tibio. Con Parley quemamos ese manual: tinta roja, tipografía con filo y una regla clara — venís a tomar en serio y conversar, o te vas a otro lado.",
-      en: "Mendoza nightlife was full of bars copying the exact same warm-industrial template. With Parley we burned that playbook: crimson ink, sharp typography, and a clear rule — come for a real drink and conversation, or go somewhere else."
-    },
-    directorsNote: {
-      es: "La tregua es obligatoria, la decisión es ¿con qué? Un bar con postura real no necesita pedir permiso.",
-      en: "The truce is mandatory, the choice is with what? A bar with a real stance doesn't ask for permission."
-    },
-    credits: [
-      { role: "Dirección Creativa & Estrategia", name: "Gianluca Gallerani" },
-      { role: "Diseño Gráfico", name: "Camila López" }
-    ],
-    cover: "./assets/parley/iso-animado.svg",
-    media: [
-      { type: "image", src: "./assets/parley/iso-animado.svg" },
-      { type: "image", src: "./assets/parley/01.jpg" },
-      { type: "image", src: "./assets/parley/02.png" }
+      { type: "image", src: "./assets/chapas/mockup-01.jpg" },
+      { type: "image", src: "./assets/chapas/mockup-02.jpg" },
+      { type: "image", src: "./assets/chapas/01.jpg" },
+      { type: "image", src: "./assets/chapas/02.jpg" },
+      { type: "image", src: "./assets/chapas/03.jpg" }
     ]
   },
 
   // =========================================================================
-  // ARCHIVO INTEGRAL (AGRUPADO POR CLIENTE + MOCKUPS EDITORIALES + CATEGORÍAS CLARAS)
+  // ARCHIVO INTEGRAL (18 PROYECTOS · 08–25)
   // =========================================================================
   {
+    id: "socrates",
+    index: "08",
+    featured: false,
+    livingCaseUrl: "./cases/socrates/index.html",
+    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
+    title: "SÓCRATES",
+    client: "Sócrates",
+    location: "Caballito, CABA · Buenos Aires",
+    year: "2025—2026",
+    category: "branding",
+    role: { es: "Dirección Creativa", en: "Creative Direction" },
+    discipline: { es: "Rebranding · Letrista · Interiorismo · Redes", en: "Rebranding · Sign Painting · Interiors · Social" },
+    tagline: {
+      es: "Rebranding de una esquina histórica de Caballito tras 15 años sin renovarse: de 'bar de sabios' a clásico de barrio en seis tiempos.",
+      en: "Refreshing a historic Caballito corner after 15 untouched years: from 'philosophers' bar' to a six-shift neighborhood classic."
+    },
+    unfilteredTagline: {
+      es: "Quince años sin tocar una esquina al lado de Filosofía y Letras: le sacamos la pose académica y la convertimos en un clásico porteño que sirve todo el día.",
+      en: "Fifteen years untouched near the humanities campus: we dropped the stiff academic nod and rebuilt it as an all-day Buenos Aires neighborhood staple."
+    },
+    description: {
+      es: "Actualización integral para una esquina emblemática de Caballito que llevaba 15 años sin renovarse. Reformulamos el histórico concepto de 'bar de sabios' (por su cercanía con Filosofía y Letras) hacia un Clásico de barrio activo en seis tiempos: desayuno, almuerzo, media tarde, cena y coctelería. Intervenimos vidriera, trabajo de letrista, cartelería, iluminación, telas, uniformes, redes y acompañamos a la agencia de lanzamiento.",
+      en: "Full transformation for a landmark Caballito corner left untouched for 15 years. We evolved its legacy 'philosophers' bar' nod (next to the Philosophy & Letters faculty) into a neighborhood classic spanning six daily moments: breakfast, lunch, afternoon coffee, dinner, and cocktails. Scope spanned storefront windows, hand-painted signage, lighting, textiles, uniforms, social media, and supporting the launch agency."
+    },
+    unfilteredDescription: {
+      es: "Quince años parada en Caballito viviendo del mito del 'bar de sabios' por estar pegada a Puan ya no alcanzaba. La bajamos a algo más vivo y real: un Clásico de barrio que te acompaña desde el café de las ocho hasta la coctelería de la noche (seis tiempos claros). Nos metimos hasta el hueso en vidriera, letrista, carteles, luz, telas, uniformes, redes y el acompañamiento a la agencia de lanzamiento, junto a BOX Arquitectura en obra e interiorismo.",
+      en: "Hanging onto the old 'bar of sages' campus joke for 15 years wasn't going to carry the corner anymore. We turned it into a lively neighborhood classic built to earn its keep across six shifts, from morning espresso to late cocktails. Hands-on across windows, sign painters, lighting, textiles, uniforms, social, and guiding the launch agency alongside BOX Arquitectura on the build."
+    },
+    directorsNote: {
+      es: "Las esquinas porteñas con 15 años de historia no se tiran a la basura: se afinan para bancarse otros quince.",
+      en: "You don't bulldoze a 15-year Buenos Aires corner — you tune it up so it lasts another fifteen."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Diseño Gráfico", name: "Camila López" },
+      { role: "Interiorismo & Dirección de Obra", name: "BOX Arquitectura" },
+      { role: "Equipo", name: "PAGE." }
+    ],
+    cover: "./assets/socrates/rrss-02.jpg",
+    media: [
+      { type: "image", src: "./assets/socrates/rrss-02.jpg" },
+      { type: "image", src: "./assets/socrates/rrss-03.jpg" },
+      { type: "image", src: "./assets/socrates/rrss-04.jpg" },
+      { type: "image", src: "./assets/socrates/rrss-05.jpg" },
+      { type: "image", src: "./assets/socrates/01.jpg" }
+    ]
+  },
+  {
+    id: "chama-santuario",
+    index: "09",
+    featured: false,
+    livingCaseUrl: "./cases/chama/index.html",
+    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
+    title: "CHAMA — SANTUARIO",
+    client: "CHAMA",
+    location: "Ciudad de Mendoza",
+    year: "2023—2024",
+    category: "branding",
+    role: { es: "Dirección Creativa", en: "Creative Direction" },
+    discipline: { es: "Branding de Cero · Dirección Espacial · Lanzamiento", en: "Brand from Scratch · Spatial Direction · Launch" },
+    tagline: {
+      es: "Parrilla fine dining pensada para el turismo en calle Belgrano: un salón tipo cueva, fuego vidriado y la mitología del monstruo de fuego.",
+      en: "Fine-dining grill built for visitors on Belgrano Street: a cave-like dining room, glass-walled flames, and a fire-monster myth."
+    },
+    unfilteredTagline: {
+      es: "Una parrilla por cuadra en Mendoza pedía una salida distinta: inventamos un monstruo de fuego geométrico y rupestre para un salón tipo cueva y lo llenamos con influencers y agencias.",
+      en: "Mendoza has a grill on every block, so we invented a geometric cave-painting fire monster for a glass-fire sanctuary — then filled it via staggered influencers and travel agencies."
+    },
+    description: {
+      es: "Marca creada de cero para una parrilla fine dining orientada al turismo sobre calle Belgrano (entre Sarmiento y Aristóbulo del Valle). Construimos el relato de un 'monstruo de fuego' cruzando estética rupestre y geometría contemporánea en diálogo con un salón tipo cueva y cocina de fuego vidriada. El lanzamiento combinó campaña escalonada de influencers y articulación con agencias turísticas, con gran recepción desde la apertura.",
+      en: "Brand created from scratch for a tourist-facing fine-dining grill on Belgrano Street (between Sarmiento and Aristóbulo del Valle). We crafted a 'fire monster' mythology blending cave-art textures with sharp geometry inside a cavern-like room anchored by a glass-enclosed open fire. The rollout combined a staggered influencer campaign and travel-agency partnerships, earning a strong opening reception."
+    },
+    unfilteredDescription: {
+      es: "En calle Belgrano sobran parrillas para turistas que ponen una vaca en el logo y listo. Acá armamos marca de cero pensando en un salón tipo cueva con fuego vidriado: un 'monstruo de fuego' que mezcla trazo rupestre y geometría filosa. Después no lo dejamos librado al azar — armamos campaña de influencers escalonada y laburo con agencias turísticas. Entró bien desde el día uno.",
+      en: "Belgrano Street has no shortage of tourist steakhouses slapping a bull outline on the door. We built CHAMA from zero around its cave-like room and glass-walled flames: a 'fire monster' where prehistoric marks meet crisp geometry. Then we backed the launch with staggered influencers and travel agencies — landed solidly right out of the gate."
+    },
+    directorsNote: {
+      es: "Restaurantes con fuego en Mendoza hay uno por cuadra. La salida digna fue inventarle su propia mitología.",
+      en: "Open-fire spots in Mendoza sit on every corner. The smart move was giving this one its own mythology."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Diseño Gráfico", name: "Camila López" },
+      { role: "Voz & Tono", name: "Bernarda Bastías" },
+      { role: "Equipo", name: "PAGE." }
+    ],
+    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/0b5a858c-5037-437b-b317-7aafb5cc811d_rwc_0x0x1916x1080x1916.png?h=82ddf0bec1fb1e497039376f77be9a38",
+    media: [
+      { type: "video", src: "https://player.vimeo.com/video/1047242842?background=1&muted=1&autoplay=1&quality=1080p&loop=1&autopause=0", caption: "FILM — SANTUARIO DE FUEGO" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2cc984eb-986d-4ae6-8016-82dc473e71c6.png?h=7b1e9b50df3d4b8a5c05483c2d060794" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/e4b6edcd-401b-49ea-b7de-ef7cfea74f7d.gif?h=7f9dbbfa8a60dfcaf9cdd982f189cd27" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/6d296833-15ad-4d7c-9923-ad87b6372665.jpg?h=57db004d423d93a4e4e922e687115940" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/65e94950-4da9-4e6e-b471-e631362d6c7f.jpg?h=e62b8072fa37a4af22180405ae835953" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f7a98e34-fae6-458e-8e41-3f58284db334.jpg?h=78664855089e64ba308dc4929515ac66" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/dc05c7de-adb8-4b6c-8aa0-de60cf924677.jpg?h=7bb10def9e4f5cfce48d7ec9a108ad02" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/6cc06f66-1f42-4bb6-83dc-dddc4545f479.jpg?h=51948667be575921a24cd7efb68ed25d" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/8987e7d4-67a4-4f9b-9c72-0093031272e0.jpg?h=0cb732d1d27b37975cf06befd3aaf0d3" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/9985745a-36fa-421d-8283-6cd581abf21e_rw_1200.gif?h=e4e66a80766e9d483bff4912bb71204d" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/d6a934a0-5879-4b8b-a77e-7aedede09663_rw_1920.jpg?h=413af8fb1e82e3a34588eae6f78f08de" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2379ac0e-b485-4104-9f87-abd2cab2fa82.jpg?h=5360e2ccb36043c991aecbfa8285b1c0" }
+    ]
+  },
+  {
+    id: "el-vaqueano",
+    index: "10",
+    featured: false,
+    livingCaseUrl: "./cases/el-vaqueano/index.html",
+    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
+    title: "EL VAQUEANO",
+    client: "El Vaqueano",
+    location: "Mendoza · Argentina",
+    year: "2024",
+    category: "branding",
+    role: { es: "Dirección Creativa & de Proyecto", en: "Creative & Project Direction" },
+    discipline: { es: "Naming · Branding · Trama · Packaging", en: "Naming · Branding · Pattern · Packaging" },
+    tagline: {
+      es: "Carne premium argentina envasada al vacío por delivery y paquetería, respaldada por campos y matadero propios.",
+      en: "Vacuum-sealed premium Argentine beef shipped direct, backed by owned ranches and processing plant."
+    },
+    unfilteredTagline: {
+      es: "Si tenés campos y matadero propios, no hace falta poesía de estanciero: rojo sangre, negro, hueso y carne argentina al hueso.",
+      en: "If you own the ranches and slaughterhouse, skip the rustic poetry: deep red, black, bone, and direct Argentine beef."
+    },
+    description: {
+      es: "Dirección creativa y de proyecto para El Vaqueano, propuesta de carne premium envasada al vacío para delivery y paquetería con proyección a local físico. Con campos y matadero propios como diferencial real, enfocamos toda la identidad en la calidad bovina argentina a través de naming, branding, trama gráfica, uniformes y packaging.",
+      en: "Creative and project direction for El Vaqueano, a vacuum-sealed premium beef line built for delivery and shipping with plans for a flagship shop. Grounded in owned ranches and processing facilities, we focused the identity directly on Argentine beef quality across naming, branding, custom pattern, uniforms, and packaging."
+    },
+    unfilteredDescription: {
+      es: "Acá la ventaja competitiva ya venía puesta: campos y matadero propios. Nada de chamuyo boutique ni caja dorada para vender dos bifes. Armamos naming, identidad, trama, uniforme y packaging para que la caja al vacío llegue por correo o moto con pinta de marca seria y foco absoluto en la carne bovina argentina, ya pensando el salto a local propio.",
+      en: "The real edge was already on the table: owned ranches and plant. No boutique pretense or gold-foil boxes just to ship two steaks. We built naming, branding, pattern, uniforms, and vacuum-pack graphics so every parcel lands looking serious, with a straight path toward a brick-and-mortar shop."
+    },
+    directorsNote: {
+      es: "Cuando el producto viene de campos propios, el diseño no tiene que adornarlo: tiene que dejar que mande.",
+      en: "When the beef comes straight from owned ranches, design shouldn't dress it up — just get out of its way."
+    },
+    credits: [
+      { role: "Dirección Creativa & de Proyecto", name: "Gianluca Gallerani" },
+      { role: "Diseño Gráfico", name: "Camila López" }
+    ],
+    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/39372d9d-f6fe-4848-8069-57f7f99674e4_rwc_0x0x3832x2160x3832.jpg?h=876f813238b30bc33a173fc901a17f64",
+    media: [
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/5054161d-809c-4d7e-ac59-81b1b7a2a101.gif?h=d0b5b02d31d75ab0ba8da9f326c8a29b" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/08fa11c3-f3f9-4e23-8d56-95a2328568ad.jpg?h=116c178bbcfd6b81df7c3aed0ebbc1ad" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/3cb9a7ed-020d-4a19-83d0-6a88781690b3.jpg?h=d0b462b9f742bc32fad1af841037da13" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/a0357a49-9107-4ab5-ad9d-ccb95b87fd54.jpg?h=467248af33cf411722a2b6d6af589670" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/06f3141c-55ab-4384-9766-0c65a1d42a8a.jpg?h=a2de2ab7d561b042ca9e16cd9568f83b" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/68f9c336-4bb5-41f9-883e-23d6e2991af5.jpg?h=18c83f7ac3de3b2093d2db9c4e4f0c1f" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/5a872567-c57a-4473-8bbe-2d4d3cbec0ab.jpg?h=97ae6eaf987410ad4b4d0f46df78e70a" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2dc1e1fc-7d38-4fee-bd23-7f3b7f117bf7.jpg?h=5dc1805606d38e45052d709a6a5a7fca" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/949c036e-7a1f-40ae-98ce-1338087da3d3.jpg?h=e1b3a56573e804f60009a83e0da05ee8" },
+      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/b257cbf1-4048-43a7-94af-29f685483ac3.jpg?h=3e327643dbe1e87e74925fef1b36bee9" }
+    ]
+  },
+  {
+    id: "box-arquitectura",
+    index: "11",
+    featured: false,
+    livingCaseUrl: "./cases/box/index.html",
+    livingCaseBadge: { es: "CASO VIVO · 8 SECCIONES", en: "LIVING CASE · 8 SECTIONS" },
+    title: "BOX — ARQUITECTURA",
+    client: "BOX Arquitectura",
+    location: "Buenos Aires",
+    year: "2026",
+    category: "branding",
+    role: { es: "Dirección Creativa & de Proyecto", en: "Creative & Project Direction" },
+    discipline: { es: "Rebranding · Retícula · Papelería Técnica · Obra", en: "Rebranding · Grid · Technical Stationery · Site" },
+    tagline: {
+      es: "Actualización de marca para un estudio porteño con 15 años de trayectoria: retículas vivas y enfoque editorial para cederle el protagonismo a la obra.",
+      en: "Brand refresh for a 15-year Buenos Aires studio: living grids and an editorial lens putting every finished build front and center."
+    },
+    unfilteredTagline: {
+      es: "Quince años construyendo en serio sin tocar la marca: la aggiornamos sin borrarles la esencia para que hablen los proyectos, no el logo.",
+      en: "Fifteen years building real spaces without updating their brand: modernized cleanly so the projects lead instead of the logo."
+    },
+    description: {
+      es: "Dirección creativa y de proyecto para BOX Arquitectura en Buenos Aires, estudio reconocido que llevaba 15 años sin renovar su marca. Buscamos actualizarla sin perder su esencia mediante retículas vivas y un enfoque editorial pensado para darle protagonismo absoluto al proyecto entregado. Incluyó manual de voz y tono, estrategia por proyecto, papelería técnica (planos, membretadas), redes y aplicaciones en obra y paredes.",
+      en: "Creative and project direction for BOX Arquitectura in Buenos Aires, an established studio refreshing its brand after 15 years. We modernized the system without losing its core DNA using living grids and an editorial framework that keeps finished builds front and center. Deliverables spanned a voice & tone manual, per-project storytelling strategy, technical stationery (blueprints, letterheads), social media, and on-site wall applications."
+    },
+    unfilteredDescription: {
+      es: "Cuando un estudio lleva 15 años entregando obras grandes, no necesita inventarse un relato filosófico ni poner renders genéricos: necesita una identidad que acompañe con oficio. Ordenamos BOX con retículas vivas en azul técnico (#144391), rojo (#AD1A18), blanco y negro, un manual de voz y tono directo, estrategia por proyecto, papelería técnica para planos y membretadas, redes y gráfica aplicada directo en obra.",
+      en: "When a studio spends 15 years delivering real architecture, it doesn't need vague manifestos or glossy stock renders — it needs a system built like a blueprint. We refreshed BOX with living grids in technical blue (#144391), red (#AD1A18), black, and white, a crisp voice manual, per-project framing, blueprint and letterhead stationery, social templates, and jobsite graphics."
+    },
+    directorsNote: {
+      es: "Si tu estudio vive de entregar obras impecables, la marca no tiene que competirle al edificio: tiene que sostenerlo como una buena estructura.",
+      en: "When your studio delivers sharp architecture, your brand shouldn't fight the building — it should frame it like a good grid."
+    },
+    credits: [
+      { role: "Dirección Creativa & de Proyecto", name: "Gianluca Gallerani" },
+      { role: "Diseño Gráfico", name: "Camila López" }
+    ],
+    cover: "./cases/box/assets/foto-espacio-havanna.jpg",
+    media: [
+      { type: "image", src: "./cases/box/assets/foto-espacio-havanna.jpg" },
+      { type: "image", src: "./cases/box/assets/app-papeleria-planos.jpg" },
+      { type: "image", src: "./cases/box/assets/app-carpetas-institucionales.jpg" }
+    ]
+  },
+  {
+    id: "mr-pedro",
+    index: "12",
+    featured: false,
+    livingCaseUrl: "./cases/mr-pedro/index.html",
+    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
+    title: "MR. PEDRO — COCINA ARGENTINA",
+    client: "Mr. Pedro",
+    location: "Mendoza · Argentina",
+    year: "2026",
+    category: "branding",
+    role: { es: "Dirección Creativa", en: "Creative Direction" },
+    discipline: { es: "Rebranding · Letristas · Cartelería · Interiorismo", en: "Rebranding · Sign Painting · Signage · Interiors" },
+    tagline: {
+      es: "Rebranding de una casa con historia conectando al personaje Mr. Pedro con una herencia tana sutil, sin caer en clichés.",
+      en: "Rebranding a house with deep history, tying the Mr. Pedro character to subtle Italian roots with zero clichés."
+    },
+    unfilteredTagline: {
+      es: "Tradición porteña y guiño tano medido al milímetro: verde, crema, ocre, oficio de letrista y cero mantel a cuadros obvio.",
+      en: "Classic local warmth with subtle Italian heritage: green, cream, ochre, real sign painters, and not a single checkered-tablecloth cliché."
+    },
+    description: {
+      es: "Rebranding integral para Mr. Pedro, un local con mucha historia y tradición. El foco estuvo en modernizar el sistema conectando al personaje Mr. Pedro con la cultura tana de forma sutil —sin caer en estereotipos— en verde (#3A5635), crema (#F4E2D0), ocre (#D57B0E) y rojo (#870E08). El proyecto coordinó letristas, carteleros e interioristas junto a BOX Arquitectura en obra y remodelación.",
+      en: "Comprehensive rebrand for Mr. Pedro, a venue anchored in decades of tradition. We modernized the visual world by weaving subtle Italian cultural cues into the Mr. Pedro character — steering clear of stereotypes — across green (#3A5635), cream (#F4E2D0), ochre (#D57B0E), and red (#870E08). Execution brought together sign painters, fabricators, and interior designers alongside BOX Arquitectura on the remodel."
+    },
+    unfilteredDescription: {
+      es: "Con Mr. Pedro era fácil pifiarla: agarrar un clásico con años encima y llenarlo de banderitas italianas o modernizarlo tanto que pierda el alma. Elegimos el camino fino: rescatamos al personaje y lo cruzamos con la cultura tana bien sutil, sumando oficio real —letristas, carteleros e interioristas— y la obra de BOX Arquitectura. Tradición puesta al día sin perder barrio.",
+      en: "It would have been easy to ruin Mr. Pedro either by drowning it in Italian clichés or scrubbing away its history. We kept the balance tight: refreshed the character with understated Italian roots and brought in real tradespeople — sign painters, signage makers, interior designers — plus BOX Arquitectura handling the remodel."
+    },
+    directorsNote: {
+      es: "La buena vida no necesita manteles almidonados ni guiños obvios. Necesita carácter, oficio de letrista y calidez real.",
+      en: "The good life doesn't need starched linen or obvious props. It takes character, steady brushwork, and real warmth."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Diseño Gráfico", name: "Camila López" },
+      { role: "Obra & Remodelación", name: "BOX Arquitectura" },
+      { role: "Equipo", name: "PAGE." }
+    ],
+    cover: "./cases/mr-pedro/assets/app-clasicos-sello.jpg",
+    media: [
+      { type: "image", src: "./cases/mr-pedro/assets/app-clasicos-sello.jpg" },
+      { type: "image", src: "./cases/mr-pedro/assets/app-packaging-faja.jpg" },
+      { type: "image", src: "./cases/mr-pedro/assets/app-uniformes.jpg" }
+    ]
+  },
+  {
     id: "burgerhood",
-    index: "07",
+    index: "13",
     featured: false,
     title: "BURGERHOOD — CAMPAÑAS",
     client: "Burgerhood",
@@ -402,30 +726,31 @@ export const PROJECTS = [
     year: "2024—2025",
     category: "campaigns",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "4 Campañas · Dirección de Arte & Fotografía", en: "4 Campaigns · Art & Photo Direction" },
+    discipline: { es: "Trabajo Mensual · 4 Campañas · Dirección de Arte", en: "Monthly Retainer · 4 Campaigns · Art Direction" },
     tagline: {
-      es: "Dirección creativa de cuatro universos visuales para la misma marca: Foodporn, Club House, Halloween y College.",
-      en: "Creative direction across four distinct visual worlds for one brand: Foodporn, Club House, Halloween, and College."
+      es: "Dirección creativa mensual en clave drive-in Miami años 50: irónica, con humor y al margen de las modas locales en cuatro universos.",
+      en: "Ongoing creative direction channeling a 1950s Miami drive-in: witty, ironic, and immune to local trends across four worlds."
     },
     unfilteredTagline: {
-      es: "Cuatro campañas distintas para Burgerhood jugando a cambiar de estética en cada lanzamiento sin perder la esencia de la marca.",
-      en: "Four different campaigns for Burgerhood, shifting worlds on every launch without losing the brand's soul."
+      es: "Mientras todas las hamburgueserías copiaban la misma luz neón oscura, acá jugamos al drive-in Miami 50s con humor y sin aburrir nunca.",
+      en: "While every burger joint copied the same dark-neon look, we built a cheeky 1950s Miami drive-in universe that refuses to repeat itself."
     },
     description: {
-      es: "Dirección creativa continua para Burgerhood. En lugar de repetir la misma fórmula publicitaria, cada lanzamiento construye su propio imaginario cultural — del deseo crudo de Foodporn al club privado, el terror pop de Halloween y la estética varsity de College — manteniendo intacta la actitud callejera de la marca.",
-      en: "Ongoing creative direction for Burgerhood. Instead of repeating one safe formula, each launch builds its own cultural world — from raw Foodporn desire to private Club House, pop-horror Halloween, and varsity College — while keeping the brand's unmistakable street attitude."
+      es: "Trabajo mensual continuo de dirección creativa para Burgerhood. El universo parte de un drive-in de Miami de los años 50 —irónico, luminoso y con humor—, deliberadamente exento de las modas gastronómicas locales. Cada lanzamiento despliega un imaginario propio: Foodporn, Club House, Halloween y College.",
+      en: "Ongoing monthly creative direction for Burgerhood. Grounded in an ironic, humor-driven 1950s Miami drive-in aesthetic deliberately detached from local trends, each launch opens its own visual chapter: Foodporn, Club House, Halloween, and College."
     },
     unfilteredDescription: {
-      es: "Con Burgerhood venimos armando campañas distintas para cada momento del año: desde fotos bien cercanas y tentadoras en Foodporn hasta universos temáticos enteros como Club House, Halloween y College. La idea siempre fue no aburrir ni repetir la misma receta.",
-      en: "With Burgerhood we've built a fresh campaign world for every moment of the year — from close-up Foodporn shots to full themed worlds like Club House, Halloween, and College. The goal was simple: never repeat the same tired recipe."
+      es: "Laburo mensual donde la regla número uno es no copiar el manual de la hamburguesería genérica de turno. Nos paramos en un drive-in Miami años 50 con ironía, color y humor propio, y cada mes saltamos de mundo —del primer plano tentador de Foodporn al Club House, Halloween y College— para que el feed siempre sorprenda y te dé ganas de pedir.",
+      en: "Monthly work with one ground rule: ignore whatever trend every other burger shop is copying this quarter. Anchored in a tongue-in-cheek 1950s Miami drive-in vibe, we jump into a fresh concept every drop — tight-frame Foodporn, Club House, Halloween, and College — keeping the feed sharp and hungry."
     },
     directorsNote: {
-      es: "Si una foto de hamburguesa no te da hambre al instante, probablemente la produjeron demasiado fría.",
-      en: "If a burger shot doesn't make you hungry immediately, it was probably over-staged."
+      es: "Si una foto de hamburguesa no te da hambre en dos segundos, la produjeron con demasiado miedo.",
+      en: "If a burger shot doesn't make you hungry in two seconds, someone overthought the lighting."
     },
     credits: [
       { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Fotografía (Foodporn)", name: "@road.films" }
+      { role: "Foto Foodporn", name: "@road.films" },
+      { role: "Equipo", name: "PAGE." }
     ],
     cover: "./assets/burgerhood-foodporn/01.jpg",
     chapters: [
@@ -501,24 +826,39 @@ export const PROJECTS = [
   },
   {
     id: "steel-design",
-    index: "08",
+    index: "14",
     featured: false,
     title: "STEEL DESIGN",
-    client: "Steel Design — Estructuras Inteligentes",
+    client: "Steel Design",
     location: "Mendoza · Argentina",
     year: "2025",
     category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Identidad · Manual de Fotografía · Voz y Tono", en: "Identity · Photography Guide · Voice & Tone" },
+    role: { es: "Dirección Creativa & Estratégica", en: "Creative & Strategic Direction" },
+    discipline: { es: "Rebranding · Estrategia · Pauta · Web & Embudo", en: "Rebranding · Strategy · Ads · Web & Funnel" },
     tagline: {
-      es: "Precisión arquitectónica y sistema de marca contundente para construcción inteligente en acero.",
-      en: "Architectural precision and bold brand architecture for intelligent steel-frame construction."
+      es: "Rebranding, tono y embudo digital para elevar el steel frame por encima del estándar rígido del rubro constructivo.",
+      en: "Rebranding, voice, and sales funnel elevating steel-frame construction beyond the industry's stiff mold."
+    },
+    unfilteredTagline: {
+      es: "Un rubro súper cuadrado lleno de folletos grises y baches de comunicación: ordenamos marca, pauta, web y embudo para vender mejor.",
+      en: "A notoriously stiff industry full of dry brochures and broken comms: we rebuilt brand, ads, web, and sales funnel to actually convert."
     },
     description: {
-      es: "Dirección creativa integral para Steel Design — Estructuras Inteligentes. Elevamos una marca del rubro constructivo al nivel de un estudio de arquitectura contemporánea a través de su Manual de Marca, Manual de Fotografía, Manual de Voz y Tono, presencia en obra y campaña de vía pública.",
-      en: "End-to-end creative direction for Steel Design — Intelligent Structures. We elevated a construction brand to contemporary architecture standards across its Brand Manual, Photography Guide, Voice & Tone Manual, on-site signage, and OOH campaign."
+      es: "Rebranding integral para Steel Design en un segmento —el steel frame— habitualmente rígido y con baches fuertes de comunicación. Abarcó identidad visual, manual de fotografía, voz y tono, estrategia de comunicación y pauta, refinamiento del sitio web y armado del embudo de venta.",
+      en: "Full rebrand for Steel Design inside steel-frame construction — a traditionally rigid category plagued by communication gaps. Scope spanned visual identity, photography manual, voice & tone, communications and paid-media strategy, website refinement, and sales funnel design."
     },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "Si mirás diez empresas de steel frame seguidas, todas muestran la misma foto fría de perfiles metálicos con texto técnico que nadie entiende. Con Steel Design aprovechamos esos baches enormes de comunicación: junto a Guillermo Reale rehicimos branding y tono, ordenamos la estrategia y la pauta, refinamos la web y armamos un embudo de venta que no espante al cliente real.",
+      en: "Look at ten steel-frame companies in a row and they all show the same cold beam photos wrapped in unreadable jargon. That gap was a gift. With Guillermo Reale we rebuilt the identity and tone, tightened paid media and comms strategy, cleaned up the website, and fixed the sales funnel so real buyers actually reach out."
+    },
+    directorsNote: {
+      es: "En un sector donde todos hablan en lenguaje de planilla Excel, explicar claro ya es una ventaja brutal.",
+      en: "In a category where everyone talks like a spreadsheet, speaking plainly is an unfair advantage."
+    },
+    credits: [
+      { role: "Dirección Creativa & Estratégica", name: "Gianluca Gallerani" },
+      { role: "Diseño Gráfico", name: "Guillermo Reale" }
+    ],
     cover: "./assets/steel-design/mockup-01.jpg",
     media: [
       { type: "image", src: "./assets/steel-design/mockup-01.jpg" },
@@ -527,256 +867,42 @@ export const PROJECTS = [
     ]
   },
   {
-    id: "chapas",
-    index: "09",
-    featured: false,
-    livingCaseUrl: "./cases/chapas/index.html",
-    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
-    title: "CHAPAS — COCINA & BAR",
-    client: "Chapas MDZ",
-    location: "Mendoza · Argentina",
-    year: "2025",
-    category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Branding · Arquitectura · Fachada · Carta", en: "Branding · Architecture · Facade · Menu" },
-    tagline: {
-      es: "Identidad gastronómica y dirección espacial pensada desde la esquina nocturna hasta la carta de vinos.",
-      en: "Gastronomic identity and spatial direction crafted from the twilight corner facade to the wine list."
-    },
-    description: {
-      es: "Dirección creativa integral para Chapas Cocina & Bar en Mendoza: brandbook, arquitectura e interiorismo, cartelería de fachada, cartas de comida y vinos, ilustraciones propias y manual de comunicación en redes sociales.",
-      en: "Comprehensive creative direction for Chapas Cocina & Bar in Mendoza: brandbook, architecture & interiors, facade signage, food & wine menus, bespoke illustration, and social media playbook."
-    },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
-    cover: "./assets/chapas/mockup-01.jpg",
-    media: [
-      { type: "image", src: "./assets/chapas/mockup-01.jpg" },
-      { type: "image", src: "./assets/chapas/mockup-02.jpg" },
-      { type: "image", src: "./assets/chapas/01.jpg" },
-      { type: "image", src: "./assets/chapas/02.jpg" },
-      { type: "image", src: "./assets/chapas/03.jpg" }
-    ]
-  },
-  {
-    id: "socrates",
-    index: "10",
-    featured: false,
-    livingCaseUrl: "./cases/socrates/index.html",
-    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
-    title: "SÓCRATES",
-    client: "Sócrates",
-    location: "Mendoza · Argentina",
-    year: "2025",
-    category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Identidad · Arquigrafía · Packaging · RRSS", en: "Identity · Wayfinding · Packaging · Social" },
-    tagline: {
-      es: "Sistema de marca integral: arquigrafía, vidrieras, vajilla, uniformes, packaging kraft y comunicación digital.",
-      en: "Complete brand system spanning architectural signage, storefronts, tableware, uniforms, kraft packaging, and social."
-    },
-    description: {
-      es: "Dirección creativa, manual de marca y ecosistema visual completo para Sócrates. Un sistema gráfico versátil que convive con la misma fuerza en la arquitectura del local, los uniformes, el packaging de papel kraft y la grilla de redes sociales.",
-      en: "Creative direction, brand manual, and complete visual ecosystem for Sócrates — built to perform seamlessly across interior signage, staff uniforms, kraft packaging, and social media."
-    },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
-    cover: "./assets/socrates/rrss-02.jpg",
-    media: [
-      { type: "image", src: "./assets/socrates/rrss-02.jpg" },
-      { type: "image", src: "./assets/socrates/rrss-03.jpg" },
-      { type: "image", src: "./assets/socrates/rrss-04.jpg" },
-      { type: "image", src: "./assets/socrates/rrss-05.jpg" },
-      { type: "image", src: "./assets/socrates/01.jpg" }
-    ]
-  },
-  {
-    id: "chama-santuario",
-    index: "11",
-    featured: false,
-    livingCaseUrl: "./cases/chama/index.html",
-    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
-    title: "CHAMA — SANTUARIO",
-    client: "CHAMA Santuario de Fuego",
-    location: "Mendoza · Argentina",
-    year: "2024",
-    category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Identidad · Diseño Espacial · Film", en: "Identity · Spatial Direction · Film" },
-    tagline: {
-      es: "Un santuario gastronómico construido alrededor de la leyenda del monstruo de fuego.",
-      en: "A fire-focused gastronomic sanctuary built around the legend of a fire monster."
-    },
-    description: {
-      es: "Dirección creativa, identidad y bajada espacial para CHAMA en Mendoza. Texturas orgánicas, materiales nobles, piezas audiovisuales y un imaginario mítico alrededor del fuego como ritual de encuentro.",
-      en: "Creative direction, brand identity, and spatial design for CHAMA in Mendoza. Organic textures, warm raw materials, film, and a mythic fire-centered narrative."
-    },
-    directorsNote: {
-      es: "Restaurantes con fuego en Mendoza hay uno por cuadra. La única salida digna era inventarle su propia mitología.",
-      en: "Fire restaurants in Mendoza are on every corner. The only dignified move was inventing its own mythology."
-    },
-    credits: [
-      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Dirección de Arte & Diseño", name: "Camila López" },
-      { role: "Comunicación", name: "Bernarda Bastías" }
-    ],
-    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/0b5a858c-5037-437b-b317-7aafb5cc811d_rwc_0x0x1916x1080x1916.png?h=82ddf0bec1fb1e497039376f77be9a38",
-    media: [
-      { type: "video", src: "https://player.vimeo.com/video/1047242842?background=1&muted=1&autoplay=1&quality=1080p&loop=1&autopause=0", caption: "FILM — SANTUARIO DE FUEGO" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2cc984eb-986d-4ae6-8016-82dc473e71c6.png?h=7b1e9b50df3d4b8a5c05483c2d060794" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/e4b6edcd-401b-49ea-b7de-ef7cfea74f7d.gif?h=7f9dbbfa8a60dfcaf9cdd982f189cd27" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/6d296833-15ad-4d7c-9923-ad87b6372665.jpg?h=57db004d423d93a4e4e922e687115940" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/65e94950-4da9-4e6e-b471-e631362d6c7f.jpg?h=e62b8072fa37a4af22180405ae835953" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f7a98e34-fae6-458e-8e41-3f58284db334.jpg?h=78664855089e64ba308dc4929515ac66" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/dc05c7de-adb8-4b6c-8aa0-de60cf924677.jpg?h=7bb10def9e4f5cfce48d7ec9a108ad02" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/6cc06f66-1f42-4bb6-83dc-dddc4545f479.jpg?h=51948667be575921a24cd7efb68ed25d" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/8987e7d4-67a4-4f9b-9c72-0093031272e0.jpg?h=0cb732d1d27b37975cf06befd3aaf0d3" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/9985745a-36fa-421d-8283-6cd581abf21e_rw_1200.gif?h=e4e66a80766e9d483bff4912bb71204d" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/d6a934a0-5879-4b8b-a77e-7aedede09663_rw_1920.jpg?h=413af8fb1e82e3a34588eae6f78f08de" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2379ac0e-b485-4104-9f87-abd2cab2fa82.jpg?h=5360e2ccb36043c991aecbfa8285b1c0" }
-    ]
-  },
-  {
-    id: "el-vaqueano",
-    index: "12",
-    featured: false,
-    livingCaseUrl: "./cases/el-vaqueano/index.html",
-    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
-    title: "EL VAQUEANO",
-    client: "El Vaqueano Carnes Premium",
-    location: "Mendoza · Argentina",
-    year: "2024",
-    category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Identidad Visual · Tono de Marca · Packaging", en: "Visual Identity · Brand Voice · Packaging" },
-    tagline: {
-      es: "Estética cruda y frontal para una casa de carnes premium sin adornos innecesarios.",
-      en: "Raw, frontal aesthetic for a premium meat house with zero unnecessary ornament."
-    },
-    description: {
-      es: "Rojo sangre profundo, negro y hueso. Un símbolo bovino frontal, tipografía contundente y un copy directo que devuelve carácter y respeto al oficio carnicero.",
-      en: "Deep meat red, black, and bone. A frontal bovine emblem, bold typography, and direct copy that brings character back to the butcher's craft."
-    },
-    credits: [
-      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Dirección de Arte & Diseño", name: "Camila López" }
-    ],
-    cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/39372d9d-f6fe-4848-8069-57f7f99674e4_rwc_0x0x3832x2160x3832.jpg?h=876f813238b30bc33a173fc901a17f64",
-    media: [
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/5054161d-809c-4d7e-ac59-81b1b7a2a101.gif?h=d0b5b02d31d75ab0ba8da9f326c8a29b" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/08fa11c3-f3f9-4e23-8d56-95a2328568ad.jpg?h=116c178bbcfd6b81df7c3aed0ebbc1ad" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/3cb9a7ed-020d-4a19-83d0-6a88781690b3.jpg?h=d0b462b9f742bc32fad1af841037da13" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/a0357a49-9107-4ab5-ad9d-ccb95b87fd54.jpg?h=467248af33cf411722a2b6d6af589670" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/06f3141c-55ab-4384-9766-0c65a1d42a8a.jpg?h=a2de2ab7d561b042ca9e16cd9568f83b" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/68f9c336-4bb5-41f9-883e-23d6e2991af5.jpg?h=18c83f7ac3de3b2093d2db9c4e4f0c1f" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/5a872567-c57a-4473-8bbe-2d4d3cbec0ab.jpg?h=97ae6eaf987410ad4b4d0f46df78e70a" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2dc1e1fc-7d38-4fee-bd23-7f3b7f117bf7.jpg?h=5dc1805606d38e45052d709a6a5a7fca" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/949c036e-7a1f-40ae-98ce-1338087da3d3.jpg?h=e1b3a56573e804f60009a83e0da05ee8" },
-      { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/b257cbf1-4048-43a7-94af-29f685483ac3.jpg?h=3e327643dbe1e87e74925fef1b36bee9" }
-    ]
-  },
-  {
-    id: "box-arquitectura",
-    index: "13",
-    featured: false,
-    livingCaseUrl: "./cases/box/index.html",
-    livingCaseBadge: { es: "CASO VIVO · 8 SECCIONES", en: "LIVING CASE · 8 SECTIONS" },
-    title: "BOX — ARQUITECTURA",
-    client: "BOX Arquitectura",
-    location: "Mendoza · Argentina",
-    year: "2026",
-    category: "branding",
-    role: { es: "Dirección Creativa & Estrategia", en: "Creative Direction & Strategy" },
-    discipline: { es: "Branding · Arquitectura · Sistema Gráfico · Aplicaciones", en: "Branding · Architecture · Visual System · Applications" },
-    tagline: {
-      es: "Arquitectura comercial e institucional: precisión técnica, retícula viva y un sistema gráfico sin adornos.",
-      en: "Commercial and institutional architecture: technical precision, live grid, and an unadorned visual system."
-    },
-    unfilteredTagline: {
-      es: "Un estudio de arquitectura ordenado desde el oficio y la obra real, sin humo ni renders genéricos.",
-      en: "An architecture studio anchored in craft and real construction, zero fluff or generic renders."
-    },
-    description: {
-      es: "Dirección creativa integral e identidad visual para BOX Arquitectura. Construimos un sistema sobrio en blanco, negro, azul técnico (#144391) y rojo (#AD1A18) aplicado a planos, papelería, carpetas institucionales, señalética y presencia digital.",
-      en: "End-to-end creative direction and visual identity for BOX Arquitectura. A crisp system in white, black, technical blue (#144391), and red (#AD1A18) applied across blueprints, stationery, institutional folders, signage, and digital."
-    },
-    directorsNote: {
-      es: "Cuando un estudio proyecta espacios reales para marcas exigentes, su identidad tiene que respirar la misma precisión estructural.",
-      en: "When a studio designs real spaces for demanding brands, its identity must carry the same structural precision."
-    },
-    credits: [
-      { role: "Dirección Creativa & Estrategia", name: "Gianluca Gallerani" },
-      { role: "Diseño Gráfico", name: "Camila López" }
-    ],
-    cover: "./cases/box/assets/foto-espacio-havanna.jpg",
-    media: [
-      { type: "image", src: "./cases/box/assets/foto-espacio-havanna.jpg" },
-      { type: "image", src: "./cases/box/assets/app-papeleria-planos.jpg" },
-      { type: "image", src: "./cases/box/assets/app-carpetas-institucionales.jpg" }
-    ]
-  },
-  {
-    id: "mr-pedro",
-    index: "14",
-    featured: false,
-    livingCaseUrl: "./cases/mr-pedro/index.html",
-    livingCaseBadge: { es: "CASO VIVO · 7 SECCIONES", en: "LIVING CASE · 7 SECTIONS" },
-    title: "MR. PEDRO — COCINA ARGENTINA",
-    client: "Mr. Pedro",
-    location: "Mendoza · Argentina",
-    year: "2026",
-    category: "branding",
-    role: { es: "Dirección Creativa & Estrategia", en: "Creative Direction & Strategy" },
-    discipline: { es: "Branding · Ilustración · Packaging · Indumentaria", en: "Branding · Illustration · Packaging · Apparel" },
-    tagline: {
-      es: "La buena vida sucede acá. Todos los días. Identidad cálida, criolla y gráfica modular para cocina argentina.",
-      en: "The good life happens here. Every day. Warm Argentine identity with modular tile graphics and craft."
-    },
-    unfilteredTagline: {
-      es: "Cocina argentina de todos los días sin solemnidad ni poses: verde profundo, crema, ocre y humor bien nuestro.",
-      en: "Everyday Argentine food without stiffness: deep green, cream, ochre, and local wit."
-    },
-    description: {
-      es: "Dirección creativa e identidad visual para Mr. Pedro. Desarrollamos un universo gráfico en verde (#3A5635), crema (#F4E2D0), ocre (#D57B0E) y rojo (#870E08) con azulejos modulares, ilustraciones propias, fajas de packaging, uniformes y piezas de salón.",
-      en: "Creative direction and visual identity for Mr. Pedro. A graphic universe in green (#3A5635), cream (#F4E2D0), ochre (#D57B0E), and red (#870E08) spanning modular tiles, custom illustration, packaging bands, uniforms, and floor pieces."
-    },
-    directorsNote: {
-      es: "La buena vida no necesita manteles almidonados. Necesita carácter, oficio y calidez real.",
-      en: "The good life doesn't need starched tablecloths. It needs character, craft, and real warmth."
-    },
-    credits: [
-      { role: "Dirección Creativa & Estrategia", name: "Gianluca Gallerani" },
-      { role: "Diseño Gráfico", name: "PAGE." }
-    ],
-    cover: "./cases/mr-pedro/assets/app-clasicos-sello.jpg",
-    media: [
-      { type: "image", src: "./cases/mr-pedro/assets/app-clasicos-sello.jpg" },
-      { type: "image", src: "./cases/mr-pedro/assets/app-packaging-faja.jpg" },
-      { type: "image", src: "./cases/mr-pedro/assets/app-uniformes.jpg" }
-    ]
-  },
-  {
     id: "kuro-fuego",
     index: "15",
     featured: false,
     title: "KURO — RESTAURANT DE FUEGO",
     client: "KURO",
-    location: "Cuyo · Mendoza",
+    location: "Mendoza · Argentina",
     year: "2024",
     category: "branding",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
     discipline: { es: "Identidad · Ilustración al Carbón · Dirección Foto", en: "Identity · Charcoal Illustration · Photo Direction" },
     tagline: {
-      es: "Vino, brasas y encuentro: trazos al carbón y texturas terrosas con calma ceremonial.",
-      en: "Wine, embers, and gathering: hand-drawn charcoal strokes and earthy textures with quiet ceremony."
+      es: "Identidad táctil e internacional para un restaurante de fuego dentro de una bodega casi centenaria, rompiendo el típico menú solemne.",
+      en: "Tactile, international identity for a fire restaurant inside a nearly century-old winery, breaking past stiff winery-menu norms."
+    },
+    unfilteredTagline: {
+      es: "Socios brasileros, argentinos y chilenos en una bodega casi centenaria: bajar la ceremonia sin perder textura ni carácter.",
+      en: "Brazilian, Argentine, and Chilean partners inside a near-centennial winery: accessible energy without losing warmth or craft."
     },
     description: {
-      es: "Dirección creativa integral para KURO. Una identidad táctil y sobria que une la gastronomía de fuego con la cultura vitivinícola cuyana a través de ilustración manual y fotografía atmosférica.",
-      en: "Comprehensive creative direction for KURO. A tactile, understated identity uniting fire gastronomy and Mendoza wine culture through charcoal illustration and atmospheric photography."
+      es: "Dirección creativa integral para KURO, restaurante emplazado en una bodega casi centenaria e impulsado por socios de Brasil, Argentina y Chile. El objetivo fue diferenciarse del menú clásico y solemne de bodega con una propuesta más accesible, internacional y táctil apoyada en trazos al carbón y fotografía atmosférica.",
+      en: "Comprehensive creative direction for KURO, a restaurant housed in a nearly 100-year-old winery backed by Brazilian, Argentine, and Chilean partners. The goal was to stand apart from conventional winery dining with a more approachable, international proposition grounded in charcoal illustration and atmospheric photography."
+    },
+    unfilteredDescription: {
+      es: "Cuando comés en una bodega casi centenaria de Mendoza, el menú suele sentirse como un examen de protocolo. Los dueños —brasileros, argentinos y chilenos— querían todo lo contrario: fuego, vino y una mesa más abierta e internacional. Bajamos esa vibra con trazos al carbón, texturas de tierra y fotos con clima real, nada acartonado.",
+      en: "Winery restaurants in Mendoza often feel like an etiquette test. KURO's Brazilian, Argentine, and Chilean partners wanted the opposite: fire, wine, and an approachable international table. We translated that into charcoal brushwork, earthy textures, and moody photography that invites people in."
+    },
+    directorsNote: {
+      es: "Cien años de bodega te dan peso; el truco está en no confundir respeto con solemnidad aburrida.",
+      en: "A century-old winery gives you gravity — just don't mistake respect for boredom."
     },
     credits: [
       { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Dirección de Arte & Diseño", name: "Camila López" },
+      { role: "Diseño Gráfico", name: "Camila López" },
       { role: "Dirección de Arte Foto", name: "Martina Capalbo, Luciana Perviú" },
-      { role: "Fotografía", name: "Florencia Groppa, Maira García" }
+      { role: "Fotografía", name: "Florencia Groppa, Maira García" },
+      { role: "Equipo", name: "PAGE." }
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/15b11970-6567-4f06-9b43-159cfa79ee21_rwc_0x0x3832x2160x3832.jpg?h=9f4aeb96daa16aa418057461d3f5a3b0",
     media: [
@@ -794,27 +920,39 @@ export const PROJECTS = [
   },
   {
     id: "manga-club",
-    index: "14",
+    index: "16",
     featured: false,
     title: "MANGA — CAKE & PANCITO CLUB",
-    client: "Manga",
+    client: "Manga Club",
     location: "Mendoza · Argentina",
     year: "2024",
     category: "branding",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Identidad · Ilustración · Tono de Voz", en: "Identity · Illustration · Brand Voice" },
+    discipline: { es: "Naming · Branding · Packaging · Voz y Tono", en: "Naming · Branding · Packaging · Voice & Tone" },
     tagline: {
-      es: "Identidad fresca, amarilla y urbana con humor ilustrado a mano que rompe la pastelería de vitrina.",
-      en: "Fresh, vibrant yellow urban identity with hand-drawn humorous illustrations breaking display-case pastry clichés."
+      es: "Pastelería francesa y panificados de alta calidad bajados a un tono informal, amarillo y urbano para acercarlos a todo el mundo.",
+      en: "High-craft French pastry and breads brought down to an informal, bright-yellow urban identity made for everyone."
+    },
+    unfilteredTagline: {
+      es: "Sacar la técnica francesa de la vitrina intocable y meterla en cajas amarillas, stickers y humor cotidiano.",
+      en: "Pulling French pastry technique out of the untouchable display case and dropping it into bright-yellow boxes and stickers."
     },
     description: {
-      es: "Dirección creativa e identidad visual para un club de delivery de tortas y panificados. Paleta vibrante, ilustraciones irreverentes y un tono de voz cercano pensado para destacar en la calle y en el feed.",
-      en: "Creative direction and visual identity for a cake and baked-goods delivery club — vibrant palette, irreverent illustration, and witty voice built to stand out on the street and the feed."
+      es: "Proyecto de la pastelera de un grupo gastronómico que buscaba acercar pastelería francesa y panificados de alta calidad a un público amplio y descontracturado. Desarrollamos naming, branding, redes, packaging, uniformes, stickers y manual de voz y tono.",
+      en: "Launched by a hospitality group's head pastry chef to make top-tier French pastry and baked goods approachable for everyone. Scope covered naming, branding, social media, packaging, uniforms, stickers, and a full voice & tone manual."
+    },
+    unfilteredDescription: {
+      es: "La pastelería francesa suele intimidar con precios y caras serias. Con Manga Club dimos vuelta el tablero: técnica de primera, producto serio, pero en amarillo chillón, con stickers, uniformes con onda y un manual de voz y tono que habla como un amigo en lugar de un sommelier de macarons. Naming, branding, redes, packaging y toda la calle.",
+      en: "French pastry has a habit of feeling stiff and unapproachable. Manga Club flipped that script: serious technique, real ingredients, wrapped in loud yellow boxes, stickers, streetwise uniforms, and a brand voice that talks like a friend instead of a velvet-rope pâtisserie. Naming, branding, social, packaging, the works."
+    },
+    directorsNote: {
+      es: "La mejor forma de honrar la técnica francesa es sacarla del pedestal para que la coma mucha más gente.",
+      en: "The best tribute to French technique is taking it off the pedestal so way more people actually eat it."
     },
     credits: [
       { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Dirección de Arte & Diseño", name: "Camila López" },
-      { role: "Comunicación", name: "Bernarda Bastías" }
+      { role: "Diseño Gráfico", name: "Camila López" },
+      { role: "Voz & Tono", name: "Bernarda Bastías" }
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/b6d2b977-1fff-406b-914b-96b3e6668146_rwc_0x0x3834x2161x3834.jpg?h=90e0e7a7dfe227f5cbf923efef4eba2b",
     media: [
@@ -832,28 +970,41 @@ export const PROJECTS = [
   },
   {
     id: "torito-steak-house",
-    index: "15",
+    index: "17",
     featured: false,
     title: "TORITO STEAK HOUSE",
     client: "Torito Steak House",
     location: "Mendoza · Argentina",
     year: "2023",
     category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Rediseño de Marca · Film · Fotografía", en: "Brand Redesign · Film · Photography" },
+    role: { es: "Dirección Creativa & Estratégica", en: "Creative & Strategic Direction" },
+    discipline: { es: "Rebranding Total · Naming · Film · Fotografía", en: "Full Rebrand · Naming · Film · Photography" },
     tagline: {
-      es: "Parrilla argentina contemporánea con identidad renovada, piezas audiovisuales y narrativa inclusiva.",
-      en: "Contemporary Argentine grill with refreshed identity, films, and inclusive culinary storytelling."
+      es: "De Torito a Torito Steak House: rebranding total vigente que suma llegada al turista sin soltar la identidad local.",
+      en: "From Torito to Torito Steak House: a full lasting rebrand bridging international visitors and local loyalty."
+    },
+    unfilteredTagline: {
+      es: "Sumarle 'Steakhouse' fue una decisión estratégica concreta para hablarle al turista sin traicionar al cliente mendocino; todavía hoy sigue vigente.",
+      en: "Adding 'Steakhouse' was a practical move to catch visitors without losing locals — still running strong today."
     },
     description: {
-      es: "Rediseño integral de logotipo, branding, storytelling, dirección de arte, videos y fotografía para Torito Steak House.",
-      en: "Comprehensive logo redesign, branding, storytelling, art direction, films, and photography for Torito Steak House."
+      es: "Rebranding integral aún vigente para un clásico de la parrilla mendocina. Se llamó originalmente Torito y sumamos 'Steakhouse' para acercar la propuesta al público turista internacional sin perder raíz ni público local. Incluyó identidad, storytelling, dirección de arte, videos y fotografía.",
+      en: "End-to-end rebrand — still active today — for a Mendoza grill favorite. Originally known simply as Torito, we added 'Steakhouse' to welcome international visitors without alienating loyal locals, spanning identity, storytelling, art direction, films, and photography."
+    },
+    unfilteredDescription: {
+      es: "A veces la decisión más inteligente de branding entra en una sola palabra: antes era Torito a secas, le sumamos 'Steakhouse' para que el turista entienda al toque qué come ahí, pero cuidamos todo el carácter para que el mendocino siga sintiendo que es su casa. Rebranding completo, videos y fotos junto a Guillermo Reale, PAGE. y equipo, vigente hasta hoy.",
+      en: "Sometimes the sharpest branding call is a single word: Torito became Torito Steak House so tourists immediately knew what was on the grill, while keeping enough local grit that Mendoza regulars still felt at home. Full rebrand, films, and photo shoot alongside Guillermo Reale and PAGE. — still running unchanged."
+    },
+    directorsNote: {
+      es: "Un rebranding bueno no es el que gana likes el mes que sale: es el que pasan los años y sigue funcionando en la puerta.",
+      en: "A good rebrand isn't judged by launch-week likes — it's judged by still holding up at the door years later."
     },
     credits: [
-      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Dirección Creativa & Estratégica", name: "Gianluca Gallerani" },
       { role: "Diseño Gráfico", name: "Guillermo Reale" },
       { role: "Dirección de Arte Foto", name: "Luciana Perviú, Martina Capalbo" },
-      { role: "Fotografía", name: "Florencia Groppa" }
+      { role: "Fotografía", name: "Florencia Groppa" },
+      { role: "Equipo", name: "PAGE." }
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/30f2ec2c-1baa-4512-baed-24b3871d6073_rwc_0x0x3832x2160x3832.jpg?h=312f73a282c66e0bb5f201cb3ea6892f",
     media: [
@@ -870,24 +1021,41 @@ export const PROJECTS = [
   },
   {
     id: "casa-vigil",
-    index: "16",
+    index: "18",
     featured: false,
-    title: "CASA VIGIL — BODEGA",
-    client: "Bodega El Enemigo / Universo Vigil",
-    location: "Chachingo · Mendoza",
-    year: "2023",
-    category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Dirección Visual · Universo de Bodega", en: "Visual Direction · Winery Universe" },
+    title: "CASA VIGIL / EL ENEMIGO",
+    client: "Casa Vigil / El Enemigo",
+    location: "Chachingo, Mendoza",
+    year: "2019—2025",
+    category: "audiovisual",
+    role: { es: "Dirección Creativa & de Arte", en: "Creative & Art Direction" },
+    discipline: { es: "6 Años · Dirección Visual · Foto & Video", en: "6 Years · Visual Direction · Photo & Video" },
     tagline: {
-      es: "Narrativa visual y universo gráfico para uno de los íconos vitivinícolas más premiados de Argentina.",
-      en: "Visual narrative and graphic universe for one of Argentina's most acclaimed wineries."
+      es: "Seis años dentro de Universo Vigil traduciendo la pericia, cercanía e ingredientes locales de Casa Vigil / El Enemigo a la altura de sus vinos.",
+      en: "Six years inside Universo Vigil translating the craft, warmth, and local produce of Casa Vigil / El Enemigo to match its wines."
+    },
+    unfilteredTagline: {
+      es: "Seis años de escuela real siguiendo la velocidad mental de Ale Vigil en plena explosión mundial de la bodega.",
+      en: "Six intense years matching Ale Vigil's pace right as the winery exploded onto the world stage."
     },
     description: {
-      es: "Dirección creativa, estética y piezas visuales desarrolladas para Bodega El Enemigo / Casa Vigil en Chachingo, traduciendo la personalidad mística y gastronómica de la casa.",
-      en: "Creative direction and visual assets developed for Bodega El Enemigo / Casa Vigil in Chachingo, translating the winery's mythic and culinary spirit."
+      es: "Seis años de trabajo continuo junto a Universo Vigil (2019—2025) dirigiendo creatividad, arte, fotografía y piezas audiovisuales para Casa Vigil / El Enemigo en Chachingo. El objetivo siempre fue sostener en imagen la pericia técnica, la cercanía humana y los ingredientes locales a la altura de los vinos de Alejandro Vigil.",
+      en: "Six continuous years inside Universo Vigil (2019—2025) leading creative direction, art direction, photography, and film for Casa Vigil / El Enemigo in Chachingo. The goal was always matching Alejandro Vigil's wines with imagery reflecting real craft, warmth, and local ingredients."
     },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "Fueron seis años intensos construyendo criterio sobre la marcha. El verdadero desafío fuera de cámara era seguirle el ritmo a la velocidad mental de Ale Vigil en pleno auge global de la bodega: diez ideas por minuto, estándares altísimos y cero margen para la foto fría de catálogo. Entre Chachingo, Fer Forni, Lucas Sartori y el equipo de PAGE. bajamos una narrativa visual que se siente cercana y real.",
+      en: "Six years that doubled as a masterclass. Honestly, the toughest part off camera was keeping up with Ale Vigil's brain during the winery's global boom — ten ideas a minute, sky-high standards, and zero patience for sterile catalog shots. Together with Fer Forni, Lucas Sartori, and PAGE., we kept the visuals as grounded and sharp as the wines."
+    },
+    directorsNote: {
+      es: "Cuando una bodega crece al ritmo de la cabeza de Ale Vigil, o aprendés a editar rápido o te pasan por arriba.",
+      en: "When a winery moves at the speed of Ale Vigil's mind, you either keep your instincts sharp or get left behind."
+    },
+    credits: [
+      { role: "Dirección Creativa & de Arte", name: "Gianluca Gallerani" },
+      { role: "Foto / Video", name: "Fer Forni" },
+      { role: "Foto / Video", name: "Lucas Sartori" },
+      { role: "Equipo", name: "PAGE." }
+    ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/2e85c30d-b02e-4649-8381-a861337491ea_carw_16x9x32.jpg?h=772a0d2a7ee3446f55daecfd2b1ff422",
     media: [
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/d7a11847-d597-4053-bd8b-ff9b680d5eb2_rw_3840.jpg?h=dd2164f9e546e2d012233bff2bc408cc" },
@@ -904,27 +1072,39 @@ export const PROJECTS = [
   },
   {
     id: "voucheroo",
-    index: "17",
+    index: "19",
     featured: false,
     title: "VOUCHEROO!",
     client: "Voucheroo!",
-    location: "Global · Digital",
-    year: "2023",
+    location: "Global",
+    year: "2020 / 2023",
     category: "branding",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Naming · Branding · Brand Voice", en: "Naming · Branding · Brand Voice" },
+    discipline: { es: "Naming · Rebranding · Manuales de Uso · Voz", en: "Naming · Rebranding · User Guides · Voice" },
     tagline: {
-      es: "Naming, voz e identidad para una plataforma digital de gestión de cartas gastronómicas.",
-      en: "Naming, voice, and visual identity for a digital restaurant menu platform."
+      es: "Nacida en pandemia (2020) para reemplazar cartas físicas: +100 clientes en Argentina y Chile y rebranding 2023 con humor y claridad.",
+      en: "Born during the 2020 lockdown to replace paper menus: 100+ clients across Argentina and Chile, refreshed with wit in 2023."
+    },
+    unfilteredTagline: {
+      es: "De solución de emergencia en 2020 a producto real con más de 100 clientes en Argentina y Chile — y todavía sigue viva.",
+      en: "From a 2020 emergency workaround to a live product serving 100+ restaurants in Argentina and Chile — still kicking."
     },
     description: {
-      es: "Creación de marca desde cero: naming, logotipo, sistema de identidad, piezas animadas y tono verbal ágil para el ecosistema tech gastronómico.",
-      en: "Brand creation from scratch: naming, logo, identity system, motion pieces, and agile verbal tone for the food-tech ecosystem."
+      es: "Creación de marca en pandemia (2020) para reemplazar cartas físicas en gastronomía y acompañar una operación que superó los 100 clientes activos en Argentina y Chile. En 2023 lideramos el rebranding completo junto a Camila López sumando cercanía, humor y manuales de uso amenos frente a la complejidad operativa de esa escala.",
+      en: "Brand creation in 2020 to replace physical restaurant menus — growing past 100 clients across Argentina and Chile, still active today. In 2023 we led a full rebrand with Camila López, adding warmth, humor, and approachable user manuals to tame the complexity of serving that many venues."
+    },
+    unfilteredDescription: {
+      es: "Muchísimas startups gastronómicas de pandemia murieron al año siguiente; Voucheroo! no. Arrancó en 2020 con Juanse Olguin en el desarrollo inicial y pegó más de 100 clientes en Argentina y Chile (y sigue viva). En 2023 la repensamos con Camila López para que deje de sonar a software aburrido: cercanía, humor y manuales de uso que cualquiera entiende sin pedir un curso.",
+      en: "Most pandemic-era hospitality tools vanished inside twelve months — Voucheroo! stuck around. Launched in 2020 with Juanse Olguin handling initial development, it crossed 100+ active venues in Argentina and Chile and is still live. For the 2023 rebrand with Camila López, we ditched dry SaaS tone for humor and user guides you can read without needing a manual for the manual."
+    },
+    directorsNote: {
+      es: "Cuando atendés más de 100 locales, un manual aburrido es un ticket de soporte esperando explotar. El humor también baja la fricción.",
+      en: "When you support 100+ venues, a dull manual is just a support ticket waiting to happen. Humor kills friction."
     },
     credits: [
       { role: "Dirección Creativa", name: "Gianluca Gallerani" },
-      { role: "Dirección de Arte", name: "Camila López" },
-      { role: "Diseño Gráfico", name: "Camila López, Juanse Olguin" }
+      { role: "Desarrollo inicial", name: "Juanse Olguin" },
+      { role: "Rebranding", name: "Camila López" }
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/ab98149a-02a7-47a7-8542-72bac7984e15_car_16x9.jpg?h=a38f54feb38c1541ae669eb21c46b6ff",
     media: [
@@ -940,24 +1120,38 @@ export const PROJECTS = [
   },
   {
     id: "brader-hops",
-    index: "18",
+    index: "20",
     featured: false,
     title: "BRADER HOPS",
     client: "Brader Hops",
     location: "Mendoza · Argentina",
-    year: "2023",
+    year: "5 años",
     category: "branding",
-    role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Branding · Packaging · Sistema Visual", en: "Branding · Packaging · Visual System" },
+    role: { es: "Dirección Creativa & Estratégica", en: "Creative & Strategic Direction" },
+    discipline: { es: "Comunicación · Latas · Eventos · Colaboraciones", en: "Comms · Cans · Events · Collaborations" },
     tagline: {
-      es: "Identidad cervecera de carácter directo, alto impacto gráfico y presencia en barra.",
-      en: "Craft beer identity with bold attitude, high graphic impact, and strong taproom presence."
+      es: "Cinco años acompañando a dos hermanos cerveceros: tono más auténtico y rasposo en latas, redes, eventos, intervenciones y colaboraciones.",
+      en: "Five years alongside two brewing brothers: shifting a traditional craft brand toward raw authenticity across cans, events, and collabs."
+    },
+    unfilteredTagline: {
+      es: "Cinco años de birra real con dos hermanos: menos pose artesanal perfecta y más carácter rasposo, latas y calle.",
+      en: "Five years with two brothers brewing real beer: less polished craft-expo gloss, more gritty character, cans, and street presence."
     },
     description: {
-      es: "Dirección creativa, sistema visual y bajadas gráficas para Brader Hops, combinando actitud craft con claridad visual.",
-      en: "Creative direction, visual system, and packaging applications for Brader Hops, balancing craft attitude with bold clarity."
+      es: "Cinco años de dirección creativa y estratégica junto a los dos hermanos detrás de Brader Hops. Transformamos una marca tradicional en un proyecto más auténtico, canchero y rasposo, abarcando comunicación integral, diseño de latas, redes, eventos, intervenciones en el local, colaboraciones y campañas.",
+      en: "Five years of creative and strategic direction alongside the two brothers behind Brader Hops. We evolved a traditional brewery into a sharper, grittier, more authentic brand across ongoing comms, can design, social media, events, taproom interventions, collaborations, and campaigns."
     },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "Laburar cinco años seguidos con la misma marca te da una perspectiva distinta: no se trata de tirar una presentación bonita e irse, sino de sostener el pulso mes tras mes. Agarramos la cervecería tradicional de dos hermanos y le subimos la mugre justa —canchera, auténtica y rasposa— en latas, redes, fiestas, intervenciones en barra y colaboraciones con otras marcas.",
+      en: "Sticking with one brand for five straight years keeps you honest — you don't drop a shiny deck and vanish, you build momentum month after month. We took two brothers' traditional brewery and gave it an authentic, gritty edge across cans, social, live events, taproom takeovers, and cross-brand collabs."
+    },
+    directorsNote: {
+      es: "Sostener una voz durante cinco años seguidos es diez veces más difícil que inventarla para un concurso.",
+      en: "Keeping a brand voice sharp for five straight years is ten times harder than inventing one for a single launch deck."
+    },
+    credits: [
+      { role: "Dirección Creativa & Estratégica", name: "Gianluca Gallerani" }
+    ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c2d32151-4e58-4f11-aa5e-2352b10020ba_rwc_0x2112x3840x2164x3840.jpg?h=3159d53f8543e7071baa34aeebc63047",
     media: [
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f91aed84-3270-4066-a1b0-9887786601c9_rw_3840.jpg?h=315ef189fd986046fb32f4ec40b57e7b" },
@@ -970,24 +1164,38 @@ export const PROJECTS = [
   },
   {
     id: "chachingo-jbj",
-    index: "19",
+    index: "21",
     featured: false,
     title: "CHACHINGO JBJ",
     client: "Universo Vigil",
     location: "Mendoza · Argentina",
-    year: "2023",
+    year: "2019—2020",
     category: "branding",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
     discipline: { es: "Personajes de Marca · Editorial de Carta", en: "Brand Characters · Editorial Menu" },
     tagline: {
-      es: "Personajes de marca y sistema editorial de carta dentro del universo Chachingo.",
-      en: "Brand characters and editorial menu system within the Chachingo universe."
+      es: "Formato rápido y cervecero dentro de Universo Vigil: gráfica rockera, vintage e irónica para despegarse del molde estándar.",
+      en: "Fast-casual beer format inside Universo Vigil: rock-infused, vintage-ironic graphics breaking past cookie-cutter taprooms."
+    },
+    unfilteredTagline: {
+      es: "Mi primer salto a dirección creativa siendo community manager: 'si me salía mal, me rajaban'. Salió bien (aunque después cerrara el local).",
+      en: "My very first leap into creative direction while still a community manager: 'if it bombed, I was fired.' It worked — even if the partners later split."
     },
     description: {
-      es: "Dirección creativa para la creación de personajes ilustrados y sistema editorial de carta para Chachingo JBJ.",
-      en: "Creative direction for custom illustrated characters and editorial menu design for Chachingo JBJ."
+      es: "Dirección creativa para el formato rápido y cervecero de Universo Vigil (2019—2020). Apostamos por personajes ilustrados y una gráfica de espíritu trash, rockero y vintage irónico para diferenciarse de una escena de cervecerías cada vez más idénticas entre sí.",
+      en: "Creative direction for Universo Vigil's fast-casual beer concept (2019—2020). Custom illustrated characters and an ironic vintage-rock aesthetic set it apart from a wave of nearly identical craft taprooms."
     },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "Proyecto que guardo con cariño especial porque fue mi bautismo en dirección creativa: todavía laburaba de community manager y me tocó dirigir todo bajo una certeza simple —si me salía mal, me rajaban—. Fuimos al choque con estética trash, rockera y vintage irónica porque ya todas las cervecerías eran fotocopias. La marca salió bárbaro; tiempo después los socios se separaron y el local cerró, cosas del rubro.",
+      en: "Soft spot for this one: it was my first real shot at creative direction back when I was still a community manager, knowing very well that if it flopped I'd be out the door. We leaned into trashy, vintage-rock irony because every taproom in town was copying the same chalkboard template. The brand landed nicely; the partners later split and closed the venue — hospitality life."
+    },
+    directorsNote: {
+      es: "Mucho oficio nace de agarrar un fierro caliente cuando todavía sos el community manager y no hay red abajo.",
+      en: "A lot of real instinct gets forged taking the wheel when you're still the community manager with no safety net."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" }
+    ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/485afcce-883e-4ce5-be68-103cab52fa26_rwc_710x0x1907x1075x32.jpg?h=803a59c24e56d16fa8fb6ab7e8acd57e",
     media: [
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/91126958-0d44-4a15-8551-8aea8d2b3c66_rw_1920.jpg?h=7aab164722ea6cdf8a44c7733bcff365" },
@@ -1002,24 +1210,38 @@ export const PROJECTS = [
   },
   {
     id: "2456-wines",
-    index: "20",
+    index: "22",
     featured: false,
     title: "2456 — WINES",
     client: "2456 Wines",
     location: "Mendoza · Argentina",
-    year: "2023",
+    year: "2022—2023",
     category: "audiovisual",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Film · Fotografía de Vino", en: "Film · Wine Photography" },
+    discipline: { es: "Film · Fotografía · Storytelling", en: "Film · Photography · Storytelling" },
     tagline: {
-      es: "Pieza audiovisual y serie fotográfica de alto contraste para vinos de altura extrema.",
-      en: "Audiovisual film and high-contrast photographic series for extreme-altitude wines."
+      es: "Proyecto de cuatro ex Pumas uniendo rugby, vino y storytelling de aventura y descubrimiento en una pieza audiovisual y serie fotográfica.",
+      en: "Four former Los Pumas players uniting rugby, wine, and adventure storytelling across film and high-contrast photography."
+    },
+    unfilteredTagline: {
+      es: "Cuatro ex Pumas muy conocidos, presupuesto ajustado y el oficio de hacer magia con lo que había en locación.",
+      en: "Four famous ex-Pumas, a lean budget, and making the absolute most of what we had on set."
     },
     description: {
-      es: "Dirección creativa, pieza audiovisual y ensayo fotográfico para 2456 Wines, capturando la tensión entre la montaña, el silencio y el vino.",
-      en: "Creative direction, film piece, and photographic essay for 2456 Wines, capturing the tension between mountain altitude, silence, and wine."
+      es: "Dirección creativa, pieza audiovisual y ensayo fotográfico para 2456 Wines, proyecto vitivinícola creado por cuatro ex Pumas reconocidos. La narrativa cruza espíritu de rugby, vino y storytelling de aventura y descubrimiento, maximizando el impacto visual con recursos acotados.",
+      en: "Creative direction, film piece, and photo essay for 2456 Wines, founded by four renowned former Los Pumas rugby players. The storytelling connects rugby camaraderie, mountain wine, and discovery — stretching lean production resources into bold visual impact."
     },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "Tenías a cuatro ex Pumas súper conocidos atrás de la etiqueta y un presupuesto lejos de un comercial de televisión. En lugar de llorar por el presupuesto, nos apoyamos en la aventura, el descubrimiento y el clima crudo de montaña para sacar una pieza y una serie de fotos con peso. Hacer magia con lo que hay también es dirigir.",
+      en: "Four famous former national rugby players behind the bottle — and a budget nowhere near a glossy TV spot. Instead of complaining about gear, we leaned straight into adventure, discovery, and stark mountain light to pull off a film and photo set that punched way above its weight."
+    },
+    directorsNote: {
+      es: "Un presupuesto corto te obliga a tener idea. Si la idea está bien, la cámara más simple la defiende sola.",
+      en: "A tight budget forces you to actually have an idea. When the concept lands, lean gear carries it effortlessly."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" }
+    ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/1fd05239-6d9d-4ae2-993d-48fd7317c33e_carw_16x9x32.jpg?h=2e23280b9ecffd4bb9ac7945cbc6c343",
     media: [
       { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/97vcxLazHup/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "FILM — 2456 WINES" },
@@ -1035,24 +1257,39 @@ export const PROJECTS = [
   },
   {
     id: "vigil-wine-club",
-    index: "21",
+    index: "23",
     featured: false,
     title: "VIGIL WINE CLUB",
     client: "Universo Vigil",
     location: "Mendoza · Argentina",
-    year: "2023",
+    year: "2020—2021",
     category: "audiovisual",
-    role: { es: "Dirección de Arte", en: "Art Direction" },
-    discipline: { es: "Dirección de Arte · Fotografía Editorial", en: "Art Direction · Editorial Photography" },
+    role: { es: "Dirección Creativa & de Arte", en: "Creative & Art Direction" },
+    discipline: { es: "Campaña Fotográfica · Dirección de Arte", en: "Photo Campaign · Art Direction" },
     tagline: {
-      es: "Dirección de arte fotográfica centrada en el ritual, la textura y el disfrute del vino.",
-      en: "Photographic art direction centered on wine ritual, texture, and enjoyment."
+      es: "Nacido en pandemia para sostener la estructura de Universo Vigil: campaña fotográfica donde cada vino se tradujo en madera, frutos o brasas.",
+      en: "Born in lockdown to keep Universo Vigil's team running: a photo campaign translating each wine into wood, fruit, or embers."
+    },
+    unfilteredTagline: {
+      es: "Cuando se cerró todo en 2020, inventamos un club para sostener el equipo y retratamos cada botella literal con lo que tiene adentro — madera, fruta o directo al carbón.",
+      en: "When lockdown shut every door in 2020, we built a club to sustain the house and photographed each bottle with its own soul — wood, fruit, or straight over coals."
     },
     description: {
-      es: "Serie fotográfica y dirección de arte para el club de vinos de Universo Vigil, priorizando luz natural, calidez y gestos reales.",
-      en: "Editorial photo series and art direction for Universo Vigil's wine club, focused on natural light, warmth, and authentic moments."
+      es: "Campaña fotográfica y dirección de arte para el club de vinos nacido en pandemia (2020—2021) con el objetivo de sostener la estructura de Universo Vigil. En lugar de fotos de catálogo estándar, cada etiqueta fue traducida visualmente a través de elementos físicos —madera, frutos o la botella directa al fuego y los carbones—.",
+      en: "Photo campaign and art direction for Universo Vigil's wine club, launched during the 2020—2021 lockdowns to sustain the hospitality structure. Instead of sterile catalog packshots, each wine was translated physically into still-lifes — timber, fruit, or bottles set directly against fire and live coals."
     },
-    credits: [{ role: "Dirección de Arte", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "En plena pandemia no había mesas ni turismo, había que sostener la estructura entera de Universo Vigil como fuera. De esa necesidad nació Vigil Wine Club. Para que no pareciera una caja más vendida por Instagram, con Julián Valdivieso tradujimos las notas de cada vino a bodegones físicos: madera, fruta fresca o la botella plantada directo en las brasas.",
+      en: "During lockdown there were zero tables and zero tourists, just a whole Universo Vigil team to keep running. Out of that came Vigil Wine Club. To keep it from looking like another generic subscription box, Julián Valdivieso and I staged each bottle literally with its tasting profile — raw wood, fruit, or right on burning coals."
+    },
+    directorsNote: {
+      es: "Las mejores producciones de vino a veces nacen de un apuro real, no de un pitch de agencia con mesa de catering.",
+      en: "Sometimes the sharpest wine shoots are born out of real urgency, not a fancy catered agency pitch."
+    },
+    credits: [
+      { role: "Dirección Creativa & de Arte", name: "Gianluca Gallerani" },
+      { role: "Fotografía", name: "Julián Valdivieso" }
+    ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/425489b6-9373-41b2-b98e-2314c428857f_carw_16x9x32.jpg?h=d5e23fe25c5440fadc1ef80f9d4bf0cc",
     media: [
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/edef7c1a-5282-4ad6-88d9-3fc436a322fe_rw_1920.jpg?h=ae3d686d3ecc9c8e39a75a1645f83462" },
@@ -1067,24 +1304,39 @@ export const PROJECTS = [
   },
   {
     id: "la-lengua-del-diablo",
-    index: "22",
+    index: "24",
     featured: false,
     title: "LA LENGUA DEL DIABLO",
-    client: "La Lengua del Diablo",
+    client: "Universo Vigil",
     location: "Mendoza · Argentina",
-    year: "2023",
+    year: "2021—2022",
     category: "audiovisual",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Dirección de Fotografía · Editorial", en: "Photography Direction · Editorial" },
+    discipline: { es: "Dirección de Fotografía · Editorial de Producto", en: "Photo Direction · Product Editorial" },
     tagline: {
-      es: "Ensayo fotográfico con tensión atmosférica y pulso cinematográfico.",
-      en: "Photographic essay with atmospheric tension and cinematic pulse."
+      es: "Proyecto de salsas picantes de Universo Vigil: una serie visual que traslada la energía trash y picante de su socio protagonista.",
+      en: "Hot-sauce spin-off from Universo Vigil: a bold visual series channeling the raw, spicy energy of its founding partner."
+    },
+    unfilteredTagline: {
+      es: "No había nada que suavizar: una marca de salsas picantes hecha para capturar la energía trash y pasada de rosca de quien la creó.",
+      en: "Nothing to polish down here: a hot-sauce line shot to match the chaotic, trash-punk energy of its founder."
     },
     description: {
-      es: "Dirección visual y serie fotográfica para La Lengua del Diablo, explorando sombra, carácter y narrativa cinematográfica.",
-      en: "Visual direction and photographic series for La Lengua del Diablo, exploring shadow, character, and cinematic framing."
+      es: "Dirección creativa y serie fotográfica para la línea de salsas picantes de Universo Vigil (2021—2022). Construimos un registro de alto contraste, sombra dura y actitud directa pensado para reflejar la energía trash y picante del socio protagonista del proyecto.",
+      en: "Creative direction and photography series for Universo Vigil's hot-sauce line (2021—2022). Shot with sharp contrast, hard shadows, and unfiltered attitude to mirror the fiery, trash-punk energy of the project's lead partner."
     },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "Si vendés salsas picantes y la foto parece un frasco de mermelada orgánica, le erraste feo. En este spin-off de Universo Vigil la prioridad junto a Julián Valdivieso fue meter en cuadro exactamente la energía trash, insolente y picante del socio protagonista. Luz dura, carácter y ganas de probarla aunque pique.",
+      en: "If you're selling hot sauce and your photos look like artisanal jam, you missed the point. For this Universo Vigil side project, Julián Valdivieso and I shot straight for the fiery, unapologetic, trash-rock energy of the partner behind the recipe — hard light, zero polish, pure bite."
+    },
+    directorsNote: {
+      es: "Una salsa picante tiene que arder ya desde la foto. Si se ve educada, fallaste.",
+      en: "Hot sauce should sting straight off the photo. If it looks polite, you got it wrong."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Fotografía", name: "Julián Valdivieso" }
+    ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/ed160b92-1f0b-45eb-964b-058653cca328_carw_16x9x32.jpg?h=b419505f3dc41883fc2acc1232f361cd",
     media: [
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/b2a1bc1b-7c8e-4f47-be59-d8a20533562d.jpg?h=af3d6e0bdf38b1825bc40581a2527590" },
@@ -1099,24 +1351,40 @@ export const PROJECTS = [
   },
   {
     id: "bur-22",
-    index: "23",
+    index: "25",
     featured: false,
     title: "BUR 22",
-    client: "BUR 22",
-    location: "Mendoza · Argentina",
+    client: "Universo Vigil",
+    location: "Mendoza · Palmares",
     year: "2023",
-    category: "audiovisual",
+    category: "branding",
     role: { es: "Dirección Creativa", en: "Creative Direction" },
-    discipline: { es: "Dirección Visual · Fotografía de Producto", en: "Visual Direction · Product Photography" },
+    discipline: { es: "Identidad · Voz · Diseño · Dirección Visual", en: "Identity · Voice · Design · Visual Direction" },
     tagline: {
-      es: "Serie fotográfica de producto y actitud urbana con iluminación directa.",
-      en: "Product photography series with raw urban attitude and punchy lighting."
+      es: "Hamburguesería a la parrilla de Universo Vigil en Palmares, compitiendo al lado de McDonald's con marca, voz y dirección visual montadas sobre un interiorismo ya hecho.",
+      en: "Universo Vigil's grilled-burger spot in Palmares sitting right beside McDonald's: brand, voice, and visual direction built around an existing interior."
+    },
+    unfilteredTagline: {
+      es: "Abrir una hamburguesería a la parrilla pegada a McDonald's con el local ya construido: amoldarse sin excusas y salir a pelear con identidad propia.",
+      en: "Opening a grilled-burger joint next door to McDonald's with the interior already locked: adapt fast and come out swinging with real voice."
     },
     description: {
-      es: "Dirección creativa y producción fotográfica para BUR 22, poniendo el producto en primer plano con textura y dinamismo.",
-      en: "Creative direction and photography production for BUR 22, putting product texture and urban energy front and center."
+      es: "Dirección creativa, identidad, voz y diseño visual para la hamburguesería a la parrilla de Universo Vigil en Palmares. Con el desafío de abrir al lado de McDonald's y con el interiorismo ya ejecutado, adaptamos la marca para dialogar con el espacio existente y potenciar el carácter del producto en fotografía.",
+      en: "Creative direction, brand identity, voice, and visual design for Universo Vigil's grilled-burger concept in Palmares. Facing McDonald's right next door and an already-completed interior, we tailored the brand to fit the room and leaned into punchy product photography."
     },
-    credits: [{ role: "Dirección Creativa", name: "Gianluca Gallerani" }],
+    unfilteredDescription: {
+      es: "A veces no elegís el tablero limpio: te entregan el local ya terminado, te dicen que abrís pegado a McDonald's en Palmares y hay que resolverlo. Nos amoldamos al interiorismo que estaba, armamos marca, voz, diseño y dirección visual junto a Fer Forni en fotos y PAGE. en equipo para salir a competir desde la parrilla y la actitud.",
+      en: "You don't always get a blank canvas — sometimes the room is already built, McDonald's sits right next door in Palmares, and you make it work. We folded into the finished interior and built the brand, voice, design, and photo direction with Fer Forni and PAGE. so it stood tall on flame-grilled flavor and attitude."
+    },
+    directorsNote: {
+      es: "Dirigir también es saber jugar adentro de una cancha que ya estaba dibujada — y ganar igual.",
+      en: "Creative direction also means playing well on a field someone else already lined — and still taking the match."
+    },
+    credits: [
+      { role: "Dirección Creativa", name: "Gianluca Gallerani" },
+      { role: "Fotografía", name: "Fer Forni" },
+      { role: "Equipo", name: "PAGE." }
+    ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/396ca866-b510-4a38-a384-c4994441c07a_carw_16x9x32.jpg?h=96e2fb396aceb4f7fd5c979597afc790",
     media: [
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/cf6bcbce-9bea-4f5c-83a4-88ba5c3c2574.jpg?h=504e1c096a080601637b50f6525b3a9a" },
@@ -1132,27 +1400,29 @@ export const PROJECTS = [
 ];
 
 export const CLIENTS = [
-  { name: "Escorihuela Gascón", sector: "Vino · 1884", origin: "Mendoza / Global", projectId: "escorihuela-gascon" },
-  { name: "MATE Bike", sector: "Movilidad Eléctrica", origin: "Copenhagen → AR", projectId: "mate-bike" },
-  { name: "Estancia Vigil", sector: "Hospitalidad & Vino", origin: "Buenos Aires", projectId: "estancia-vigil", isLivingCase: true },
-  { name: "Casa Vigil / El Enemigo", sector: "Bodega Ícono", origin: "Chachingo, MDZ", projectId: "casa-vigil" },
-  { name: "ARDA", sector: "Bodegón de Fuego", origin: "Mendoza", projectId: "arda-bodegon", isLivingCase: true },
-  { name: "Chipirón", sector: "Cocina de Mar", origin: "Mendoza", projectId: "chipiron", isLivingCase: true },
-  { name: "Parley", sector: "Alta Coctelería", origin: "Mendoza", projectId: "parley", isLivingCase: true },
-  { name: "Burgerhood", sector: "Gastronomía · Campañas", origin: "Mendoza", projectId: "burgerhood" },
-  { name: "Steel Design", sector: "Arquitectura & Acero", origin: "Mendoza", projectId: "steel-design" },
-  { name: "Chapas", sector: "Cocina & Bar", origin: "Mendoza", projectId: "chapas", isLivingCase: true },
-  { name: "Sócrates", sector: "Gastronomía", origin: "Mendoza", projectId: "socrates", isLivingCase: true },
-  { name: "CHAMA", sector: "Santuario de Fuego", origin: "Mendoza", projectId: "chama-santuario", isLivingCase: true },
-  { name: "KURO", sector: "Restaurant de Fuego", origin: "Mendoza", projectId: "kuro-fuego" },
-  { name: "El Vaqueano", sector: "Carnes Premium", origin: "Mendoza", projectId: "el-vaqueano", isLivingCase: true },
-  { name: "BOX", sector: "Arquitectura", origin: "Mendoza", projectId: "box-arquitectura", isLivingCase: true },
-  { name: "Mr. Pedro", sector: "Cocina Argentina", origin: "Mendoza", projectId: "mr-pedro", isLivingCase: true },
-  { name: "Torito Steak House", sector: "Parrilla Contemporánea", origin: "Mendoza", projectId: "torito-steak-house" },
-  { name: "Manga Club", sector: "Pastelería Urbana", origin: "Mendoza", projectId: "manga-club" },
-  { name: "Voucheroo!", sector: "Food-Tech Digital", origin: "Global", projectId: "voucheroo" },
-  { name: "2456 Wines", sector: "Vinos de Altura", origin: "Mendoza", projectId: "2456-wines" },
-  { name: "Brader Hops", sector: "Cerveza Craft", origin: "Mendoza", projectId: "brader-hops" },
-  { name: "Chachingo JBJ", sector: "Universo Vigil", origin: "Mendoza", projectId: "chachingo-jbj" },
-  { name: "Vigil Wine Club", sector: "Dirección de Arte", origin: "Mendoza", projectId: "vigil-wine-club" }
+  { name: "Escorihuela Gascón", sector: "Vino · 1884", origin: "Mendoza / Global", projectId: "escorihuela-gascon", category: "campaigns" },
+  { name: "MATE Bike", sector: "Movilidad Eléctrica", origin: "Copenhagen → AR", projectId: "mate-bike", category: "campaigns" },
+  { name: "Estancia Vigil", sector: "Universo Vigil · Hospitalidad", origin: "Los Cardales, BA", projectId: "estancia-vigil", isLivingCase: true, category: "branding", group: "universo-vigil", universe: "Universo Vigil" },
+  { name: "Parley", sector: "Alta Coctelería", origin: "Mendoza", projectId: "parley", isLivingCase: true, category: "branding" },
+  { name: "Chipirón", sector: "Rosat + Vigil · Cocina de Mar", origin: "Mendoza", projectId: "chipiron", isLivingCase: true, category: "branding", group: "universo-vigil", universe: "Universo Vigil" },
+  { name: "ARDA", sector: "Bodegón de Fuego", origin: "Mendoza", projectId: "arda-bodegon", isLivingCase: true, category: "branding" },
+  { name: "Chapas", sector: "Cocina & Bar", origin: "Palmares, MDZ", projectId: "chapas", isLivingCase: true, category: "branding" },
+  { name: "Sócrates", sector: "Clásico de Barrio", origin: "Caballito, CABA", projectId: "socrates", isLivingCase: true, category: "branding" },
+  { name: "CHAMA", sector: "Santuario de Fuego", origin: "Mendoza", projectId: "chama-santuario", isLivingCase: true, category: "branding" },
+  { name: "El Vaqueano", sector: "Carnes Premium", origin: "Mendoza", projectId: "el-vaqueano", isLivingCase: true, category: "branding" },
+  { name: "BOX Arquitectura", sector: "Arquitectura", origin: "Buenos Aires", projectId: "box-arquitectura", isLivingCase: true, category: "branding" },
+  { name: "Mr. Pedro", sector: "Cocina Argentina", origin: "Mendoza", projectId: "mr-pedro", isLivingCase: true, category: "branding" },
+  { name: "Burgerhood", sector: "Gastronomía · Campañas", origin: "Mendoza", projectId: "burgerhood", category: "campaigns" },
+  { name: "Steel Design", sector: "Steel Frame & Arquitectura", origin: "Mendoza", projectId: "steel-design", category: "branding" },
+  { name: "KURO", sector: "Restaurant de Fuego", origin: "Mendoza", projectId: "kuro-fuego", category: "branding" },
+  { name: "Manga Club", sector: "Pastelería Urbana", origin: "Mendoza", projectId: "manga-club", category: "branding" },
+  { name: "Torito Steak House", sector: "Parrilla Contemporánea", origin: "Mendoza", projectId: "torito-steak-house", category: "branding" },
+  { name: "Casa Vigil / El Enemigo", sector: "Universo Vigil · Bodega", origin: "Chachingo, MDZ", projectId: "casa-vigil", category: "audiovisual", group: "universo-vigil", universe: "Universo Vigil" },
+  { name: "Voucheroo!", sector: "Food-Tech Digital", origin: "Global", projectId: "voucheroo", category: "branding" },
+  { name: "Brader Hops", sector: "Cerveza Craft", origin: "Mendoza", projectId: "brader-hops", category: "branding" },
+  { name: "Chachingo JBJ", sector: "Universo Vigil · Cervecería", origin: "Mendoza", projectId: "chachingo-jbj", category: "branding", group: "universo-vigil", universe: "Universo Vigil" },
+  { name: "2456 Wines", sector: "Vinos de Altura", origin: "Mendoza", projectId: "2456-wines", category: "audiovisual" },
+  { name: "Vigil Wine Club", sector: "Universo Vigil · Club de Vinos", origin: "Mendoza", projectId: "vigil-wine-club", category: "audiovisual", group: "universo-vigil", universe: "Universo Vigil" },
+  { name: "La Lengua del Diablo", sector: "Universo Vigil · Picantes", origin: "Mendoza", projectId: "la-lengua-del-diablo", category: "audiovisual", group: "universo-vigil", universe: "Universo Vigil" },
+  { name: "BUR 22", sector: "Universo Vigil · Burgers", origin: "Palmares, MDZ", projectId: "bur-22", category: "branding", group: "universo-vigil", universe: "Universo Vigil" }
 ];

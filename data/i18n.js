@@ -39,7 +39,7 @@ export const COPY = {
         note: "",
         viewCase: "Ver caso",
         viewLivingCase: "Explorar caso vivo",
-        seeAllClients: "Ver todas las marcas y proyectos (23) ↓",
+        seeAllClients: "Ver todas las marcas y proyectos (25) ↓",
         archiveKicker: "ARCHIVO COMPLETO",
         filterAll: "Todos",
         filterBranding: "Branding",
@@ -56,8 +56,8 @@ export const COPY = {
         portraitCaption: "GIANLUCA GALLERANI · MENDOZA, AR",
         quotePre: "Quiero admirar mi trabajo. Vivo todo bajo una misma filosofía:",
         quoteHighlight: "“quemen los barcos”.",
-        bio1: "Llevado a lo profesional, significa hacer que las cosas funcionen a lo grande: no importa el formato ni el soporte — lo que importa es que la idea tenga sustento, se sienta real y responda a lo que el negocio necesita.",
-        bio2: "Empecé desde el lado más cuadrado y estructurado del marketing, pero el camino me fue abriendo al mundo creativo, visual y estratégico desde una mirada total. Hoy es ese recorrido, y el haberme enamorado de todas las piezas del rompecabezas, lo que mueve todo lo que hago.",
+        bio1: "Llevo diez años trabajando en marketing. Empecé como analista en Fecovita, sostengo diez años de trayectoria freelance en pauta publicitaria y pasé por una agencia especializada en enogastronomía y enoturismo. En ese recorrido dirigí proyectos profundos junto a Escorihuela Gascón, Universo Vigil y algunos de los grupos gastronómicos más grandes de Mendoza.",
+        bio2: "Ese camino —del número duro al concepto, la estética y la experiencia completa— es lo que hoy define cómo trabajo: hacer que las cosas funcionen a lo grande y se sientan reales. Estoy abierto a proyectos creativos en Argentina y en el exterior, de forma remota o presencial si el desafío lo vale.",
         note: "",
         concept1Title: "SPREZZATURA",
         concept1Sub: "Elegancia sin esfuerzo aparente",
@@ -71,12 +71,12 @@ export const COPY = {
       services: {
         kicker: "03 / SERVICIOS",
         title: "Qué dirijo.",
-        note: "",
+        note: "Modalidades de trabajo: retainer mensual, proyecto cerrado o mentoría. Enfoque principal en dirección creativa y consultoría estratégica.",
         items: [
           {
             num: "01",
             name: "Dirección Creativa Integral",
-            desc: "El timón conceptual de principio a fin. Defino la idea rectora, armo el equipo justo y cuido que cada pieza hable el mismo idioma."
+            desc: "El timón conceptual de principio a fin. Defino la idea rectora, armo el equipo justo y cuido que cada pieza hable el mismo idioma. Disponible bajo retainer mensual o proyecto cerrado."
           },
           {
             num: "02",
@@ -86,7 +86,7 @@ export const COPY = {
           {
             num: "03",
             name: "Universos de Marca & Branding",
-            desc: "Identidad visual, naming, tono de voz, storytelling y bajadas físicas o digitales. Marcas con carácter, no plantillas."
+            desc: "Identidad visual, naming, tono de voz, storytelling y bajadas físicas o digitales. Marcas con carácter, diseñadas como un sistema real."
           },
           {
             num: "04",
@@ -95,20 +95,25 @@ export const COPY = {
           },
           {
             num: "05",
-            name: "Consultoría & Criterio Creativo",
-            desc: "Para marcas, bodegas, restaurantes y estudios que necesitan ordenar su ecosistema visual, elevar la vara y tomar decisiones con filo."
+            name: "Consultoría & Mentoría Creativa",
+            desc: "Acompañamiento para marcas, bodegas, restaurantes y equipos que necesitan ordenar su ecosistema visual, elevar la vara y decidir con criterio — en formato retainer mensual o mentoría."
           }
         ]
       },
       clients: {
-        kicker: "04 / CLIENTES & UNIVERSOS"
+        kicker: "04 / CLIENTES & UNIVERSOS",
+        filterAll: "Todos",
+        filterBranding: "Branding",
+        filterCampaigns: "Campañas",
+        filterAudiovisual: "Audiovisual",
+        filterVigil: "Universo Vigil"
       },
       contact: {
         kicker: "05 / CONTACTO",
         titleLine1: "¿Quemamos los barcos",
         titleLine2: "en tu próximo proyecto?",
         subtitle:
-          "Si buscás dirección creativa y estrategia con criterio, peso y cero humo, escribime directo. Respondo yo, no un bot ni un ejecutivo de cuentas.",
+          "Si buscás dirección creativa y consultoría estratégica con criterio y peso real —desde Mendoza o cualquier lugar del mundo—, escribime directo. Respondo yo.",
         note: "",
         whatsappLabel: "WHATSAPP DIRECTO",
         emailLabel: "EMAIL",
@@ -136,11 +141,11 @@ export const COPY = {
       },
       footer: {
         left: "© 2026 GIANLUCA GALLERANI · MENDOZA, ARGENTINA",
-        right: "SPREZZATURA, PESO ESPESO Y CERO HUMO."
+        right: "SPREZZATURA, PESO ESPESO Y CRITERIO REAL."
       }
     },
 
-    // ==================== MODO SIN FILTRO (ÁCIDO, IRÓNICO, TRANSPARENTE, SIN SOBRECARGAR) ====================
+    // ==================== MODO SIN FILTRO (ÁCIDO, CALLEJERO, DIRECTO, IRÓNICO, HONESTO) ====================
     unfiltered: {
       nav: {
         brand: "GIAN GALLERANI",
@@ -156,15 +161,15 @@ export const COPY = {
         scroll: "Explorar"
       },
       hero: {
-        kicker: "MODO SIN FILTRO · CERO VERSO DE AGENCIA",
-        line1a: "SIN HUMO:",
-        line1b: "hago que tu",
+        kicker: "MODO SIN FILTRO · MENOS DECORADO, MÁS CRITERIO",
+        line1a: "AL GRANO:",
+        line1b: "que tu",
         line2a: "MARCA",
-        line2b: "tenga",
-        line3a: "CRITERIO",
-        line3b: "y peso.",
+        line2b: "deje de",
+        line3a: "PARECER",
+        line3b: "una más.",
         statement:
-          "Da igual si tu proyecto termina siendo un video, una carta, una estrategia entera o una campaña de fotos. Lo importante es que no parezca hecho con el mismo molde que los otros diez de tu rubro.",
+          "Da igual si tu proyecto termina siendo un video, una carta, una estrategia entera o una campaña de fotos. Lo que importa es que no parezca sacado del mismo molde que los otros diez de tu rubro.",
         ctaPrimary: "Mirá lo que hicimos",
         ctaSecondary: "Escribime directo",
         hintQuestion: "Estás leyendo la versión sin filtro.",
@@ -176,11 +181,11 @@ export const COPY = {
         kicker: "01 / LABUROS QUE DA PARA MOSTRAR",
         title: "Menos PDF de 40 hojas. Más laburos que hablen solos.",
         subtitle:
-          "Acá no hay teorías inventadas para ganar un premio o ser gurú. Son marcas reales donde pensamos la estrategia, armamos equipo y nos pusimos a laburar en serio.",
-        note: "Si una idea necesita 20 minutos de explicación y tres palabras en inglés para cerrar, probablemente la idea sea floja.",
+          "Acá no hay teorías armadas para un trofeo de festival ni discursos de conferencista. Son marcas reales donde pensamos la estrategia, armamos equipo y nos pusimos a laburar en serio.",
+        note: "Si una idea necesita 20 minutos de explicación y tres palabras en inglés para cerrar, probablemente le falte calle.",
         viewCase: "Ver por dentro",
         viewLivingCase: "Entrar al caso vivo",
-        seeAllClients: "Ver el resto de marcas y laburos (23) ↓",
+        seeAllClients: "Ver el resto de marcas y laburos (25) ↓",
         archiveKicker: "TODO EL ARCHIVO",
         filterAll: "Todo",
         filterBranding: "Marcas",
@@ -197,27 +202,27 @@ export const COPY = {
         portraitCaption: "GIAN GALLERANI · MENDOZA, AR",
         quotePre: "No sirvo para laburar en piloto automático. Mi regla es una:",
         quoteHighlight: "“si nos metemos, quemamos los barcos”.",
-        bio1: "Arranqué en el lado más cuadrado del marketing hasta que entendí que lo mío es dirigir el proyecto entero: pensar la estrategia, bajar la estética, afinar el tono y evitar que las piezas parezcan pegadas de apuro.",
-        bio2: "No soy una agencia con quince personas en copia en un mail. Hablás conmigo, definimos qué necesita tu marca, armo el equipo exacto para ejecutarlo y me hago cargo del resultado.",
-        note: "“Quemen los barcos” significa comprometerse con una idea en serio. Para hacer algo tibio ya sobra competencia.",
+        bio1: "Diez años en marketing. Arranqué como analista en Fecovita (sí, planillas y números de verdad), llevo diez años metiéndole a la pauta publicitaria como freelance y pasé por una agencia metida hasta el cuello en enogastronomía y enoturismo. Trabajé codo a codo con Escorihuela Gascón, Universo Vigil y varios de los grupos gastronómicos más grandes de Mendoza.",
+        bio2: "No soy una agencia con quince personas en copia en un mail. Hablás conmigo, definimos qué necesita tu marca, armo el equipo exacto para ejecutarlo y me hago cargo del resultado. Busco proyectos creativos copados acá o afuera — remoto, o presencial si el laburo lo amerita.",
+        note: "“Quemen los barcos” significa comprometerse con una idea en serio. Para salir a hacer algo tibio ya sobra competencia.",
         concept1Title: "SPREZZATURA",
         concept1Sub: "Que parezca fácil (aunque no lo sea)",
         concept1Desc:
           "Cuidar cada detalle atrás de escena para que el resultado respire soltura y clase. Sin sobreactuar ni pedir aplausos.",
         concept2Title: "ESPESO",
-        concept2Sub: "Con cuerpo, sin humo",
+        concept2Sub: "Con cuerpo y peso propio",
         concept2Desc:
           "Ideas con densidad, textura y sustento. Nada liviano ni descartable. Cosas que se sostienen solas cuando pasa la moda del mes."
       },
       services: {
         kicker: "03 / EN QUÉ TE PUEDO DAR UNA MANO",
-        title: "Lo que hago.",
-        note: "Para ahorrarnos tiempo: no hago “un loguito rápido para el viernes” ni “algo como Apple pero con presupuesto de kiosco”.",
+        title: "Lo que hago (y cómo lo laburamos).",
+        note: "Para ahorrarnos tiempo: no soy “el chico de las redes”, no te manejo el Instagram día a día ni te prometo magia con el algoritmo. Tampoco me hago el que vendo por vos: que factures más no depende solo de mí, sino de todo tu negocio (producto, servicio, precio y equipo). Lo mío es la dirección creativa y la consultoría — en retainer mensual, proyecto cerrado o mentoría.",
         items: [
           {
             num: "01",
             name: "Te dirijo el proyecto de punta a punta",
-            desc: "Si tenés algo grande en la cabeza y no sabés cómo bajarlo ni a quién llamar, agarro el timón, armo el equipo justo y evito que termine siendo un Frankenstein."
+            desc: "Si tenés algo grande en la cabeza y no sabés cómo bajarlo ni a quién llamar, agarro el timón, armo el equipo justo y evito que termine siendo un Frankenstein. Por proyecto cerrado o retainer mensual."
           },
           {
             num: "02",
@@ -227,29 +232,34 @@ export const COPY = {
           {
             num: "03",
             name: "Armamos tu marca (o la rescatamos)",
-            desc: "Nombre, identidad, tono de voz, packaging y todo lo que toca el cliente. Cero plantillas de Canva y cero cosas “prolijas” pero olvidadas a los cinco minutos."
+            desc: "Nombre, identidad, tono de voz, packaging y todo lo que toca el cliente. Nada de plantillas de Canva ni cosas “prolijas” que a los cinco minutos nadie recuerda."
           },
           {
             num: "04",
             name: "Campañas, fotos, lanzamientos y video",
-            desc: "Pensamos el concepto, dirigimos las producciones y bajamos piezas con nivel — tanto en redes como en un evento o en la calle."
+            desc: "Pensamos el concepto, dirigimos las producciones y bajamos piezas con nivel — en la pantalla, en un evento o en la calle."
           },
           {
             num: "05",
-            name: "Consultoría mano a mano",
-            desc: "Si ya tenés marca o equipo pero sentís que te falta una mirada externa con filo para subir la vara, ordenamos el panorama y trazamos el camino."
+            name: "Consultoría y mentoría mano a mano",
+            desc: "Si ya tenés marca o equipo pero sentís que te falta una mirada externa con filo para subir la vara, nos sentamos en formato consultoría o mentoría, ordenamos el lío y trazamos el camino."
           }
         ]
       },
       clients: {
-        kicker: "04 / MARCAS QUE CONFIARON"
+        kicker: "04 / MARCAS QUE CONFIARON",
+        filterAll: "Todo",
+        filterBranding: "Marcas",
+        filterCampaigns: "Campañas",
+        filterAudiovisual: "Foto & Video",
+        filterVigil: "Universo Vigil"
       },
       contact: {
         kicker: "05 / HABLEMOS SIN VUELTAS",
         titleLine1: "¿Tenés algo bueno",
         titleLine2: "entre manos? Escribime.",
         subtitle:
-          "No hace falta un brief de diez páginas ni tener todo resuelto. Mandame un WhatsApp, contame en qué andás y te digo con honestidad si soy la persona indicada.",
+          "No hace falta un brief de diez páginas ni tener todo resuelto. Mandame un WhatsApp, contame en qué andás —estés en Mendoza o en otro país— y te digo con honestidad si soy la persona indicada.",
         note: "Si tu brief dice “queremos algo disruptivo y viral”, escribime igual. Primero nos reímos un rato y después lo bajamos a algo bueno.",
         whatsappLabel: "MI WHATSAPP",
         emailLabel: "MI MAIL",
@@ -277,7 +287,7 @@ export const COPY = {
       },
       footer: {
         left: "© 2026 GIAN GALLERANI · MENDOZA, ARGENTINA",
-        right: "MODO SIN FILTRO ACTIVADO — GRACIAS POR BANCAR LA TRANSPARENCIA."
+        right: "MODO SIN FILTRO ACTIVADO — GRACIAS POR BANCAR LA HONESTIDAD."
       }
     }
   },
@@ -322,7 +332,7 @@ export const COPY = {
         note: "",
         viewCase: "View case",
         viewLivingCase: "Explore living case",
-        seeAllClients: "Explore all brands & projects (23) ↓",
+        seeAllClients: "Explore all brands & projects (25) ↓",
         archiveKicker: "COMPLETE ARCHIVE",
         filterAll: "All",
         filterBranding: "Branding",
@@ -339,8 +349,8 @@ export const COPY = {
         portraitCaption: "GIANLUCA GALLERANI · MENDOZA, AR",
         quotePre: "I want to admire my own work. I live by one single philosophy:",
         quoteHighlight: "“burn the boats”.",
-        bio1: "Professionally, that means making things work on a grand scale: format and medium don't matter — what matters is that the idea has substance, feels real, and answers what the business truly needs.",
-        bio2: "I started on the most structured, analytical side of marketing, and the road opened me up to the creative, visual, and strategic world as a whole. Today, that journey — and falling in love with every piece of the puzzle — drives everything I direct.",
+        bio1: "I have spent ten years in marketing — starting as a marketing analyst at Fecovita, building a decade-long freelance practice in paid media, and working inside an agency specialized in wine, gastronomy, and wine tourism. Along the way, I have collaborated deeply with Escorihuela Gascón, Universo Vigil, and several of Mendoza's leading hospitality groups.",
+        bio2: "That path — from hard data to concept, craft, and physical experience — shapes everything I direct today. I'm open to ambitious creative projects locally and abroad, remotely or on location when the work truly merits it.",
         note: "",
         concept1Title: "SPREZZATURA",
         concept1Sub: "Studied nonchalance",
@@ -354,12 +364,12 @@ export const COPY = {
       services: {
         kicker: "03 / SERVICES",
         title: "What I direct.",
-        note: "",
+        note: "Engagement formats: monthly retainer, fixed-scope project, or mentorship. Core focus on creative direction and strategic consulting.",
         items: [
           {
             num: "01",
             name: "End-to-End Creative Direction",
-            desc: "The conceptual helm from start to finish. I define the core idea, assemble the right talent, and make sure every touchpoint speaks the same language."
+            desc: "The conceptual helm from start to finish. I define the core idea, assemble the right talent, and make sure every touchpoint speaks the same language. Available on a monthly retainer or fixed-scope project."
           },
           {
             num: "02",
@@ -378,20 +388,25 @@ export const COPY = {
           },
           {
             num: "05",
-            name: "Creative Consulting & Taste",
-            desc: "For brands, wineries, restaurants, and studios ready to align their visual ecosystem and raise their aesthetic bar."
+            name: "Creative Consulting & Mentorship",
+            desc: "For brands, wineries, restaurants, and teams ready to align their visual ecosystem, sharpen their standards, and make decisive creative calls — via monthly retainer or advisory mentorship."
           }
         ]
       },
       clients: {
-        kicker: "04 / SELECTED CLIENTS & UNIVERSES"
+        kicker: "04 / SELECTED CLIENTS & UNIVERSES",
+        filterAll: "All",
+        filterBranding: "Branding",
+        filterCampaigns: "Campaigns",
+        filterAudiovisual: "Audiovisual",
+        filterVigil: "Universo Vigil"
       },
       contact: {
         kicker: "05 / CONTACT",
         titleLine1: "Ready to burn the boats",
         titleLine2: "on your next project?",
         subtitle:
-          "If you're looking for creative direction and strategy with conviction, weight, and zero agency fluff, write to me directly. I reply myself.",
+          "If you're looking for creative direction and strategic consulting with real weight — in Mendoza or anywhere in the world — write to me directly. I reply myself.",
         note: "",
         whatsappLabel: "DIRECT WHATSAPP",
         emailLabel: "EMAIL",
@@ -419,11 +434,11 @@ export const COPY = {
       },
       footer: {
         left: "© 2026 GIANLUCA GALLERANI · MENDOZA, ARGENTINA",
-        right: "SPREZZATURA, WEIGHT & ZERO FLUFF."
+        right: "SPREZZATURA, WEIGHT & REAL CONVICTION."
       }
     },
 
-    // ==================== UNFILTERED MODE (RELAXED, HONEST, CONVERSATIONAL) ====================
+    // ==================== UNFILTERED MODE (WITTY, STREET-SMART, HONEST, NATURAL ENGLISH) ====================
     unfiltered: {
       nav: {
         brand: "GIAN GALLERANI",
@@ -439,31 +454,31 @@ export const COPY = {
         scroll: "Explore"
       },
       hero: {
-        kicker: "UNFILTERED MODE · STRAIGHT TALK, ZERO JARGON",
-        line1a: "NO FLUFF,",
-        line1b: "I help your",
-        line2a: "BRAND FEEL",
-        line2b: "genuinely real",
-        line3a: "AND HOLD",
-        line3b: "its weight.",
+        kicker: "UNFILTERED MODE · STRAIGHT TALK, SHARP TASTE",
+        line1a: "REAL TALK:",
+        line1b: "your brand",
+        line2a: "NEEDS",
+        line2b: "a backbone",
+        line3a: "NOT JUST",
+        line3b: "a template.",
         statement:
-          "I don't mind if your project ends up being a film, a menu, a full brand strategy, or a photo campaign. What matters is that it has personality, coherence, and sticks in people's heads.",
+          "Whether it ends up as a film, a menu, a full brand strategy, or a photo shoot — the goal is simple: make sure nobody mistakes your brand for the other ten people in your category.",
         ctaPrimary: "See what we made",
         ctaSecondary: "Message me directly",
         hintQuestion: "You're reading the unfiltered version.",
         hintCta: "Back to editorial mode →",
-        note: "Honest truth: most brands end up looking identical because nobody tells them what to cut and what to push. That's where my work starts.",
+        note: "Half the brands out there look identical because they hire people who ask “what color do you like?” instead of telling them what actually works.",
         frameLabel: "PERSONAL PICK"
       },
       work: {
-        kicker: "01 / WORK I'M GENUINELY PROUD OF",
-        title: "Less deck talk. More work that speaks for itself.",
+        kicker: "01 / WORK I'D ACTUALLY SIGN",
+        title: "Fewer 40-slide decks. More work that earns its keep.",
         subtitle:
-          "No retroactive buzzwords here. Just real projects where we thought through the strategy, built the right crew, and made things we're proud to stand behind.",
-        note: "If an idea takes 20 minutes to explain before it clicks, it probably needs another round.",
+          "No invented manifesto written after the invoice cleared. Just real brands where we did the thinking, called in the right crew, and shipped work worth talking about.",
+        note: "If an idea needs a 20-minute monologue and three buzzwords to land, it's probably not ready to leave the room.",
         viewCase: "Take a look",
         viewLivingCase: "Open living case",
-        seeAllClients: "See the rest of the brands & work (23) ↓",
+        seeAllClients: "See the rest of the brands & work (25) ↓",
         archiveKicker: "THE FULL ARCHIVE",
         filterAll: "Everything",
         filterBranding: "Brands",
@@ -478,62 +493,67 @@ export const COPY = {
       about: {
         kicker: "02 / WHO I AM (SKIPPING THE LINKEDIN BIO)",
         portraitCaption: "GIAN GALLERANI · MENDOZA, AR",
-        quotePre: "I'm terrible at working on autopilot. My rule is simple:",
+        quotePre: "I'm terrible at coasting on autopilot. One rule:",
         quoteHighlight: "“if we're in, we burn the boats”.",
-        bio1: "I started on the most structured side of marketing until I realized what I love most is seeing the whole picture: shaping the strategy, guiding the aesthetic, tuning the voice, and making every piece fit together.",
-        bio2: "I'm not a giant agency with 15 people CC'd on an email. You talk directly to me, we figure out what your brand really needs, I bring in the right crew, and I own the outcome.",
-        note: "“Burn the boats” simply means committing fully to the idea instead of playing it halfway safe.",
+        bio1: "Ten years in marketing. I started as a marketing analyst at Fecovita (real spreadsheets, real wine volume), spent a decade running paid media freelance, and sharpened my creative instincts inside an agency obsessed with wine, food, and wine tourism. That led to deep work with Escorihuela Gascón, Universo Vigil, and some of Mendoza's biggest hospitality groups.",
+        bio2: "I'm not a sprawling agency with 15 people silently CC'd on your thread. You talk to me, we nail what the brand actually needs, I bring in the right crew, and I stand by the result. Looking for sharp creative projects at home or abroad — remote, or on-site if the brief deserves a passport stamp.",
+        note: "“Burn the boats” means backing an idea like you actually mean it. Half-measures already have plenty of market share.",
         concept1Title: "SPREZZATURA",
-        concept1Sub: "Make it look easy (even when it takes hours)",
+        concept1Sub: "Make it look easy (even when it isn't)",
         concept1Desc:
-          "Sweating every detail behind the scenes so the final piece feels effortless, poised, and natural — never trying too hard.",
+          "Sweating every detail behind the curtain so the final piece feels relaxed, sharp, and effortless — never trying too hard.",
         concept2Title: "ESPESO",
-        concept2Sub: "Substance, zero filler",
+        concept2Sub: "Weight, texture & staying power",
         concept2Desc:
-          "I like ideas with density, texture, and backbone. Nothing disposable or done just to tick a box."
+          "Ideas with density and spine. Nothing paper-thin or built to vanish before the month is out."
       },
       services: {
-        kicker: "03 / HOW I CAN HELP YOU",
-        title: "What I do.",
-        note: "Just to be upfront from day one: I'm not the person for rushed one-off assets. I jump in when you want to think through the whole picture.",
+        kicker: "03 / HOW I CAN HELP",
+        title: "What I do (and how we work).",
+        note: "Fair warning upfront: I'm not your social media guy — I don't run day-to-day feeds or chase the week's trending audio. And I won't pretend a new campaign magically replaces a broken operation: selling more depends on your whole business (product, service, pricing, and team), not just me. My lane is creative direction and consulting — monthly retainer, fixed-scope project, or mentorship.",
         items: [
           {
             num: "01",
-            name: "I direct the project end to end",
-            desc: "Got something big in mind and not sure how to pull it together or who to hire? I take the wheel, build the right crew, and keep everything at the same level."
+            name: "I run the creative helm end to end",
+            desc: "Got something ambitious in your head and no clue how to stitch it together or who to call? I take the wheel, build the exact crew, and keep it from turning into a committee project. Fixed-scope or monthly retainer."
           },
           {
             num: "02",
-            name: "Strategy to bring clarity & direction",
-            desc: "Before designing or shooting anything, we sit down and sort out where your brand stands, how your product lines fit together, and why people should care."
+            name: "Strategy to untangle the mess",
+            desc: "Before anyone opens Figma or books a camera, we figure out where your brand sits, how your lines make sense, and why a customer should care in the first place."
           },
           {
             num: "03",
-            name: "We build your brand (or seriously refresh it)",
-            desc: "Name, visual world, tone of voice, packaging, and every touchpoint. No generic templates and no pretty-but-empty work."
+            name: "We build your brand (or give it a proper rescue)",
+            desc: "Naming, visual identity, tone of voice, packaging, and every physical or digital touchpoint. No off-the-shelf templates and nothing polite enough to be forgotten in five minutes."
           },
           {
             num: "04",
             name: "Campaigns, shoots, launches & film",
-            desc: "We crack the concept, direct the productions, and ship work with real emotion — whether digital, print, or a full launch event."
+            desc: "Concept, production direction, and pieces with real pulse — whether they live on a phone screen, a bottle label, or a packed opening night."
           },
           {
             num: "05",
-            name: "One-on-one creative consulting",
-            desc: "If you already have a team or brand running but want an honest outside eye to raise the bar, we sit down, untangle the noise, and map out the next step."
+            name: "Straight-shooting consulting & mentorship",
+            desc: "Already have a brand or in-house team and just need a sharp outside eye to raise the ceiling? Book a consulting retainer or mentorship track and we'll map out what actually moves the needle."
           }
         ]
       },
       clients: {
-        kicker: "04 / BRANDS & TEAMS I'VE WORKED WITH"
+        kicker: "04 / BRANDS & TEAMS I'VE WORKED WITH",
+        filterAll: "Everything",
+        filterBranding: "Brands",
+        filterCampaigns: "Campaigns",
+        filterAudiovisual: "Photo & Film",
+        filterVigil: "Universo Vigil"
       },
       contact: {
-        kicker: "05 / LET'S TALK STRAIGHT",
-        titleLine1: "Got something good",
-        titleLine2: "in mind? Write to me.",
+        kicker: "05 / SKIP THE SMALL TALK",
+        titleLine1: "Got something worth building?",
+        titleLine2: "Write to me.",
         subtitle:
-          "You don't need a polished brief or all the answers. Send me a WhatsApp, tell me what you're working on, and I'll tell you honestly how I can help.",
-        note: "Even if it's just a rough idea in a two-minute voice note, reach out anyway. Good projects usually start in a casual chat.",
+          "No polished ten-page brief required. Send a WhatsApp, tell me what you're cooking — Mendoza or halfway across the globe — and I'll tell you honestly if I'm the right fit.",
+        note: "Even if your working brief says “we want something disruptive and viral,” message me anyway. We'll have a quick laugh and turn it into something actually good.",
         whatsappLabel: "MY WHATSAPP",
         emailLabel: "MY EMAIL",
         socialLabel: "FIND ME",
@@ -542,9 +562,9 @@ export const COPY = {
         formEmail: "YOUR EMAIL",
         formEmailPh: "you@email.com",
         formMsg: "WHAT ARE YOU WORKING ON?",
-        formMsgPh: "What do you want to build, organize, or launch?",
+        formMsgPh: "What do you want to build, sharpen, or launch?",
         formSubmit: "Send straight to me",
-        formSent: "Done — opening WhatsApp so we can chat."
+        formSent: "Done — opening WhatsApp so we can talk."
       },
       modal: {
         close: "CLOSE [ESC]",
@@ -560,7 +580,7 @@ export const COPY = {
       },
       footer: {
         left: "© 2026 GIAN GALLERANI · MENDOZA, ARGENTINA",
-        right: "UNFILTERED MODE ON — THANKS FOR APPRECIATING TRANSPARENCY."
+        right: "UNFILTERED MODE ON — THANKS FOR LIKING IT HONEST."
       }
     }
   }

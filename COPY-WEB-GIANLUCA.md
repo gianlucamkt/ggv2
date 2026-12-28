@@ -1,7 +1,7 @@
 # TEXTOS DE LA WEB — GIANLUCA GALLERANI (NORMAL vs. SIN FILTRO)
 
 > **Cómo usar este archivo:**  
-> Acá tenés **todos los textos en español** de la web (secciones, botones, notas y los 23 proyectos con sus capítulos) puestos en paralelo entre la **Versión Editorial (Normal)** y la **Versión Sin Filtro (Gian)**.  
+> Acá tenés **todos los textos en español** de la web (secciones, botones, notas y los 25 proyectos con sus capítulos) puestos en paralelo entre la **Versión Editorial (Normal)** y la **Versión Sin Filtro (Gian)**.  
 > Editá directo lo que quieras cambiar o agregá notas/data abajo de cada bloque y pasámelo — yo actualizo la web y también sincronizo la versión en inglés (`EN`).
 
 ---
@@ -24,7 +24,7 @@
 | Bloque | Versión Editorial (Normal) | Versión Sin Filtro (Gian) |
 |---|---|---|
 | Kicker | DIRECCIÓN CREATIVA · MENDOZA / GLOBAL | MODO SIN FILTRO · CERO VERSO DE AGENCIA |
-| Título (Línea 1) | **DIRECCIÓN** *creativa* | **LA VERDAD,** *sin humo:* |
+| Título (Línea 1) | **DIRECCIÓN** *creativa* | **LA VERDAD,** *sin vueltas:* |
 | Título (Línea 2) | **CON** *sprezzatura* | **HAGO QUE TU** *marca tenga* |
 | Título (Línea 3) | **Y PESO** *espeso.* | **CRITERIO** *y peso real.* |
 | Bajada | No importa si es audiovisual, branding, estrategia o un espacio físico. Mi trabajo es la dirección del proyecto, el criterio y la creatividad que hace que las cosas se sientan reales. | Da igual si tu proyecto termina siendo un video, una carta, una estrategia entera o una campaña de fotos. Lo importante es que no parezca hecho con el mismo molde que los otros diez de tu rubro. |
@@ -98,17 +98,17 @@
 | Kicker Clientes | 04 / CLIENTES & UNIVERSOS | 04 / MARCAS QUE CONFIARON |
 | Kicker Contacto | 05 / CONTACTO | 05 / HABLEMOS SIN VUELTAS |
 | Título Contacto | ¿Quemamos los barcos *en tu próximo proyecto?* | ¿Tenés algo bueno *entre manos? Escribime.* |
-| Subtítulo Contacto | Si buscás dirección creativa y estrategia con criterio, peso y cero humo, escribime directo. Respondo yo, no un bot ni un ejecutivo de cuentas. | No hace falta un brief de diez páginas ni tener todo resuelto. Mandame un WhatsApp, contame en qué andás y te digo con honestidad si soy la persona indicada. |
+| Subtítulo Contacto | Si buscás dirección creativa y estrategia con criterio, peso y sin vueltas, escribime directo. Respondo yo, no un bot ni un ejecutivo de cuentas. | No hace falta un brief de diez páginas ni tener todo resuelto. Mandame un WhatsApp, contame en qué andás y te digo con honestidad si soy la persona indicada. |
 | Nota del director *(solo Sin filtro)* | *(no se muestra)* | Si tu brief dice “queremos algo disruptivo y viral”, escribime igual. Primero nos reímos un rato y después lo bajamos a algo bueno. |
 | Labels canales | WHATSAPP DIRECTO · EMAIL · REDES | MI WHATSAPP · MI MAIL · DONDE ANDO |
 | Formulario | TU NOMBRE (`¿Quién sos?`) / TU EMAIL (`nombre@marca.com`) / CONTAME EL PROYECTO (`¿Qué estamos por construir?`) | ¿CÓMO TE LLAMÁS? (`Tu nombre`) / TU MAIL (`tu@mail.com`) / CONTAME EN QUÉ ANDÁS (`¿Qué querés armar, ordenar o lanzar?`) |
 | Botón enviar | Enviar mensaje → | Mandame directo → |
 | Footer Izq. | © 2026 GIANLUCA GALLERANI · MENDOZA, ARGENTINA | © 2026 GIAN GALLERANI · MENDOZA, ARGENTINA |
-| Footer Der. | SPREZZATURA, PESO ESPESO Y CERO HUMO. | MODO SIN FILTRO ACTIVADO — GRACIAS POR BANCAR LA TRANSPARENCIA. |
+| Footer Der. | SPREZZATURA, PESO ESPESO Y CRITERIO REAL. | MODO SIN FILTRO ACTIVADO — GRACIAS POR BANCAR LA TRANSPARENCIA. |
 
 ---
 
-## 7. PROYECTOS — TOP 5 DESTACADOS EN HOME
+## 7. PROYECTOS — TOP 7 DESTACADOS EN HOME
 
 ### 01 · MATE BIKE (`Campañas` · 2024—2025)
 - **Cliente:** MATE Bike · **Rol:** Dirección Creativa · **Disciplina:** Campaña Audiovisual & Identidad SS25 · 2 Capítulos
@@ -193,7 +193,7 @@
 
 ### 07 · PARLEY — ALTA COCTELERÍA (`Branding` · 2025)
 - **Bajada:** Alta coctelería [Sin derecho de admisión]: identidad nocturna, roja y filosa bajada a cada objeto de barra.
-- **Descripción:** Dirección creativa integral y manual de marca para Parley. Desarrollamos una identidad provocadora en rojo carmesí, negro y crema que vive en posavasos ilustrados, cartas texturadas, cajas de fósforos, encendedores, tote bags, uniformes y activaciones de lanzamiento junto a CCU y Quilmes.
+- **Descripción:** Dirección creativa integral y manual de marca para Parley. Desarrollamos una identidad provocadora en rojo carmesí, negro y crema que vive en posavasos ilustrados, cartas texturadas, cajas de fósforos, encendedores, tote bags, uniformes y activaciones de lanzamiento.
 - **Créditos:** Dirección Creativa: Gianluca Gallerani.
 
 ### 08 · STEEL DESIGN (`Branding` · 2025)
