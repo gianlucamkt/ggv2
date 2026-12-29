@@ -2,6 +2,12 @@ import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229j";
 import { COPY } from "./data/i18n.js?v=20261229j";
 import { createHeroReel } from "./hero-reel.js?v=20261229j";
 
+function trackEvent(name, params = {}) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
+}
+
 const state = {
   lang: "es",
   filter: "all",
@@ -60,7 +66,11 @@ function getDict() {
 
 // ==================== I18N ====================
 function applyLanguage(lang, { skipLivingSync = false } = {}) {
+  const prevLang = state.lang;
   state.lang = lang;
+  if (prevLang !== lang) {
+    trackEvent("change_language", { language: lang });
+  }
   document.documentElement.lang = lang;
   const dict = getDict();
 
@@ -134,6 +144,7 @@ function setUnfiltered(nextState, { withBurn = false, fromChild = false } = {}) 
   const target = Boolean(nextState);
   const applyState = () => {
     state.unfiltered = target;
+    trackEvent("toggle_unfiltered", { mode: state.unfiltered ? "unfiltered" : "editorial" });
     document.body.classList.toggle("is-unfiltered", state.unfiltered);
     const tooltip = $("#unfilteredTooltip");
     if (tooltip) tooltip.classList.remove("is-visible");
@@ -690,6 +701,17 @@ function renderMediaGrid(mediaItems, projectTitle, layout) {
 
 function openCaseModal(projectId) {
   state.activeProjectId = projectId;
+  const proj = PROJECTS.find((p) => p.id === projectId);
+  if (proj) {
+    trackEvent("open_case", {
+      project_id: proj.id,
+      project_title: proj.title,
+      is_living_case: Boolean(proj.livingCaseUrl),
+      category: proj.category || "",
+      language: state.lang,
+      mode: state.unfiltered ? "unfiltered" : "editorial"
+    });
+  }
   renderModalContent(projectId);
   const modal = $("#caseModal");
   modal.classList.add("is-open");
@@ -1117,6 +1139,12 @@ function updateVideoTheaterView() {
     iframe.title = v.title || "Video";
     iframe.src = v.src;
   }
+  trackEvent("play_video", {
+    video_title: v.title || "",
+    video_aspect: isVert ? "9:16" : "16:9",
+    project_id: state.activeProjectId || "",
+    language: state.lang
+  });
   $("#theaterCounter").textContent = `${String(theaterState.index + 1).padStart(2, "0")} / ${String(theaterState.videos.length).padStart(2, "0")}`;
   $("#theaterTitle").textContent = v.title || "";
   $("#theaterClose").textContent = state.lang === "es" ? "CERRAR [ESC]" : "CLOSE [ESC]";
@@ -1508,7 +1536,20 @@ function init() {
     const text = encodeURIComponent(
       `Hola Gianluca, soy ${name} (${email}). Te escribo desde tu web:\n\n${msg}`
     );
+    trackEvent("contact_submit", { channel: "whatsapp", language: state.lang });
     window.open(`https://wa.me/5492616051755?text=${text}`, "_blank", "noopener");
+  });
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    let channel = "";
+    if (href.includes("wa.me/")) channel = "whatsapp";
+    else if (href.startsWith("mailto:")) channel = "email";
+    else if (href.includes("instagram.com/")) channel = "instagram";
+    else if (href.includes("behance.net/")) channel = "behance";
+    if (channel) trackEvent("contact_click", { channel, language: state.lang });
   });
 }
 
