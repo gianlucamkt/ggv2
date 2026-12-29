@@ -17,7 +17,7 @@ const ROCKET_WIDE_CAM_Y = 0.05;
 const EDITORIAL_STAGES = [
   {
     id: 0,
-    duration: 0.90,
+    duration: 2.80,
     xStart: 0.08,
     xEnd: 0.18,
     yNorm: BASE_AXIS_Y,
@@ -44,7 +44,7 @@ const EDITORIAL_STAGES = [
   },
   {
     id: 1,
-    duration: 0.70,
+    duration: 2.50,
     xStart: 0.18,
     xEnd: 0.28,
     yNorm: 0.75,
@@ -71,7 +71,7 @@ const EDITORIAL_STAGES = [
   },
   {
     id: 2,
-    duration: 0.65,
+    duration: 2.40,
     xStart: 0.28,
     xEnd: 0.375,
     yNorm: 0.41,
@@ -98,7 +98,7 @@ const EDITORIAL_STAGES = [
   },
   {
     id: 3,
-    duration: 0.65,
+    duration: 2.40,
     xStart: 0.375,
     xEnd: 0.47,
     yNorm: 0.77,
@@ -125,7 +125,7 @@ const EDITORIAL_STAGES = [
   },
   {
     id: 4,
-    duration: 0.75,
+    duration: 2.60,
     xStart: 0.47,
     xEnd: 0.57,
     yNorm: 0.66,
@@ -152,7 +152,7 @@ const EDITORIAL_STAGES = [
   },
   {
     id: 5,
-    duration: 0.85,
+    duration: 2.80,
     xStart: 0.57,
     xEnd: 0.675,
     yNorm: 0.47,
@@ -179,7 +179,7 @@ const EDITORIAL_STAGES = [
   },
   {
     id: 6,
-    duration: 0.70,
+    duration: 2.50,
     xStart: 0.675,
     xEnd: 0.77,
     yNorm: 0.78,
@@ -206,7 +206,7 @@ const EDITORIAL_STAGES = [
   },
   {
     id: 7,
-    duration: 2.40,
+    duration: 4.40,
     xStart: 0.77,
     xEnd: 0.92,
     yNorm: NEW_AXIS_Y,
@@ -236,7 +236,7 @@ const EDITORIAL_STAGES = [
 const UNFILTERED_PHASES = [
   {
     id: 0,
-    duration: 1.15,
+    duration: 2.80,
     bg: [201, 45, 20],
     ink: [246, 238, 223],
     muted: [246, 238, 223],
@@ -260,7 +260,7 @@ const UNFILTERED_PHASES = [
   },
   {
     id: 1,
-    duration: 1.50,
+    duration: 3.00,
     bg: [72, 16, 18],
     ink: [246, 238, 223],
     muted: [224, 188, 176],
@@ -284,7 +284,7 @@ const UNFILTERED_PHASES = [
   },
   {
     id: 2,
-    duration: 1.90,
+    duration: 3.40,
     bg: [12, 12, 24],
     ink: [255, 255, 255],
     muted: [176, 178, 202],
@@ -308,7 +308,7 @@ const UNFILTERED_PHASES = [
   },
   {
     id: 3,
-    duration: 2.65,
+    duration: 4.40,
     bg: [5, 5, 10],
     ink: [255, 255, 255],
     muted: [164, 164, 186],
@@ -342,10 +342,10 @@ function stampTimeline(items) {
 }
 
 const EDITORIAL_SEQ = stampTimeline(EDITORIAL_STAGES);
-const EDITORIAL_TOTAL = EDITORIAL_SEQ[EDITORIAL_SEQ.length - 1].tEnd; // 7.60s
+const EDITORIAL_TOTAL = EDITORIAL_SEQ[EDITORIAL_SEQ.length - 1].tEnd; // 22.40s
 
 const UNFILTERED_SEQ = stampTimeline(UNFILTERED_PHASES);
-const UNFILTERED_TOTAL = UNFILTERED_SEQ[UNFILTERED_SEQ.length - 1].tEnd; // 7.20s
+const UNFILTERED_TOTAL = UNFILTERED_SEQ[UNFILTERED_SEQ.length - 1].tEnd; // 13.60s
 
 // Deterministic starfield for stratosphere & galaxy
 const STARS = Array.from({ length: 130 }, (_, i) => {
@@ -441,8 +441,8 @@ function getEditorialBoatPos(t) {
 }
 
 function getRocketProgress(t) {
-  const ignite = 0.28;
-  const endClimb = 6.90;
+  const ignite = 0.52;
+  const endClimb = UNFILTERED_TOTAL - 0.60;
   if (t <= ignite) {
     return 0.014 * easeOutQuart(t / ignite);
   }
@@ -807,7 +807,7 @@ export function createHeroReel({
     }
 
     const { idx, localElapsed } = getSeqState(EDITORIAL_SEQ, EDITORIAL_TOTAL, t);
-    const offsets = [-0.26, -0.18, -0.11, -0.05, 0.0, 0.04];
+    const offsets = [-0.55, -0.38, -0.22, -0.10, 0.0, 0.08];
     const weights = [0.08, 0.14, 0.20, 0.24, 0.22, 0.12];
     let sumX = 0;
     let sumY = 0;
@@ -826,7 +826,7 @@ export function createHeroReel({
     const closeZoom = 2.08;
 
     if (idx === 7) {
-      const pullT = easeInOutCubic((localElapsed - 0.55) / 0.90);
+      const pullT = easeInOutCubic((localElapsed - 1.10) / 1.45);
       return {
         camX: lerp(closeX, 0.50, pullT),
         camY: lerp(closeY, 0.50, pullT),
@@ -841,7 +841,7 @@ export function createHeroReel({
       return { camX: ROCKET_WIDE_CAM_X, camY: ROCKET_WIDE_CAM_Y, zoom: ROCKET_WIDE_ZOOM };
     }
 
-    const offsets = [-0.20, -0.13, -0.07, 0.0, 0.04];
+    const offsets = [-0.36, -0.24, -0.12, 0.0, 0.06];
     const weights = [0.10, 0.18, 0.26, 0.28, 0.18];
     let sumX = 0;
     let sumY = 0;
@@ -860,7 +860,7 @@ export function createHeroReel({
     const closeZoom = 1.92;
 
     // Pull back cleanly to show the entire unbroken straight line from EJE ORIGINAL to Galaxy
-    const pullT = easeInOutCubic((t - 4.60) / 1.15);
+    const pullT = easeInOutCubic((t - UNFILTERED_TOTAL * 0.654) / 1.75);
     return {
       camX: lerp(closeX, ROCKET_WIDE_CAM_X, pullT),
       camY: lerp(closeY, ROCKET_WIDE_CAM_Y, pullT),
@@ -876,7 +876,7 @@ export function createHeroReel({
         : { bg: curr.bg, ink: curr.ink, muted: curr.muted, accent: curr.accent, flame: curr.flame };
     }
     const prev = seq[idx - 1];
-    const cutWindow = isUnfiltered ? 0.55 : 0.14;
+    const cutWindow = isUnfiltered ? 0.85 : 0.26;
     if (localElapsed < cutWindow) {
       const t = isUnfiltered ? easeInOutCubic(localElapsed / cutWindow) : easeOutQuart(localElapsed / cutWindow);
       const base = {
@@ -926,7 +926,7 @@ export function createHeroReel({
   function drawEditorialOverlay(w, h, dpr, uiScale, st, idx, totalLen, localElapsed, loopTime, totalDur, pal, loopAlpha, topRightText) {
     const leftPad = Math.max(16 * dpr, w * 0.042);
     const topPad = headerOffsetPx * dpr + Math.max(14 * dpr, h * 0.036);
-    const titleReveal = easeOutExpo(Math.min(1, localElapsed / 0.20));
+    const titleReveal = easeOutExpo(Math.min(1, localElapsed / 0.38));
     const slideOffset = (1 - titleReveal) * (15 * dpr);
     const copy = st[lang];
 
@@ -999,7 +999,7 @@ export function createHeroReel({
     const toSX = (wx) => w * 0.5 + (wx - cam.camX) * w * cam.zoom;
     const toSY = (wy) => safeCenterY + (wy - cam.camY) * safeH * cam.zoom;
 
-    const fadeOutWindow = 0.28;
+    const fadeOutWindow = 0.45;
     const loopAlpha = loopTime > EDITORIAL_TOTAL - fadeOutWindow
       ? Math.max(0, (EDITORIAL_TOTAL - loopTime) / fadeOutWindow)
       : 1;
@@ -1030,7 +1030,7 @@ export function createHeroReel({
     let axisWorldY = BASE_AXIS_Y;
     let stage8T = 0;
     if (idx === 7) {
-      stage8T = easeOutExpo(Math.min(1, localElapsed / 0.52));
+      stage8T = easeOutExpo(Math.min(1, localElapsed / 0.95));
       axisWorldY = lerp(BASE_AXIS_Y, NEW_AXIS_Y, stage8T);
     }
 
@@ -1263,7 +1263,7 @@ export function createHeroReel({
     const toSX = (wx) => w * 0.5 + (wx - cam.camX) * w * cam.zoom;
     const toSY = (wy) => safeCenterY + (wy - cam.camY) * safeH * cam.zoom;
 
-    const fadeOutWindow = 0.30;
+    const fadeOutWindow = 0.50;
     const loopAlpha = loopTime > UNFILTERED_TOTAL - fadeOutWindow
       ? Math.max(0, (UNFILTERED_TOTAL - loopTime) / fadeOutWindow)
       : 1;
@@ -1276,7 +1276,7 @@ export function createHeroReel({
     ctx.fillRect(0, 0, w, h);
 
     // 2. Cosmic violet & vermilion galaxy aura + spiral halo at destination
-    const spaceVis = clamp01((loopTime - 2.15) / 1.45) * loopAlpha;
+    const spaceVis = clamp01((loopTime - UNFILTERED_TOTAL * 0.30) / 2.20) * loopAlpha;
     if (spaceVis > 0.01) {
       const gx = toSX(ROCKET_X1 + 0.08);
       const gy = toSY(ROCKET_Y1 - 0.14);
@@ -1310,7 +1310,7 @@ export function createHeroReel({
       ctx.restore();
 
       // Seeded deep space starfield (streaks slightly at peak speed, crisp dots on pull-back)
-      const streakAmount = loopTime < 4.8 && dynamicCam ? clamp01((loopTime - 2.3) / 1.5) : 0;
+      const streakAmount = loopTime < UNFILTERED_TOTAL * 0.67 && dynamicCam ? clamp01((loopTime - UNFILTERED_TOTAL * 0.32) / 2.2) : 0;
       const flightAngleScreen = Math.atan2((ROCKET_Y1 - ROCKET_Y0) * safeH, (ROCKET_X1 - ROCKET_X0) * w);
       const dirX = Math.cos(flightAngleScreen);
       const dirY = Math.sin(flightAngleScreen);
@@ -1432,9 +1432,9 @@ export function createHeroReel({
     ctx.restore();
 
     // Micro shake during ignition & early burn
-    const shakeAmp = loopTime < 0.35
+    const shakeAmp = loopTime < 0.60
       ? 2.2 * dpr
-      : loopTime < 1.35
+      : loopTime < 2.20
         ? 1.1 * dpr
         : 0;
     const shakeX = Math.sin(loopTime * 75) * shakeAmp;
@@ -1472,7 +1472,7 @@ export function createHeroReel({
 
     // 6. Barquito Rocket oriented straight up the trajectory
     const flightAngle = Math.atan2((ROCKET_Y1 - ROCKET_Y0) * safeH, (ROCKET_X1 - ROCKET_X0) * w);
-    const thrustPower = loopTime < 0.30 ? lerp(0.35, 1.0, loopTime / 0.30) : 1.0;
+    const thrustPower = loopTime < 0.55 ? lerp(0.35, 1.0, loopTime / 0.55) : 1.0;
     const boatSize = Math.round(48 * uiScale * Math.pow(cam.zoom, 0.42) * dpr);
 
     drawBarquitoRocket(ctx, boatSX, boatSY, boatSize, flightAngle, loopTime, thrustPower, pal, loopAlpha);
