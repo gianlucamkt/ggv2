@@ -1,6 +1,6 @@
-import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229e";
-import { COPY } from "./data/i18n.js?v=20261229e";
-import { createHeroReel } from "./hero-reel.js?v=20261229h";
+import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229i";
+import { COPY } from "./data/i18n.js?v=20261229i";
+import { createHeroReel } from "./hero-reel.js?v=20261229i";
 
 const state = {
   lang: "es",
@@ -521,34 +521,104 @@ function renderClients() {
 }
 
 // ==================== CASE STUDY MODAL (CHAPTERS + EDITORIAL MIXED GRID + VIDEOS) ====================
-function renderDefaultMediaGrid(mediaItems, projectTitle) {
+function escapeAttr(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function renderVideoCard(item, projectTitle, { isVertical = false, videoIdx = 0 } = {}) {
+  const title = item.caption || projectTitle;
+  const aspect = isVertical ? "9/16" : (item.aspect || "16/9");
+  const expandLabel = state.lang === "es" ? "⤢ AMPLIAR" : "⤢ EXPAND";
+  const ratioLabel = isVertical ? "9:16" : "16:9";
+  const inner = item.poster
+    ? `
+      <button
+        type="button"
+        class="video-poster-btn"
+        data-video-open="${videoIdx}"
+        data-video-src="${escapeAttr(item.src)}"
+        data-video-title="${escapeAttr(title)}"
+        data-video-aspect="${aspect}"
+        data-video-poster="${escapeAttr(item.poster || "")}"
+        aria-label="${escapeAttr(title)} — ${state.lang === "es" ? "Reproducir en pantalla completa" : "Play fullscreen"}"
+      >
+        <img src="${escapeAttr(item.poster)}" alt="${escapeAttr(title)}" loading="lazy" />
+        <span class="video-poster-scrim" aria-hidden="true"></span>
+        <span class="video-play-circle" aria-hidden="true"></span>
+        <span class="video-poster-badges">
+          <span class="video-pill">${ratioLabel}</span>
+          ${item.duration ? `<span class="video-pill">${escapeAttr(item.duration)}</span>` : ""}
+        </span>
+      </button>
+    `
+    : `
+      <iframe
+        src="${escapeAttr(item.src)}"
+        title="${escapeAttr(title)}"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    `;
+
   return `
-    <div class="editorial-media-grid">
-      ${mediaItems
-        .map((item, i) => {
-          if (item.type === "video") {
-            return `
-              <div class="case-video-block media-span-2">
-                ${item.caption ? `<div class="meta-label accent-violet-text">${item.caption}</div>` : ""}
-                <div class="case-video-wrap">
-                  <iframe
-                    src="${item.src}"
-                    title="${item.caption || projectTitle}"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowfullscreen
-                    loading="lazy"
-                  ></iframe>
-                </div>
-              </div>
-            `;
-          }
-          // Editorial rhythm: first image and every 3rd image spans full width; pairs sit side-by-side
-          const isWide = i === 0 || i % 3 === 0 || mediaItems.length === 1;
-          return `<img class="${isWide ? "media-span-2" : ""}" src="${item.src}" alt="${item.caption || `${projectTitle} — ${i + 1}`}" loading="${i < 2 ? "eager" : "lazy"}" />`;
-        })
-        .join("")}
+    <div class="case-video-block${isVertical ? "" : " media-span-2"}">
+      <div class="case-video-head">
+        ${item.caption ? `<div class="meta-label accent-violet-text">${escapeAttr(item.caption)}</div>` : "<span></span>"}
+        <button
+          type="button"
+          class="case-video-expand meta-label"
+          data-video-open="${videoIdx}"
+          data-video-src="${escapeAttr(item.src)}"
+          data-video-title="${escapeAttr(title)}"
+          data-video-aspect="${aspect}"
+        >${expandLabel}</button>
+      </div>
+      <div class="case-video-wrap${isVertical ? " is-vertical" : ""}">
+        ${inner}
+      </div>
     </div>
   `;
+}
+
+function renderDefaultMediaGrid(mediaItems, projectTitle) {
+  const blocks = [];
+  let i = 0;
+  let imgCounter = 0;
+  let videoCounter = 0;
+
+  while (i < mediaItems.length) {
+    const item = mediaItems[i];
+    if (item.type === "video" && item.aspect === "9/16") {
+      // Group consecutive 9:16 vertical videos into a balanced reel row (zero black sidebars)
+      const group = [];
+      while (i < mediaItems.length && mediaItems[i].type === "video" && mediaItems[i].aspect === "9/16") {
+        group.push({ item: mediaItems[i], videoIdx: videoCounter++ });
+        i++;
+      }
+      const colsClass = `cols-${Math.min(group.length, 3)}`;
+      blocks.push(`
+        <div class="video-reel-row ${colsClass} media-span-2">
+          ${group.map((g) => renderVideoCard(g.item, projectTitle, { isVertical: true, videoIdx: g.videoIdx })).join("")}
+        </div>
+      `);
+      continue;
+    }
+
+    if (item.type === "video") {
+      blocks.push(renderVideoCard(item, projectTitle, { isVertical: false, videoIdx: videoCounter++ }));
+      i++;
+      continue;
+    }
+
+    // Editorial rhythm: first image and every 3rd image spans full width; pairs sit side-by-side
+    const isWide = imgCounter === 0 || imgCounter % 3 === 0 || mediaItems.length === 1;
+    blocks.push(`<img class="${isWide ? "media-span-2" : ""}" src="${item.src}" alt="${item.caption || `${projectTitle} — ${imgCounter + 1}`}" loading="${imgCounter < 2 ? "eager" : "lazy"}" />`);
+    imgCounter++;
+    i++;
+  }
+
+  return `<div class="editorial-media-grid">${blocks.join("")}</div>`;
 }
 
 function renderMediaGrid(mediaItems, projectTitle, layout) {
@@ -629,6 +699,7 @@ function openCaseModal(projectId) {
 }
 
 function closeCaseModal() {
+  if (theaterState.open) closeVideoTheater();
   state.activeProjectId = null;
   const modal = $("#caseModal");
   modal.classList.remove("is-open", "is-living-case");
@@ -896,6 +967,29 @@ function renderModalContent(projectId, { preserveScroll = false } = {}) {
     img.addEventListener("click", () => openLightbox(galleryUrls, i));
   });
 
+  // Bind Full-Screen Cinema Theater on all video posters & expand buttons
+  const videoTriggers = $$("[data-video-open]", caseBody);
+  const videoByIdx = new Map();
+  videoTriggers.forEach((el) => {
+    const vIdx = Number(el.dataset.videoOpen);
+    if (!videoByIdx.has(vIdx)) {
+      videoByIdx.set(vIdx, {
+        src: el.dataset.videoSrc,
+        title: el.dataset.videoTitle,
+        aspect: el.dataset.videoAspect || "16/9",
+        poster: el.dataset.videoPoster || ""
+      });
+    }
+  });
+  const orderedVideos = [...videoByIdx.entries()].sort((a, b) => a[0] - b[0]).map(([, v]) => v);
+  const videoIdxMap = new Map([...videoByIdx.keys()].sort((a, b) => a - b).map((orig, pos) => [orig, pos]));
+  videoTriggers.forEach((el) => {
+    el.addEventListener("click", () => {
+      const pos = videoIdxMap.get(Number(el.dataset.videoOpen)) || 0;
+      openVideoTheater(orderedVideos, pos);
+    });
+  });
+
   if (preserveScroll) {
     caseBody.scrollTop = prevScrollTop;
   }
@@ -944,6 +1038,79 @@ function updateLightboxView() {
   const counter = $("#lightboxCounter");
   img.src = lightboxState.images[lightboxState.index];
   counter.textContent = `${String(lightboxState.index + 1).padStart(2, "0")} / ${String(lightboxState.images.length).padStart(2, "0")}`;
+}
+
+// ==================== FULL-SCREEN VIDEO THEATER ====================
+const theaterState = { videos: [], index: 0, open: false };
+
+function openVideoTheater(videos, index = 0) {
+  if (!videos || !videos.length) return;
+  theaterState.videos = videos;
+  theaterState.index = index;
+  theaterState.open = true;
+  updateVideoTheaterView();
+  const el = $("#videoTheater");
+  el.classList.add("is-open");
+  el.setAttribute("aria-hidden", "false");
+  const hasMultiple = videos.length > 1;
+  $("#theaterPrev").style.display = hasMultiple ? "" : "none";
+  $("#theaterNext").style.display = hasMultiple ? "" : "none";
+  updateTheaterFsLabel();
+}
+
+function closeVideoTheater() {
+  theaterState.open = false;
+  if (document.fullscreenElement === $("#videoTheater") && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+  const el = $("#videoTheater");
+  el.classList.remove("is-open");
+  el.setAttribute("aria-hidden", "true");
+  const iframe = $("#theaterIframe");
+  if (iframe) iframe.src = "";
+}
+
+function stepVideoTheater(dir) {
+  if (!theaterState.videos.length) return;
+  theaterState.index = (theaterState.index + dir + theaterState.videos.length) % theaterState.videos.length;
+  updateVideoTheaterView();
+}
+
+function updateVideoTheaterView() {
+  const v = theaterState.videos[theaterState.index];
+  if (!v) return;
+  const frame = $("#videoTheaterFrame");
+  const iframe = $("#theaterIframe");
+  const isVert = v.aspect === "9/16";
+  frame.classList.toggle("is-9-16", isVert);
+  frame.classList.toggle("is-16-9", !isVert);
+  frame.style.backgroundImage = v.poster ? `url("${v.poster}")` : "";
+  frame.style.backgroundSize = "cover";
+  frame.style.backgroundPosition = "center";
+  iframe.title = v.title || "Video";
+  iframe.src = v.src;
+  $("#theaterCounter").textContent = `${String(theaterState.index + 1).padStart(2, "0")} / ${String(theaterState.videos.length).padStart(2, "0")}`;
+  $("#theaterTitle").textContent = v.title || "";
+  $("#theaterClose").textContent = state.lang === "es" ? "CERRAR [ESC]" : "CLOSE [ESC]";
+}
+
+function updateTheaterFsLabel() {
+  const btn = $("#theaterNativeFs");
+  if (!btn) return;
+  const active = document.fullscreenElement === $("#videoTheater");
+  btn.textContent = active
+    ? (state.lang === "es" ? "⤡ SALIR" : "⤡ EXIT")
+    : (state.lang === "es" ? "⤢ FULLSCREEN" : "⤢ FULLSCREEN");
+}
+
+function toggleTheaterFullscreen() {
+  const el = $("#videoTheater");
+  if (!el) return;
+  if (document.fullscreenElement === el) {
+    document.exitFullscreen?.().catch(() => {});
+  } else {
+    el.requestFullscreen?.().catch(() => {});
+  }
 }
 
 // ==================== MAGNETIC BUTTONS ====================
@@ -1258,7 +1425,22 @@ function init() {
     if (e.target.id === "lightbox" || e.target.classList.contains("lightbox-stage")) closeLightbox();
   });
 
+  $("#theaterClose").addEventListener("click", closeVideoTheater);
+  $("#theaterPrev").addEventListener("click", () => stepVideoTheater(-1));
+  $("#theaterNext").addEventListener("click", () => stepVideoTheater(1));
+  $("#theaterNativeFs").addEventListener("click", toggleTheaterFullscreen);
+  $("#videoTheater").addEventListener("click", (e) => {
+    if (e.target.id === "videoTheater" || e.target.id === "videoTheaterStage") closeVideoTheater();
+  });
+  document.addEventListener("fullscreenchange", updateTheaterFsLabel);
+
   window.addEventListener("keydown", (e) => {
+    if (theaterState.open) {
+      if (e.key === "Escape") closeVideoTheater();
+      else if (e.key === "ArrowRight") stepVideoTheater(1);
+      else if (e.key === "ArrowLeft") stepVideoTheater(-1);
+      return;
+    }
     if (lightboxState.open) {
       if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowRight") stepLightbox(1);

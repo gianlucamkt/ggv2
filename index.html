@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=20261229e" />
+  <link rel="stylesheet" href="./styles.css?v=20261229i" />
 </head>
 <body>
   <!-- Editorial Preloader Curtain (Minimal Cinema) -->
@@ -421,6 +421,33 @@
     <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Siguiente">→</button>
   </div>
 
-  <script type="module" src="./app.js?v=20261229h"></script>
+  <!-- ==================== FULL-SCREEN VIDEO THEATER ==================== -->
+  <div class="video-theater" id="videoTheater" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="video-theater-topbar">
+      <div class="video-theater-meta">
+        <span class="meta-label accent-violet-text" id="theaterCounter">01 / 01</span>
+        <span class="meta-label" id="theaterTitle">FILM</span>
+      </div>
+      <div class="video-theater-actions">
+        <button class="lightbox-close meta-label" id="theaterNativeFs" type="button">⤢ FULLSCREEN</button>
+        <button class="lightbox-close meta-label" id="theaterClose" type="button">CERRAR [ESC]</button>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-prev" id="theaterPrev" type="button" aria-label="Anterior">←</button>
+    <div class="video-theater-stage" id="videoTheaterStage">
+      <div class="video-theater-frame is-16-9" id="videoTheaterFrame">
+        <iframe
+          id="theaterIframe"
+          src=""
+          title="Video"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="theaterNext" type="button" aria-label="Siguiente">→</button>
+  </div>
+
+  <script type="module" src="./app.js?v=20261229i"></script>
 </body>
 </html>

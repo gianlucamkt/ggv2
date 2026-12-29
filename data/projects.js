@@ -179,10 +179,10 @@ export const PROJECTS = [
           en: "National launch out of Mendoza told in four films: adapting Danish DNA to local rhythm, linking e-bikes to fashion, and closing ~100 units sold in year one."
         },
         media: [
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/N2HcoDjKEpu/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 01 — THE JOURNEY" },
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/AJzcn3exI9z/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 02 — THE TERRITORY" },
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/5Y59N3qNFn-/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 03 — THE ARTWORK" },
-          { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/PywF2IdXGnT/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 04 — THE STORY" }
+          { type: "video", aspect: "9/16", duration: "0:26", poster: "./assets/mate-bike/poster-01.jpg", src: "https://www-ccv.adobe.io/v1/player/ccv/N2HcoDjKEpu/embed?bgcolor=%230a0a0a&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 01 — THE JOURNEY" },
+          { type: "video", aspect: "9/16", duration: "0:30", poster: "./assets/mate-bike/poster-02.jpg", src: "https://www-ccv.adobe.io/v1/player/ccv/AJzcn3exI9z/embed?bgcolor=%230a0a0a&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 02 — THE TERRITORY" },
+          { type: "video", aspect: "9/16", duration: "0:48", poster: "./assets/mate-bike/poster-03.jpg", src: "https://www-ccv.adobe.io/v1/player/ccv/5Y59N3qNFn-/embed?bgcolor=%230a0a0a&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 03 — THE ARTWORK" },
+          { type: "video", aspect: "16/9", duration: "0:44", poster: "./assets/mate-bike/poster-04.jpg", src: "https://www-ccv.adobe.io/v1/player/ccv/PywF2IdXGnT/embed?bgcolor=%230a0a0a&lazyLoading=true&api_key=BehancePro2View", caption: "CAP 04 — THE STORY" }
         ]
       },
       {
@@ -1250,7 +1250,7 @@ export const PROJECTS = [
     ],
     cover: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/1fd05239-6d9d-4ae2-993d-48fd7317c33e_carw_16x9x32.jpg?h=2e23280b9ecffd4bb9ac7945cbc6c343",
     media: [
-      { type: "video", src: "https://www-ccv.adobe.io/v1/player/ccv/97vcxLazHup/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View", caption: "FILM — 2456 WINES" },
+      { type: "video", aspect: "9/16", duration: "0:13", poster: "./assets/2456-wines/poster-01.jpg", src: "https://www-ccv.adobe.io/v1/player/ccv/97vcxLazHup/embed?bgcolor=%230a0a0a&lazyLoading=true&api_key=BehancePro2View", caption: "FILM — 2456 WINES" },
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/f9480f10-cf62-4b5d-af96-ca8564d44999_rw_1920.jpg?h=689891feb3410f2f9e6ecf09a923e608" },
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/459aac53-3fd3-4733-9665-ba92fab228d8_rw_1920.jpg?h=8009c33ab2f00876b344180ef65eefa8" },
       { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/eeb01f0e-2b9c-42a2-bd3d-92fd89f2e301_rw_1920.jpg?h=29448df9b622a2a6aba5596356c4c1a8" },
