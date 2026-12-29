@@ -1,6 +1,6 @@
-import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229i";
-import { COPY } from "./data/i18n.js?v=20261229i";
-import { createHeroReel } from "./hero-reel.js?v=20261229i";
+import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229j";
+import { COPY } from "./data/i18n.js?v=20261229j";
+import { createHeroReel } from "./hero-reel.js?v=20261229j";
 
 const state = {
   lang: "es",
@@ -967,25 +967,25 @@ function renderModalContent(projectId, { preserveScroll = false } = {}) {
     img.addEventListener("click", () => openLightbox(galleryUrls, i));
   });
 
-  // Bind Full-Screen Cinema Theater on all video posters & expand buttons
+  // Bind Full-Screen Cinema Theater on all video posters & expand buttons (deduped by src across chapters)
   const videoTriggers = $$("[data-video-open]", caseBody);
-  const videoByIdx = new Map();
+  const orderedVideos = [];
+  const videoPosBySrc = new Map();
   videoTriggers.forEach((el) => {
-    const vIdx = Number(el.dataset.videoOpen);
-    if (!videoByIdx.has(vIdx)) {
-      videoByIdx.set(vIdx, {
-        src: el.dataset.videoSrc,
+    const vSrc = el.dataset.videoSrc;
+    if (!videoPosBySrc.has(vSrc)) {
+      videoPosBySrc.set(vSrc, orderedVideos.length);
+      orderedVideos.push({
+        src: vSrc,
         title: el.dataset.videoTitle,
         aspect: el.dataset.videoAspect || "16/9",
         poster: el.dataset.videoPoster || ""
       });
     }
   });
-  const orderedVideos = [...videoByIdx.entries()].sort((a, b) => a[0] - b[0]).map(([, v]) => v);
-  const videoIdxMap = new Map([...videoByIdx.keys()].sort((a, b) => a - b).map((orig, pos) => [orig, pos]));
   videoTriggers.forEach((el) => {
     el.addEventListener("click", () => {
-      const pos = videoIdxMap.get(Number(el.dataset.videoOpen)) || 0;
+      const pos = videoPosBySrc.get(el.dataset.videoSrc) || 0;
       openVideoTheater(orderedVideos, pos);
     });
   });
@@ -1067,7 +1067,17 @@ function closeVideoTheater() {
   el.classList.remove("is-open");
   el.setAttribute("aria-hidden", "true");
   const iframe = $("#theaterIframe");
-  if (iframe) iframe.src = "";
+  if (iframe) {
+    iframe.src = "";
+    iframe.hidden = false;
+  }
+  const vid = $("#theaterVideo");
+  if (vid) {
+    vid.pause();
+    vid.removeAttribute("src");
+    vid.load();
+    vid.hidden = true;
+  }
 }
 
 function stepVideoTheater(dir) {
@@ -1081,14 +1091,32 @@ function updateVideoTheaterView() {
   if (!v) return;
   const frame = $("#videoTheaterFrame");
   const iframe = $("#theaterIframe");
+  const vid = $("#theaterVideo");
   const isVert = v.aspect === "9/16";
+  const isMp4 = /\.mp4(\?|$)/i.test(v.src || "");
   frame.classList.toggle("is-9-16", isVert);
   frame.classList.toggle("is-16-9", !isVert);
   frame.style.backgroundImage = v.poster ? `url("${v.poster}")` : "";
   frame.style.backgroundSize = "cover";
   frame.style.backgroundPosition = "center";
-  iframe.title = v.title || "Video";
-  iframe.src = v.src;
+  if (isMp4 && vid) {
+    iframe.src = "";
+    iframe.hidden = true;
+    vid.hidden = false;
+    vid.poster = v.poster || "";
+    vid.src = v.src;
+    vid.play().catch(() => {});
+  } else {
+    if (vid) {
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
+      vid.hidden = true;
+    }
+    iframe.hidden = false;
+    iframe.title = v.title || "Video";
+    iframe.src = v.src;
+  }
   $("#theaterCounter").textContent = `${String(theaterState.index + 1).padStart(2, "0")} / ${String(theaterState.videos.length).padStart(2, "0")}`;
   $("#theaterTitle").textContent = v.title || "";
   $("#theaterClose").textContent = state.lang === "es" ? "CERRAR [ESC]" : "CLOSE [ESC]";

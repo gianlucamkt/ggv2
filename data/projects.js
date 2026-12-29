@@ -190,10 +190,12 @@ export const PROJECTS = [
         num: "02",
         title: { es: "Chase the Sun — SS25", en: "Chase the Sun — SS25" },
         desc: {
-          es: "Campaña de verano para reforzar la movilidad eléctrica en todo el país: geometría, velocidad, luz dura y movimiento constante.",
-          en: "Summer campaign reinforcing electric mobility nationwide: sharp geometry, speed, bright light, and non-stop motion."
+          es: "Campaña de verano para reforzar la movilidad eléctrica en todo el país: dos films en Full HD, geometría, velocidad, luz dura y movimiento constante.",
+          en: "Summer campaign reinforcing electric mobility nationwide: two Full HD films, sharp geometry, speed, bright light, and non-stop motion."
         },
         media: [
+          { type: "video", aspect: "16/9", duration: "0:37", poster: "./assets/mate-bike/poster-chase-01.jpg", src: "./assets/mate-bike/chase-the-sun.mp4", caption: "FILM 01 — CHASE THE SUN" },
+          { type: "video", aspect: "16/9", duration: "0:57", poster: "./assets/mate-bike/poster-chase-02.jpg", src: "./assets/mate-bike/first-light.mp4", caption: "FILM 02 — FIRST LIGHT" },
           { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/ac4042c6-992c-47e5-9002-07416a67d966.jpg?h=5c614e5b30189e75ff5c2ab3ca0c55de" },
           { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/c4795e3d-6b0f-428e-a6ee-0c75f42ce99d.jpg?h=492bbf065c7a7968dd4ccc06012df283" },
           { type: "image", src: "https://cdn.myportfolio.com/ad9db085-42bb-40d8-9d71-bfc958279930/24870f68-57f5-46e9-82ee-b279b948b956.jpg?h=9bf0fc3b9cecb3c0036c467b5d8feef7" },
