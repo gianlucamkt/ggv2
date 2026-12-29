@@ -1,6 +1,6 @@
 import { PROJECTS, CLIENTS } from "./data/projects.js?v=20261229e";
 import { COPY } from "./data/i18n.js?v=20261229e";
-import { createHeroReel } from "./hero-reel.js?v=20261229e";
+import { createHeroReel } from "./hero-reel.js?v=20261229g";
 
 const state = {
   lang: "es",
